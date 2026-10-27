@@ -110,7 +110,7 @@ function FooterCol({
       <h3 className="mb-4 text-xs font-medium tracking-[0.2em] uppercase text-comfort-sand">
         {title}
       </h3>
-      <div className="flex flex-col gap-3 text-sm text-comfort-sand/75 [&_a]:transition hover:[&_a]:text-white">
+      <div className="flex flex-col gap-3 text-sm text-comfort-sand/75 [&_a]:transition [&_a]:hover:text-white">
         {children}
       </div>
     </div>

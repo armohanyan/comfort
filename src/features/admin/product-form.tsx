@@ -195,25 +195,36 @@ function toForm(product?: Product): Omit<Product, "id"> {
       })),
     }),
   );
-  const variants = asArray<ProductVariant>(product?.variants).map((variant, index) => ({
-    ...variant,
-    id: variant.id || uid("var"),
-    sku: variant.sku ?? "",
-    optionValueIds: asArray<string>(variant.optionValueIds),
-    imageUrl: variant.imageUrl ?? "",
-    thumbUrl: variant.thumbUrl ?? "",
-    images: asArray<string>(variant.images),
-    textureMapUrl: variant.textureMapUrl ?? "",
-    texturePreviewUrl: variant.texturePreviewUrl ?? "",
-    price: variant.price ?? null,
-    availability: variant.availability ?? null,
-    height: variant.height ?? null,
-    width: variant.width ?? null,
-    depth: variant.depth ?? null,
-    length: variant.length ?? null,
-    isDefault: Boolean(variant.isDefault),
-    sortOrder: variant.sortOrder ?? index,
-  }));
+  const variants = asArray<ProductVariant>(product?.variants).map((variant, index) => {
+    const imageUrl = (variant.imageUrl ?? "").trim();
+    const thumbUrl = (variant.thumbUrl ?? "").trim();
+    const storedImages = asArray<string>(variant.images)
+      .map((src) => src.trim())
+      .filter(Boolean);
+    const images =
+      storedImages.length > 0
+        ? storedImages
+        : [imageUrl, thumbUrl].filter(Boolean).filter((src, i, list) => list.indexOf(src) === i);
+    return {
+      ...variant,
+      id: variant.id || uid("var"),
+      sku: variant.sku ?? "",
+      optionValueIds: asArray<string>(variant.optionValueIds),
+      imageUrl: images[0] || imageUrl,
+      thumbUrl: thumbUrl || images[0] || "",
+      images,
+      textureMapUrl: variant.textureMapUrl ?? "",
+      texturePreviewUrl: variant.texturePreviewUrl ?? "",
+      price: variant.price ?? null,
+      availability: variant.availability ?? null,
+      height: variant.height ?? null,
+      width: variant.width ?? null,
+      depth: variant.depth ?? null,
+      length: variant.length ?? null,
+      isDefault: Boolean(variant.isDefault),
+      sortOrder: variant.sortOrder ?? index,
+    };
+  });
 
   return {
     slug: product?.slug ?? "",
@@ -363,20 +374,28 @@ export function ProductForm({ product }: { product?: Product }) {
       }))
       .filter((option) => option.key && option.values.length > 0);
     const variants = asArray<ProductVariant>(form.variants)
-      .map((variant, index) => ({
-        ...variant,
-        sku: variant.sku.trim(),
-        optionValueIds: asArray<string>(variant.optionValueIds).filter(Boolean),
-        imageUrl: variant.imageUrl?.trim() || null,
-        thumbUrl: variant.thumbUrl?.trim() || null,
-        images: asArray<string>(variant.images).filter(Boolean),
-        textureMapUrl: variant.textureMapUrl?.trim() || null,
-        texturePreviewUrl: variant.texturePreviewUrl?.trim() || null,
-        price: variant.price ?? null,
-        availability: variant.availability ?? null,
-        isDefault: Boolean(variant.isDefault),
-        sortOrder: variant.sortOrder ?? index,
-      }))
+      .map((variant, index) => {
+        const images = asArray<string>(variant.images)
+          .map((src) => src.trim())
+          .filter(Boolean);
+        const imageUrl = images[0] || variant.imageUrl?.trim() || null;
+        const thumbUrl =
+          variant.thumbUrl?.trim() || imageUrl || null;
+        return {
+          ...variant,
+          sku: variant.sku.trim(),
+          optionValueIds: asArray<string>(variant.optionValueIds).filter(Boolean),
+          imageUrl,
+          thumbUrl,
+          images: images.length > 0 ? images : imageUrl ? [imageUrl] : [],
+          textureMapUrl: variant.textureMapUrl?.trim() || null,
+          texturePreviewUrl: variant.texturePreviewUrl?.trim() || null,
+          price: variant.price ?? null,
+          availability: variant.availability ?? null,
+          isDefault: Boolean(variant.isDefault),
+          sortOrder: variant.sortOrder ?? index,
+        };
+      })
       .filter((variant) => variant.sku);
     const payload: Partial<Product> = {
       ...form,
@@ -431,7 +450,14 @@ export function ProductForm({ product }: { product?: Product }) {
         <PageHeader title={isEdit ? t("editProduct") : t("createProduct")} />
 
         <form onSubmit={handleSubmit} className="space-y-6 pb-16" noValidate>
-          <Section title={t("identity")}>
+          <Section title={label("sectionBasics", "1. Basic info")}>
+            <LocalizedInputs
+              label={t("name")}
+              value={form.name}
+              onChange={handleNameChange}
+              requiredLocales={["en"]}
+              errors={{ en: fieldErrors.nameEn }}
+            />
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               <Field label={tp("sku")} required error={fieldErrors.sku}>
                 <Input
@@ -476,6 +502,12 @@ export function ProductForm({ product }: { product?: Product }) {
                 />
               </Field>
             </div>
+            <CategoryAttachFields
+              categories={categories}
+              value={form.categoryId}
+              error={fieldErrors.categoryId}
+              onChange={(categoryId) => update("categoryId", categoryId)}
+            />
             <label className="flex items-center gap-3 text-sm text-foreground/80">
               <input
                 type="checkbox"
@@ -487,17 +519,22 @@ export function ProductForm({ product }: { product?: Product }) {
             </label>
           </Section>
 
-          <Section title={t("name")}>
-            <LocalizedInputs
-              label={t("name")}
-              value={form.name}
-              onChange={handleNameChange}
-              requiredLocales={["en"]}
-              errors={{ en: fieldErrors.nameEn }}
+          <Section
+            title={label("sectionSizes", "2. Heights & photos")}
+            description={label(
+              "variantMatrixHint",
+              "Add each height (80 mm, 100 mm…). Under every height, upload that size’s photos.",
+            )}
+          >
+            <ProductVariantMatrixFields
+              options={asArray<ProductOption>(form.options)}
+              variants={asArray<ProductVariant>(form.variants)}
+              onOptionsChange={(options) => update("options", options)}
+              onVariantsChange={(variants) => update("variants", variants)}
             />
           </Section>
 
-          <Section title={t("description")}>
+          <Section title={label("sectionDescription", "3. Description")} collapsible>
             <LocalizedInputs
               label={t("description")}
               value={form.description}
@@ -506,16 +543,17 @@ export function ProductForm({ product }: { product?: Product }) {
             />
           </Section>
 
-          <Section title={t("classification")}>
-            <CategoryAttachFields
-              categories={categories}
-              value={form.categoryId}
-              error={fieldErrors.categoryId}
-              onChange={(categoryId) => update("categoryId", categoryId)}
-            />
-          </Section>
-
-          <Section title={t("dimensions")}>
+          <Section
+            title={label("sectionDefaults", "4. Default dimensions & material")}
+            collapsible
+            defaultOpen={false}
+          >
+            <p className="text-xs text-muted-foreground">
+              {label(
+                "productDimensionsHint",
+                "Used only when a height variant does not set its own dimensions.",
+              )}
+            </p>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <Field label={`${tp("height")} (mm)`}>
                 <Input
@@ -572,23 +610,24 @@ export function ProductForm({ product }: { product?: Product }) {
             </div>
           </Section>
 
-          <Section title={t("images")} collapsible defaultOpen={false}>
+          <Section
+            title={label("sectionFallbackImages", "5. Fallback images")}
+            collapsible
+            defaultOpen={false}
+          >
+            <p className="mb-3 text-xs text-muted-foreground">
+              {label(
+                "productImagesHint",
+                "Only if there are no height variants. Prefer photos under each height in section 2.",
+              )}
+            </p>
             <GalleryVariantsFields
               variants={asArray<ProductGalleryVariant>(form.galleryVariants)}
               onChange={(galleryVariants) => update("galleryVariants", galleryVariants)}
             />
           </Section>
 
-          <Section title={label("variantMatrix", "Variants matrix")}>
-            <ProductVariantMatrixFields
-              options={asArray<ProductOption>(form.options)}
-              variants={asArray<ProductVariant>(form.variants)}
-              onOptionsChange={(options) => update("options", options)}
-              onVariantsChange={(variants) => update("variants", variants)}
-            />
-          </Section>
-
-          <Section title={tp("viewer3d")}>
+          <Section title={label("sectionAdvanced", "6. 3D & media")} collapsible defaultOpen={false}>
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="3D model">
                 <FileUploadField
@@ -683,7 +722,7 @@ export function ProductForm({ product }: { product?: Product }) {
             </div>
           </Section>
 
-          <Section title={t("textures")} collapsible defaultOpen={false}>
+          <Section title={label("sectionTextures", "7. Textures")} collapsible defaultOpen={false}>
             <div className="space-y-6">
               {form.textures.map((texture, index) => (
                 <div key={texture.id} className="space-y-3 rounded-xl border border-border p-4">
@@ -750,7 +789,7 @@ export function ProductForm({ product }: { product?: Product }) {
             </div>
           </Section>
 
-          <Section title={tp("specs")}>
+          <Section title={label("sectionSpecs", "8. Specs")} collapsible defaultOpen={false}>
             <div className="space-y-6">
               {form.specs.map((spec, index) => (
                 <div key={spec.key} className="space-y-3 rounded-xl border border-border p-4">
@@ -815,7 +854,7 @@ export function ProductForm({ product }: { product?: Product }) {
             </div>
           </Section>
 
-          <Section title={t("downloads")}>
+          <Section title={label("sectionDownloads", "9. Downloads")} collapsible defaultOpen={false}>
             <div className="space-y-6">
               {form.downloads.map((file, index) => (
                 <div key={file.id} className="space-y-3 rounded-xl border border-border p-4">
@@ -914,7 +953,7 @@ export function ProductForm({ product }: { product?: Product }) {
             </div>
           </Section>
 
-          <Section title={t("collections")}>
+          <Section title={label("sectionCollections", "10. Collections")} collapsible defaultOpen={false}>
             <Field label={t("selectCollection")}>
               <AdminMultiSelect
                 values={form.collectionIds ?? []}

@@ -112,13 +112,21 @@ function normalizeOption(option: ProductOption): ProductOption {
 function normalizeVariant(variant: ProductVariant): ProductVariant {
   const imageUrl = (variant.imageUrl ?? "").trim() || null;
   const thumbUrl = (variant.thumbUrl ?? "").trim() || imageUrl;
+  const storedImages = mediaList(variant.images)
+    .map((src) => src.trim())
+    .filter(Boolean);
+  const images =
+    storedImages.length > 0
+      ? storedImages
+      : [imageUrl, thumbUrl].filter((src): src is string => Boolean(src))
+          .filter((src, index, list) => list.indexOf(src) === index);
   return {
     id: variant.id,
     sku: (variant.sku ?? "").trim(),
     optionValueIds: jsonArray<string>(variant.optionValueIds).filter(Boolean),
-    imageUrl,
-    thumbUrl,
-    images: mediaList(variant.images),
+    imageUrl: images[0] || imageUrl,
+    thumbUrl: thumbUrl || images[0] || null,
+    images,
     textureMapUrl: variant.textureMapUrl?.trim() || null,
     texturePreviewUrl: variant.texturePreviewUrl?.trim() || null,
     price: variant.price == null ? null : Number(variant.price),

@@ -28,11 +28,13 @@ export function slugify(value: string) {
 
 export function Section({
   title,
+  description,
   children,
   collapsible = false,
   defaultOpen = true,
 }: {
   title: string;
+  description?: string;
   children: React.ReactNode;
   collapsible?: boolean;
   defaultOpen?: boolean;
@@ -64,6 +66,9 @@ export function Section({
           {title}
         </h2>
       )}
+      {expanded && description ? (
+        <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
+      ) : null}
       {expanded ? children : null}
     </section>
   );

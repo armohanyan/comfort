@@ -211,39 +211,6 @@ function CatalogDetailInner({
   const hasMatrix = options.length > 0 && matrixVariants.length > 0;
 
   const galleryVariants = jsonArray<ProductGalleryVariant>(item.galleryVariants);
-  const gallerySlides = useMemo(() => {
-    if (hasMatrix) {
-      return matrixVariants
-        .map((variant) => {
-          const imageUrl =
-            variant.imageUrl?.trim() ||
-            variant.thumbUrl?.trim() ||
-            mediaList(variant.images)[0] ||
-            "";
-          if (!imageUrl) return null;
-          return slideFromSrc(
-            variant.id,
-            imageUrl,
-            variant.thumbUrl || imageUrl,
-          );
-        })
-        .filter((slide): slide is NonNullable<typeof slide> => Boolean(slide));
-    }
-
-    const variants = jsonArray<ProductGalleryVariant>(item.galleryVariants);
-    if (variants.length > 0) {
-      return variants.map((variant) =>
-        slideFromSrc(
-          variant.id,
-          variant.imageUrl?.trim() || variant.thumbUrl || "",
-          variant.thumbUrl || variant.imageUrl,
-        ),
-      );
-    }
-    const fallback = mediaSrc(mediaList(item.images)[0]);
-    if (!fallback) return [];
-    return [slideFromSrc("default", fallback, fallback)];
-  }, [hasMatrix, matrixVariants, item.galleryVariants, item.images]);
 
   const initialMatrix = useMemo(() => {
     if (!hasMatrix) {
@@ -264,19 +231,61 @@ function CatalogDetailInner({
     () => initialMatrix.variant,
   );
 
+  const gallerySlides = useMemo(() => {
+    if (hasMatrix) {
+      const variant = activeMatrixVariant ?? matrixVariants[0] ?? null;
+      if (!variant) return [];
+      const fromGallery = mediaList(variant.images)
+        .map((src) => src.trim())
+        .filter(Boolean);
+      const primary =
+        variant.imageUrl?.trim() ||
+        variant.thumbUrl?.trim() ||
+        "";
+      const urls =
+        fromGallery.length > 0
+          ? fromGallery
+          : primary
+            ? [primary]
+            : mediaList(item.images).map((src) => src.trim()).filter(Boolean);
+      return urls.map((url, index) =>
+        slideFromSrc(
+          `${variant.id}::${index}`,
+          url,
+          index === 0 ? variant.thumbUrl || url : url,
+        ),
+      );
+    }
+
+    const variants = jsonArray<ProductGalleryVariant>(item.galleryVariants);
+    if (variants.length > 0) {
+      return variants.map((variant) =>
+        slideFromSrc(
+          variant.id,
+          variant.imageUrl?.trim() || variant.thumbUrl || "",
+          variant.thumbUrl || variant.imageUrl,
+        ),
+      );
+    }
+    const fallback = mediaSrc(mediaList(item.images)[0]);
+    if (!fallback) return [];
+    return [slideFromSrc("default", fallback, fallback)];
+  }, [
+    hasMatrix,
+    activeMatrixVariant,
+    matrixVariants,
+    item.galleryVariants,
+    item.images,
+  ]);
+
+  const firstSlideId = gallerySlides[0]?.id ?? null;
+
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
-    () =>
-      hasMatrix
-        ? initialMatrix.variant?.id ?? gallerySlides[0]?.id ?? null
-        : gallerySlides[0]?.id ?? null,
+    () => firstSlideId,
   );
   const [displayedVariantId, setDisplayedVariantId] = useState<string | null>(
-    () =>
-      hasMatrix
-        ? initialMatrix.variant?.id ?? gallerySlides[0]?.id ?? null
-        : gallerySlides[0]?.id ?? null,
-  );
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+    () => firstSlideId,
+  );  const [lightboxOpen, setLightboxOpen] = useState(false);
   const pendingIdRef = useRef<string | null>(null);
   const loadedSrcsRef = useRef<Set<string>>(new Set());
 
@@ -325,6 +334,11 @@ function CatalogDetailInner({
       : item.price;
   const hasPrice =
     activePrice != null && Number.isFinite(Number(activePrice)) && Number(activePrice) > 0;
+  const activeSku = (
+    (hasMatrix && activeMatrixVariant?.sku?.trim()) ||
+    item.sku?.trim() ||
+    ""
+  ).trim();
 
   const dimensionFromOptions = useMemo(() => {
     const result: Partial<
@@ -372,9 +386,13 @@ function CatalogDetailInner({
       : (dimensionFromOptions.length ?? item.length);
 
   const orderedOptions = useMemo(() => {
-    const swatches = options.filter((option) => option.uiType === "swatches");
-    const buttons = options.filter((option) => option.uiType !== "swatches");
-    return [...swatches, ...buttons];
+    const rank = (option: ProductOption) => {
+      const key = option.key.trim().toLowerCase();
+      const preferred = ["height", "type", "color", "width", "depth", "length"];
+      const index = preferred.indexOf(key);
+      return index === -1 ? 100 + (option.sortOrder ?? 0) : index;
+    };
+    return [...options].sort((a, b) => rank(a) - rank(b));
   }, [options]);
 
   const description = getLocalized(item.description, locale).trim();
@@ -440,6 +458,20 @@ function CatalogDetailInner({
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
+  const slidesForVariant = (variant: ProductVariant | null) => {
+    if (!variant) return [] as string[];
+    const fromGallery = mediaList(variant.images)
+      .map((src) => src.trim())
+      .filter(Boolean);
+    if (fromGallery.length > 0) return fromGallery;
+    const primary =
+      variant.imageUrl?.trim() || variant.thumbUrl?.trim() || "";
+    if (primary) return [primary];
+    return mediaList(item.images)
+      .map((src) => src.trim())
+      .filter(Boolean);
+  };
+
   const applyMatrixSelection = (nextSelected: Record<string, string>) => {
     setSelectedByOptionId(nextSelected);
     const selectedIds = options
@@ -450,11 +482,15 @@ function CatalogDetailInner({
       matrixVariants.find((variant) =>
         selectedIds.every((id) => variant.optionValueIds.includes(id)),
       ) ??
-      null;
+      (matrixVariants.length === 1 ? matrixVariants[0] : null);
     setActiveMatrixVariant(matched);
     if (matched) {
-      selectSlide(matched.id);
       syncVariantUrl(matched.id);
+      const urls = slidesForVariant(matched);
+      const firstId = urls.length > 0 ? `${matched.id}::0` : null;
+      pendingIdRef.current = null;
+      setSelectedVariantId(firstId);
+      setDisplayedVariantId(firstId);
     }
   };
 
@@ -468,8 +504,11 @@ function CatalogDetailInner({
         };
     setSelectedByOptionId(seeded.selectedByOptionId);
     setActiveMatrixVariant(seeded.variant);
+    const seededUrls = slidesForVariant(seeded.variant);
     const firstId = hasMatrix
-      ? seeded.variant?.id ?? gallerySlides[0]?.id ?? null
+      ? seeded.variant && seededUrls.length > 0
+        ? `${seeded.variant.id}::0`
+        : null
       : gallerySlides[0]?.id ?? null;
     setSelectedVariantId(firstId);
     setDisplayedVariantId(firstId);
@@ -478,6 +517,16 @@ function CatalogDetailInner({
     // Reset only when navigating to a different product.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id]);
+
+  // When the active combo's gallery changes, keep selection on a valid slide.
+  useEffect(() => {
+    if (!hasMatrix || gallerySlides.length === 0) return;
+    if (gallerySlides.some((slide) => slide.id === selectedVariantId)) return;
+    const firstId = gallerySlides[0]?.id ?? null;
+    pendingIdRef.current = null;
+    setSelectedVariantId(firstId);
+    setDisplayedVariantId(firstId);
+  }, [hasMatrix, gallerySlides, selectedVariantId]);
 
   return (
     <>
@@ -532,6 +581,46 @@ function CatalogDetailInner({
               </span>
             </button>
           </Reveal>
+
+          {hasMatrix && gallerySlides.length > 1 ? (
+            <Reveal delay={0.04} className="mt-4">
+              <div className="mx-auto flex max-w-[min(100%,calc(100dvh-9rem))] flex-wrap gap-2">
+                {gallerySlides.map((slide, index) => {
+                  const isSelected = slide.id === selectedVariantId;
+                  const thumbLabel = `${displayTitle} — ${index + 1}`;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      title={thumbLabel}
+                      onClick={() => selectSlide(slide.id)}
+                      className={cn(
+                        "relative h-14 w-14 shrink-0 overflow-hidden rounded-[3px] bg-muted ring-2 ring-offset-1 ring-offset-background transition sm:h-16 sm:w-16",
+                        isSelected
+                          ? "ring-accent"
+                          : "ring-transparent opacity-90 hover:ring-foreground/25 hover:opacity-100",
+                        slide.isBrandFallback && "bg-[#ecece8]",
+                      )}
+                      aria-pressed={isSelected}
+                      aria-label={thumbLabel}
+                    >
+                      <Image
+                        src={slide.thumb || slide.src}
+                        alt=""
+                        fill
+                        unoptimized={slide.unoptimized}
+                        className={cn(
+                          "object-cover object-center",
+                          slide.isBrandFallback && "object-contain p-[18%]",
+                        )}
+                        sizes="64px"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
+          ) : null}
         </div>
 
         <div className="min-w-0 divide-y divide-border/70 [&>*:last-child]:pb-0">
@@ -543,8 +632,30 @@ function CatalogDetailInner({
                   {formatPrice(Number(activePrice), locale)}
                 </p>
               ) : null}
+              {activeSku ? (
+                <p className="text-sm text-muted-foreground">
+                  {t("sku")}:{" "}
+                  <span className="font-medium text-foreground">{activeSku}</span>
+                </p>
+              ) : null}
             </div>
           </Reveal>
+
+          {hasMatrix ? (
+            <Reveal delay={0.05} className="py-6">
+              <ProductOptionSelectors
+                options={orderedOptions}
+                variants={matrixVariants}
+                selectedByOptionId={selectedByOptionId}
+                onSelect={(optionId, valueId) =>
+                  applyMatrixSelection({
+                    ...selectedByOptionId,
+                    [optionId]: valueId,
+                  })
+                }
+              />
+            </Reveal>
+          ) : null}
 
           {!hasMatrix && galleryVariants.length > 0 ? (
             <Reveal delay={0.05} className="py-6">
@@ -575,7 +686,7 @@ function CatalogDetailInner({
                       className={cn(
                         "relative h-12 w-12 shrink-0 overflow-hidden rounded-[3px] bg-muted ring-2 ring-offset-1 ring-offset-background transition sm:h-14 sm:w-14",
                         isSelected
-                          ? "ring-foreground"
+                          ? "ring-accent"
                           : "ring-transparent opacity-90 hover:ring-foreground/25 hover:opacity-100",
                       )}
                       aria-pressed={isSelected}
@@ -595,22 +706,6 @@ function CatalogDetailInner({
                   );
                 })}
               </SwatchRow>
-            </Reveal>
-          ) : null}
-
-          {hasMatrix ? (
-            <Reveal delay={0.05} className="py-6">
-              <ProductOptionSelectors
-                options={orderedOptions}
-                variants={matrixVariants}
-                selectedByOptionId={selectedByOptionId}
-                onSelect={(optionId, valueId) =>
-                  applyMatrixSelection({
-                    ...selectedByOptionId,
-                    [optionId]: valueId,
-                  })
-                }
-              />
             </Reveal>
           ) : null}
 

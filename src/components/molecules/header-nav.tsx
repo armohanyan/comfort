@@ -1,8 +1,16 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode, type WheelEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type WheelEvent,
+} from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { getLocalized } from "@/data/catalog";
 import { useCategories } from "@/hooks/use-catalog";
@@ -10,7 +18,7 @@ import {
   childCategories,
   parentCategories,
 } from "@/lib/category-tree";
-import { cn } from "@/lib/utils";
+import { cn, FALLBACK_MEDIA, mediaSrc } from "@/lib/utils";
 import type { ProductCategory } from "@/types";
 
 /** Keep wheel scroll inside nested overflow panels. */
@@ -209,16 +217,58 @@ function ViewAllProductsLink({
   );
 }
 
-function ProductsMenu({ onNavigate }: { onNavigate?: () => void }) {
+function CategoryThumbLink({
+  category,
+  onNavigate,
+}: {
+  category: ProductCategory;
+  onNavigate?: () => void;
+}) {
   const locale = useLocale();
+  const title = getLocalized(category.name, locale);
+  const resolved = mediaSrc(category.image, FALLBACK_MEDIA);
+  const [src, setSrc] = useState(resolved);
+
+  useEffect(() => {
+    setSrc(resolved);
+  }, [resolved]);
+
+  const isBrandFallback = src === FALLBACK_MEDIA;
+
+  return (
+    <Link
+      href={`/products/${category.slug}`}
+      role="menuitem"
+      onClick={onNavigate}
+      className="group flex items-center gap-3.5 rounded-lg p-1.5 transition hover:bg-foreground/[0.04]"
+    >
+      <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-[#ecece8]">
+        <Image
+          src={src}
+          alt=""
+          fill
+          quality={70}
+          sizes="56px"
+          unoptimized={isBrandFallback}
+          className={cn(
+            "object-cover object-center transition duration-200 group-hover:scale-[1.04]",
+            isBrandFallback && "object-contain p-[18%]",
+          )}
+          onError={() => {
+            if (src !== FALLBACK_MEDIA) setSrc(FALLBACK_MEDIA);
+          }}
+        />
+      </span>
+      <span className="min-w-0 text-[15px] font-semibold leading-snug text-[#2C333E] transition group-hover:text-accent dark:text-popover-foreground">
+        {title}
+      </span>
+    </Link>
+  );
+}
+
+function ProductsMenu({ onNavigate }: { onNavigate?: () => void }) {
   const { data: categories = [] } = useCategories();
   const roots = parentCategories(categories);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const active =
-    roots.find((category) => category.id === activeId) ?? roots[0];
-  const children = active
-    ? childCategories(categories, active.id)
-    : [];
 
   if (roots.length === 0) {
     return (
@@ -231,157 +281,23 @@ function ProductsMenu({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div
-      className="display flex bg-white text-[#2C333E] dark:bg-popover dark:text-popover-foreground"
+      className="display bg-white px-5 py-5 text-[#2C333E] dark:bg-popover dark:text-popover-foreground sm:px-6 sm:py-6"
       onWheel={stopPageScroll}
     >
-      <ul className="w-72 shrink-0 border-r border-border bg-foreground/[0.03] py-3">
-        <li>
-          <ViewAllProductsLink
+      <ViewAllProductsLink
+        onNavigate={onNavigate}
+        className="mb-4 inline-block text-[13px] font-medium uppercase tracking-[0.08em] text-popover-foreground/55 transition hover:text-accent"
+      />
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-4 lg:grid-cols-4">
+        {roots.map((category) => (
+          <CategoryThumbLink
+            key={category.id}
+            category={category}
             onNavigate={onNavigate}
-            className="mx-2 block rounded-lg px-3 py-2 text-[17px] font-normal uppercase tracking-[0.06em] text-popover-foreground transition hover:bg-foreground/5 hover:text-accent"
           />
-        </li>
-        {roots.map((category) => {
-          const hasKids = childCategories(categories, category.id).length > 0;
-          const isActive = category.id === active?.id;
-          return (
-            <li key={category.id}>
-              <Link
-                href={`/products/${category.slug}`}
-                role="menuitem"
-                onMouseEnter={() => setActiveId(category.id)}
-                onFocus={() => setActiveId(category.id)}
-                onClick={onNavigate}
-                className={cn(
-                  "mx-2 flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[17px] uppercase tracking-[0.06em] transition",
-                  isActive
-                    ? "bg-accent/10 font-semibold text-accent"
-                    : "text-popover-foreground/75 hover:bg-foreground/5 hover:text-popover-foreground",
-                )}
-              >
-                <span className="leading-snug">
-                  {getLocalized(category.name, locale)}
-                </span>
-                {hasKids && (
-                  <ChevronRight
-                    className={cn(
-                      "h-3.5 w-3.5 shrink-0",
-                      isActive ? "text-accent/70" : "opacity-40",
-                    )}
-                  />
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="@container min-w-0 flex-1 px-4 py-4">
-        {children.length > 0 ? (
-          <div className="columns-2 gap-x-8 @min-[560px]:columns-3 @min-[860px]:columns-4">
-            {children.map((child) => (
-              <CategoryColumn
-                key={child.id}
-                category={child}
-                categories={categories}
-                onNavigate={onNavigate}
-              />
-            ))}
-          </div>
-        ) : active ? (
-          <div className="px-2 py-1 text-[17px] uppercase tracking-[0.06em] text-popover-foreground/50">
-            {getLocalized(active.name, locale)}
-          </div>
-        ) : null}
+        ))}
       </div>
     </div>
-  );
-}
-
-function CategoryColumn({
-  category,
-  categories,
-  onNavigate,
-}: {
-  category: ProductCategory;
-  categories: ProductCategory[];
-  onNavigate?: () => void;
-}) {
-  const locale = useLocale();
-  const nested = childCategories(categories, category.id);
-
-  return (
-    <div className={cn("break-inside-avoid", nested.length > 0 ? "mb-6" : "mb-1")}>
-      <Link
-        href={`/products/${category.slug}`}
-        role="menuitem"
-        onClick={onNavigate}
-        className="block rounded-md px-2 py-1.5 text-[17px] font-semibold uppercase leading-snug tracking-[0.06em] text-popover-foreground transition hover:bg-foreground/5 hover:text-accent"
-      >
-        {getLocalized(category.name, locale)}
-      </Link>
-      {nested.length > 0 && (
-        <ul className="mt-1">
-          {nested.map((child) => (
-            <CategoryChildItem
-              key={child.id}
-              category={child}
-              categories={categories}
-              onNavigate={onNavigate}
-              depth={1}
-            />
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function CategoryChildItem({
-  category,
-  categories,
-  onNavigate,
-  depth = 0,
-}: {
-  category: ProductCategory;
-  categories: ProductCategory[];
-  onNavigate?: () => void;
-  depth?: number;
-}) {
-  const locale = useLocale();
-  const nested = childCategories(categories, category.id);
-
-  const hasNested = nested.length > 0;
-
-  return (
-    <li>
-      <Link
-        href={`/products/${category.slug}`}
-        role="menuitem"
-        onClick={onNavigate}
-        className={cn(
-          "block rounded-md py-1.5 uppercase leading-snug tracking-[0.05em] transition hover:bg-foreground/5",
-          depth <= 1
-            ? "px-2 text-[17px] text-popover-foreground/80 hover:text-accent"
-            : "px-2 pl-4 text-[14px] text-popover-foreground/60 hover:text-popover-foreground",
-        )}
-      >
-        {getLocalized(category.name, locale)}
-      </Link>
-      {hasNested && (
-        <ul className="mb-1.5 ml-3 border-l border-border pl-1">
-          {nested.map((child) => (
-            <CategoryChildItem
-              key={child.id}
-              category={child}
-              categories={categories}
-              onNavigate={onNavigate}
-              depth={depth + 1}
-            />
-          ))}
-        </ul>
-      )}
-    </li>
   );
 }
 

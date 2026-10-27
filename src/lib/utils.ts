@@ -68,11 +68,34 @@ export function jsonArray<T>(value: unknown): T[] {
   return [];
 }
 
-/** Resolve admin-uploaded `/uploads/...` paths for browser + next/image. */
+/** Encode `/uploads/...` segments (legacy names with spaces / unicode). */
+export function encodeUploadPath(src: string) {
+  if (!src.startsWith("/uploads/")) return src;
+  return src
+    .split("/")
+    .map((segment, index) => {
+      if (index === 0 || !segment) return segment;
+      try {
+        return encodeURIComponent(decodeURIComponent(segment));
+      } catch {
+        return encodeURIComponent(segment);
+      }
+    })
+    .join("/");
+}
+
+/**
+ * Resolve admin-uploaded `/uploads/...` paths for browser + next/image.
+ * When `NEXT_PUBLIC_MEDIA_ORIGIN` is set (remote API), return an absolute URL
+ * so thumbs work even if the local `/uploads` proxy is stale/down.
+ */
 export function resolveUploadSrc(src: string) {
   if (!src.startsWith("/uploads/")) return src;
+  const path = encodeUploadPath(src);
+  const mediaOrigin = process.env.NEXT_PUBLIC_MEDIA_ORIGIN?.trim().replace(/\/$/, "");
+  if (mediaOrigin) return `${mediaOrigin}${path}`;
   // Same-origin `/uploads` is proxied to the API by `src/app/uploads/[...path]/route.ts`.
-  return src;
+  return path;
 }
 
 /** Base URL for uploaded assets (`/uploads/...`). */

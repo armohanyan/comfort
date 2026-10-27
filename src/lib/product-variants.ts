@@ -34,6 +34,13 @@ export function isOptionValueAvailable(
   const selectedIds = options
     .map((option) => nextSelection[option.id])
     .filter(Boolean);
+  // Degraded data: a lone variant with no linked option values still allows browsing.
+  if (
+    variants.length === 1 &&
+    (variants[0]?.optionValueIds.length ?? 0) === 0
+  ) {
+    return true;
+  }
   return variants.some((variant) =>
     selectedIds.every((id) => variant.optionValueIds.includes(id)),
   );

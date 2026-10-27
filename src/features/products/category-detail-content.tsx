@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { Reveal } from "@/components/molecules/reveal";
 import { CategoryCard } from "@/components/molecules/category-card";
 import { InfiniteProductGrid } from "@/components/molecules/infinite-product-grid";
@@ -10,10 +9,6 @@ import { useCategories } from "@/hooks/use-catalog";
 import { childCategories } from "@/lib/category-tree";
 import { CategoryBreadcrumb } from "@/features/products/category-breadcrumb";
 import { CategoryTreeNav } from "@/features/products/category-tree-nav";
-import {
-  ProductFacetFilters,
-  collectFacets,
-} from "@/features/products/product-facet-filters";
 import type { PaginatedProducts } from "@/lib/api";
 import type { ProductCategory } from "@/types";
 
@@ -27,38 +22,11 @@ export function CategoryDetailContent({
   initialProducts: PaginatedProducts;
 }) {
   const locale = useLocale();
-  const tc = useTranslations("categories");
   const { data: categories = initialCategories } = useCategories(initialCategories);
   const children = childCategories(categories, category.id);
   const isLeaf = children.length === 0;
   const title = getLocalized(category.name, locale);
   const description = getLocalized(category.description, locale);
-
-  const [selected, setSelected] = useState<Record<string, string>>({});
-  const options = useMemo(
-    () =>
-      Object.entries(selected)
-        .filter(([, value]) => Boolean(value))
-        .map(([key, value]) => ({ key, value })),
-    [selected],
-  );
-
-  const facets = useMemo(
-    () => collectFacets(initialProducts.items, locale),
-    [initialProducts.items, locale],
-  );
-
-  const setFacet = (key: string, value: string) => {
-    setSelected((prev) => {
-      const next = { ...prev };
-      if (!value || next[key] === value) delete next[key];
-      else next[key] = value;
-      return next;
-    });
-  };
-
-  const clearFacets = () => setSelected({});
-  const filterKey = options.map((o) => `${o.key}:${o.value}`).sort().join("|");
 
   return (
     <div>
@@ -93,32 +61,12 @@ export function CategoryDetailContent({
           )}
 
           {isLeaf && (
-            <>
-              <ProductFacetFilters
-                facets={facets}
-                selected={selected}
-                onSelect={setFacet}
-                onClear={clearFacets}
-              />
-              <InfiniteProductGrid
-                key={filterKey || "all"}
-                filter={{ category: category.slug, options }}
-                initial={options.length === 0 ? initialProducts : null}
-                path={`/products/${category.slug}`}
-                className="lg:grid-cols-2 xl:grid-cols-3"
-                emptyLabel={
-                  options.length > 0
-                    ? tc.has("noFilteredProducts")
-                      ? tc("noFilteredProducts")
-                      : locale === "am"
-                        ? "Այս ֆիլտրերով ապրանքներ չկան։"
-                        : locale === "ru"
-                          ? "Нет товаров по выбранным фильтрам."
-                          : "No products match these filters."
-                    : undefined
-                }
-              />
-            </>
+            <InfiniteProductGrid
+              filter={{ category: category.slug }}
+              initial={initialProducts}
+              path={`/products/${category.slug}`}
+              className="lg:grid-cols-2 xl:grid-cols-3"
+            />
           )}
         </div>
       </div>
