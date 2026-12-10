@@ -42,7 +42,7 @@ export function SiteFooter() {
                     <a
                       key={phone}
                       href={telHref(phone)}
-                      className="block transition hover:text-comfort-sand"
+                      className="block whitespace-nowrap transition hover:text-comfort-sand"
                     >
                       {phone}
                     </a>

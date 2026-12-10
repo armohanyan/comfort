@@ -80,7 +80,7 @@ export function ContactBanner() {
                       <a
                         key={phone}
                         href={telHref(phone)}
-                        className="block text-sm text-comfort-sand/90 transition hover:text-comfort-sand"
+                        className="block whitespace-nowrap text-sm text-comfort-sand/90 transition hover:text-comfort-sand"
                       >
                         {phone}
                       </a>

@@ -54,7 +54,7 @@ for app in comfort comfort-web comfort-api; do
   pm2 delete "$app" 2>/dev/null || true
 done
 
-fuser -k 3000/tcp 2>/dev/null || true
+# Port 3000 belongs to the old comfort.am site on this VPS: never kill it here.
 fuser -k "${WEB_PORT}/tcp" 2>/dev/null || true
 fuser -k "${API_PORT}/tcp" 2>/dev/null || true
 

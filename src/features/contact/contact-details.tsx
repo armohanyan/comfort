@@ -109,7 +109,7 @@ export function ContactDetails() {
                       <dd key={phone}>
                         <a
                           href={telHref(phone)}
-                          className="inline-flex items-center gap-2 text-sm text-foreground transition hover:text-accent"
+                          className="inline-flex items-center gap-2 whitespace-nowrap text-sm text-foreground transition hover:text-accent"
                         >
                           <Phone className="h-4 w-4 shrink-0 text-muted-foreground" />
                           {phone}
