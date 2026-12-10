@@ -19,10 +19,10 @@ export function AboutTeaser() {
             <p className="mb-4 text-xs font-medium tracking-[0.2em] uppercase text-accent">
               Comfort
             </p>
-            <h2 className="display text-balance text-3xl text-foreground md:text-4xl lg:text-5xl">
+            <h2 className="display text-balance text-2xl text-foreground md:text-3xl lg:text-4xl">
               {t("title")}
             </h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
               {t("subtitle")}
             </p>
             <Button asChild variant="outline" size="lg" className="mt-8">

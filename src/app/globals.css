@@ -2,79 +2,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* One file per family. A weight range keeps medium, semibold, and bold
-   on that file instead of falling through to a system font that has those weights. */
-@font-face {
-  font-family: "Bainsley";
-  src: url("/fonts/bainsley-regular.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Arm Hmk's Bebas Neue";
-  src: url("/fonts/bebas-neue-arm.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Comfort Bebas";
-  src: url("/fonts/bebas-neue-arm.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Ofont Ru Bebas Neue";
-  src: url("/fonts/ofont-ru-bebas-neue.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Ofont Ru Bebas Neue Light";
-  src: url("/fonts/ofont-ru-bebas-neue-light.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Mardoto Regular";
-  src: url("/fonts/mardoto-regular.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Mardoto";
-  src: url("/fonts/mardoto-regular.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Montserratarm Light";
-  src: url("/fonts/montserratarm-light.otf") format("opentype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Montserratarm";
-  src: url("/fonts/montserratarm-light.otf") format("opentype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts: Manrope (EN/RU) + Google Sans (Armenian glyph fallback) via next/font
+   CSS variables `--font-manrope` / `--font-google-sans` on <html>. */
 
 :root {
   --background: #E7DFD9;
@@ -106,11 +35,11 @@
     rgba(44, 51, 62, 0.28) 55%,
     rgba(44, 51, 62, 0.12) 100%
   );
-  --font-comfort-body: "Bainsley", "Mardoto Regular", "Montserratarm Light", "Noto Sans Armenian", system-ui, sans-serif;
-  --font-comfort-display: "Arm Hmk's Bebas Neue", "Ofont Ru Bebas Neue", "Bainsley", sans-serif;
-  /* Montserratarm has no Cyrillic; Bainsley covers Russian. */
-  --font-comfort-text: "Montserratarm Light", "Bainsley", "Noto Sans Armenian", system-ui, sans-serif;
-  --font-comfort-sans: var(--font-comfort-text);
+  /* Manrope first (Latin + Cyrillic). Google Sans fills Armenian codepoints. */
+  --font-comfort-body: var(--font-manrope), var(--font-google-sans), system-ui, sans-serif;
+  --font-comfort-display: var(--font-manrope), var(--font-google-sans), system-ui, sans-serif;
+  --font-comfort-text: var(--font-manrope), var(--font-google-sans), system-ui, sans-serif;
+  --font-comfort-sans: var(--font-comfort-body);
 }
 
 /* Force light admin tokens by default; dark overrides below */
@@ -235,6 +164,24 @@
   --font-sans: var(--font-comfort-sans);
   --font-display: var(--font-comfort-display);
   --font-montserratarm: var(--font-comfort-text);
+  /*
+    Manrope reads larger than the old condensed Bebas face at the same px.
+    Keep body at 16px; tighten display steps toward common product-site practice
+    (hero ~40–48px, section ~24–32px, page title ~28–40px).
+  */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 1.875rem;
+  --text-5xl: 2.25rem;
+  --text-6xl: 2.75rem;
+  --text-7xl: 3.25rem;
+  --text-8xl: 4rem;
+  --text-9xl: 5rem;
   --radius-sm: 5px;
   --radius-md: 5px;
   --radius-lg: 5px;
@@ -252,12 +199,15 @@ html {
   scroll-behavior: auto;
   overflow-x: clip;
   font-family: var(--font-comfort-sans), system-ui, sans-serif;
+  font-size: 16px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-comfort-sans), system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -289,25 +239,6 @@ optgroup {
 @layer base {
   :where(h1, h2, h3, h4, h5, h6):not(.admin-theme *, .admin-font *) {
     font-family: var(--font-comfort-display), sans-serif;
-  }
-
-  /* The display face runs small, so it gets the type scale +2px. Values are
-     absolute so nested display elements don't add up. Arbitrary sizes
-     (text-[18px]) are bumped at the call site. */
-  :where(h1, h2, h3, h4, h5, h6, .display):not(.admin-theme *, .admin-font *) {
-    --text-xs: calc(0.75rem + 2px);
-    --text-sm: calc(0.875rem + 2px);
-    --text-base: calc(1rem + 2px);
-    --text-lg: calc(1.125rem + 2px);
-    --text-xl: calc(1.25rem + 2px);
-    --text-2xl: calc(1.5rem + 2px);
-    --text-3xl: calc(1.875rem + 2px);
-    --text-4xl: calc(2.25rem + 2px);
-    --text-5xl: calc(3rem + 2px);
-    --text-6xl: calc(3.75rem + 2px);
-    --text-7xl: calc(4.5rem + 2px);
-    --text-8xl: calc(6rem + 2px);
-    --text-9xl: calc(8rem + 2px);
   }
 }
 
@@ -376,7 +307,7 @@ optgroup {
 
 .display {
   font-family: var(--font-comfort-display), var(--font-comfort-sans), sans-serif;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.02em;
 }
 
 .container-comfort {

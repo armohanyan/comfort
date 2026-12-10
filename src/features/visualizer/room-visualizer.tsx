@@ -172,7 +172,7 @@ export function RoomVisualizer({ className }: { className?: string }) {
           <Sparkles className="mr-1.5 size-3.5" aria-hidden />
           Comfort Studio
         </Badge>
-        <h1 className="display text-3xl md:text-4xl">{t("title")}</h1>
+        <h1 className="display text-2xl md:text-3xl">{t("title")}</h1>
         <p className="mt-3 text-muted-foreground">{t("subtitle")}</p>
       </header>
 

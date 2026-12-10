@@ -1,17 +1,42 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Download, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/atoms/button";
 import { Reveal } from "@/components/molecules/reveal";
-import { siteImages } from "@/data/catalog";
+import { getLocalized, siteImages } from "@/data/catalog";
+import { catalogApi } from "@/lib/api";
+import { resolveUploadSrc } from "@/lib/utils";
+import type { DownloadFile } from "@/types";
+
+type ApiDownload = DownloadFile & { fileSize?: string | null };
 
 export function CatalogCta() {
   const hero = useTranslations("hero");
   const downloads = useTranslations("downloads");
   const nav = useTranslations("nav");
+  const locale = useLocale();
+  const [items, setItems] = useState<ApiDownload[]>([]);
+
+  useEffect(() => {
+    catalogApi.downloads(true).then((files) => {
+      const catalogs = ((files ?? []) as ApiDownload[]).filter(
+        (item) => item.downloadable && (item.category || "catalogs") === "catalogs",
+      );
+      setItems(catalogs);
+    });
+  }, []);
+
+  const primary = useMemo(() => {
+    if (items.length === 0) return null;
+    const preferred =
+      items.find((item) => /english/i.test(item.filename) || /english/i.test(getLocalized(item.title, "en"))) ??
+      items[0];
+    return preferred;
+  }, [items]);
 
   return (
     <section className="bg-secondary/50 py-12 md:py-16">
@@ -21,7 +46,7 @@ export function CatalogCta() {
             <div className="grid lg:grid-cols-[minmax(0,280px)_1fr]">
               <div className="relative hidden min-h-[220px] lg:block">
                 <Image
-                  src={siteImages.catalog}
+                  src={siteImages.living}
                   alt=""
                   fill
                   className="object-cover"
@@ -42,22 +67,56 @@ export function CatalogCta() {
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2.5">
-                  <Button asChild variant="accent">
-                    <a href="/downloads/catalog.pdf" download>
-                      <Download />
-                      {hero("downloadCatalog")}
-                    </a>
-                  </Button>
+                  {primary ? (
+                    <Button asChild variant="accent">
+                      <a
+                        href={resolveUploadSrc(primary.url)}
+                        download={primary.filename}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Download />
+                        {hero("downloadCatalog")}
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button asChild variant="accent">
+                      <Link href="/downloads">
+                        <Download />
+                        {hero("downloadCatalog")}
+                      </Link>
+                    </Button>
+                  )}
                   <Button asChild variant="outline">
-                    <Link href="/contact">
-                      {hero("requestSamples")}
+                    <Link href="/downloads">
+                      {nav("downloads")}
                       <ArrowUpRight />
                     </Link>
                   </Button>
                 </div>
 
+                {items.length > 1 ? (
+                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                    {items.map((item) => (
+                      <a
+                        key={item.id}
+                        href={resolveUploadSrc(item.url)}
+                        download={item.filename}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline-offset-4 transition hover:text-accent hover:underline"
+                      >
+                        {getLocalized(item.title, locale)}
+                        {item.fileSize || item.size ? ` · ${item.fileSize || item.size}` : ""}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
+
                 <p className="mt-4 text-xs text-muted-foreground">
-                  {nav("requestCatalog")}
+                  <Link href="/contact" className="underline-offset-4 hover:text-accent hover:underline">
+                    {nav("requestCatalog")}
+                  </Link>
                 </p>
               </div>
             </div>

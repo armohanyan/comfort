@@ -9,7 +9,7 @@ export default async function NotFound() {
     <section className="flex min-h-[70vh] items-center justify-center bg-background px-4 py-24">
       <div className="mx-auto max-w-lg text-center">
         <p className="display text-sm tracking-[0.3em] uppercase text-accent">404</p>
-        <h1 className="display mt-4 text-4xl text-foreground md:text-5xl">
+        <h1 className="display mt-4 text-3xl text-foreground md:text-4xl">
           {t("error")}
         </h1>
         <p className="mt-4 text-muted-foreground">{t("retry")}</p>

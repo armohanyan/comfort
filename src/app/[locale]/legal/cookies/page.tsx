@@ -31,7 +31,7 @@ export default async function CookiesPage({
     <section className="bg-background py-20 md:py-28">
       <div className="container-wide px-4 md:px-8">
         <Reveal className="mx-auto max-w-3xl">
-          <h1 className="display text-4xl text-foreground md:text-5xl">
+          <h1 className="display text-3xl text-foreground md:text-4xl">
             {t("cookies")}
           </h1>
           <div className="mt-10 space-y-6 text-muted-foreground">

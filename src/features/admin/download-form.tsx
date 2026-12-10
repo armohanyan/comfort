@@ -24,11 +24,6 @@ import type { DownloadCategory, DownloadFile, LocalizedString } from "@/types";
 
 const CATEGORIES: DownloadCategory[] = [
   "catalogs",
-  "templates",
-  "collections",
-  "pdf",
-  "cad",
-  "bim",
   "guides",
   "other",
 ];
@@ -81,6 +76,7 @@ export function DownloadForm({ file }: { file?: DownloadFile }) {
       filename: nextFilename,
       category,
       url: nextUrl,
+      fileSize: size || null,
       size,
       downloadable,
     };

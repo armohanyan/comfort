@@ -99,7 +99,7 @@ export default async function BlogPostPage({
               <Badge key={tag}>{tag}</Badge>
             ))}
           </div>
-          <h1 className="display text-4xl text-foreground md:text-5xl">
+          <h1 className="display text-3xl text-foreground md:text-4xl">
             {getLocalized(post.title, locale)}
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">
@@ -123,7 +123,7 @@ export default async function BlogPostPage({
 
         <Reveal className="mx-auto mt-12 max-w-3xl">
           <div className="prose prose-neutral dark:prose-invert max-w-none">
-            <p className="text-lg leading-relaxed text-muted-foreground">
+            <p className="text-base leading-relaxed text-muted-foreground">
               {getLocalized(post.content, locale)}
             </p>
           </div>

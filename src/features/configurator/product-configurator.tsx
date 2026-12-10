@@ -185,7 +185,7 @@ export function ProductConfigurator({ className }: { className?: string }) {
         <Badge className="mb-4 border-accent/30 bg-accent/10 text-accent">
           {tv("title")}
         </Badge>
-        <h1 className="display text-3xl md:text-4xl">{t("title")}</h1>
+        <h1 className="display text-2xl md:text-3xl">{t("title")}</h1>
         <p className="mt-3 text-muted-foreground">{t("subtitle")}</p>
       </header>
 

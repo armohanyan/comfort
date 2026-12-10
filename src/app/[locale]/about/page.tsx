@@ -63,7 +63,7 @@ export default async function AboutPage({
             </Reveal>
 
             <Reveal delay={0.1}>
-              <h1 className="display text-4xl text-foreground md:text-5xl">
+              <h1 className="display text-3xl text-foreground md:text-4xl">
                 {t("title")}
               </h1>
               <p className="mt-6 font-montserratarm text-[13px] leading-relaxed text-muted-foreground md:text-base">
@@ -78,7 +78,7 @@ export default async function AboutPage({
         <section className="border-t border-border bg-muted/30 py-16 md:py-20">
           <div className="container-wide px-4 md:px-8">
             <Reveal className="mb-12 text-center">
-              <h2 className="display text-3xl text-foreground md:text-4xl">
+              <h2 className="display text-2xl text-foreground md:text-3xl">
                 {t("ourPartners")}
               </h2>
             </Reveal>
@@ -91,7 +91,7 @@ export default async function AboutPage({
         <section className="py-20 md:py-28">
           <div className="container-wide px-4 md:px-8">
             <Reveal className="mb-12">
-              <h2 className="display text-3xl text-foreground md:text-4xl">
+              <h2 className="display text-2xl text-foreground md:text-3xl">
                 {t("certificates")}
               </h2>
             </Reveal>

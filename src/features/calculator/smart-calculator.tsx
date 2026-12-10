@@ -61,7 +61,7 @@ export function SmartCalculator({ className }: { className?: string }) {
   return (
     <section className={cn("container-wide py-10 lg:py-16", className)}>
       <header className="mb-10 max-w-2xl">
-        <h1 className="display text-3xl md:text-4xl">{t("title")}</h1>
+        <h1 className="display text-2xl md:text-3xl">{t("title")}</h1>
         <p className="mt-3 text-muted-foreground">{t("subtitle")}</p>
       </header>
 

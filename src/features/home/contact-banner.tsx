@@ -40,7 +40,7 @@ export function ContactBanner() {
               <p className="mb-3 text-xs font-medium tracking-[0.2em] uppercase text-comfort-sand/70">
                 Comfort
               </p>
-              <h2 className="display text-balance text-2xl text-comfort-sand md:text-3xl lg:text-4xl">
+              <h2 className="display text-balance text-xl text-comfort-sand md:text-2xl lg:text-3xl">
                 {t("bannerTitle")}
               </h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-comfort-sand/75 md:text-base">

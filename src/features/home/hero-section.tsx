@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { Award, Leaf, Ruler, Shield, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
@@ -36,9 +36,16 @@ function resolveHeroImages(settings: { images?: string[]; image?: string } | nul
 export function HeroSection() {
   const t = useTranslations("hero");
   const tTrust = useTranslations("trust");
+  const locale = useLocale();
   const { data: settings } = useHeroSettings();
   const slides = useMemo(() => resolveHeroImages(settings), [settings]);
   const [active, setActive] = useState(0);
+  // EN/RU: larger 2-line hero title. AM stays single-line at the base scale.
+  const stackTitle = locale === "en" || locale === "ru";
+  const titleParts = t("title")
+    .split(/\.\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 
   useEffect(() => {
     setActive(0);
@@ -95,22 +102,27 @@ export function HeroSection() {
           <div className="max-w-3xl">
             <Reveal delay={0.1}>
               <h1 className="display text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
-                <span className="flex flex-col gap-1.5 text-[calc(2.15rem+2px)] leading-none tracking-[0.06em] sm:hidden">
-                  {t("title")
-                    .split(/\.\s*/)
-                    .map((part) => part.trim())
-                    .filter(Boolean)
-                    .map((part) => (
-                      <span key={part}>{part}.</span>
-                    ))}
+                <span className="flex flex-col gap-1.5 text-[1.75rem] leading-none tracking-tight sm:hidden">
+                  {titleParts.map((part) => (
+                    <span key={part}>{part}.</span>
+                  ))}
                 </span>
-                <span className="hidden text-balance text-4xl leading-[1.12] tracking-[0.04em] sm:inline md:text-6xl lg:text-7xl">
-                  {t("title")}
-                </span>
+                {stackTitle ? (
+                  <span className="hidden flex-col gap-1 text-4xl leading-[1.1] tracking-tight sm:flex md:gap-1.5 md:text-6xl lg:text-7xl">
+                    <span>
+                      {titleParts.slice(0, 2).map((part) => `${part}.`).join(" ")}
+                    </span>
+                    {titleParts[2] ? <span>{titleParts[2]}.</span> : null}
+                  </span>
+                ) : (
+                  <span className="hidden text-balance text-3xl leading-[1.15] tracking-tight sm:inline md:text-5xl lg:text-6xl">
+                    {t("title")}
+                  </span>
+                )}
               </h1>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-5 max-w-[20rem] text-base leading-[1.55] text-white/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.4)] sm:mt-5 sm:max-w-xl sm:text-lg md:text-xl">
+              <p className="mt-5 max-w-[20rem] text-sm leading-[1.55] text-white/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.4)] sm:mt-5 sm:max-w-xl sm:text-base md:text-lg">
                 {t("subtitle")}
               </p>
             </Reveal>
@@ -120,7 +132,7 @@ export function HeroSection() {
                 asChild
                 variant="accent"
                 size="lg"
-                className="h-12 w-full px-6 text-base sm:w-auto md:h-13 md:px-8"
+                className="h-11 w-full px-5 text-sm sm:w-auto md:h-12 md:px-7"
               >
                 <Link href="/products">
                   {t("explore")}
@@ -131,7 +143,7 @@ export function HeroSection() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="h-12 w-full border-white/80 bg-transparent px-6 text-base text-white hover:bg-white/10 sm:w-auto md:h-13 md:px-8"
+                className="h-11 w-full border-white/80 bg-transparent px-5 text-sm text-white hover:bg-white/10 sm:w-auto md:h-12 md:px-7"
               >
                 <Link href="/collections">
                   {t("exploreAccessories")}

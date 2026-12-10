@@ -48,7 +48,7 @@ export function ArViewer({ className }: { className?: string }) {
             <Box className="mr-1.5 size-3.5" aria-hidden />
             WebXR
           </Badge>
-          <h1 className="display text-3xl md:text-4xl">{t("title")}</h1>
+          <h1 className="display text-2xl md:text-3xl">{t("title")}</h1>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
             {t("subtitle")}
           </p>

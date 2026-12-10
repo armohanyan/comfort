@@ -22,7 +22,7 @@ export function ProjectsTeaser() {
       <div className="container-wide px-4 md:px-8">
         <Reveal className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
+            <h2 className="display text-2xl text-foreground md:text-3xl lg:text-4xl">
               {t("title")}
             </h2>
             <p className="mt-3 max-w-lg text-muted-foreground">{t("subtitle")}</p>

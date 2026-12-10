@@ -8,6 +8,8 @@ const apiOrigin = (
 ).replace(/\/api\/?$/, "");
 
 const nextConfig: NextConfig = {
+  // Allow opening the LAN IP in the browser during `next dev` (otherwise /_next/* → 403).
+  allowedDevOrigins: ["192.168.15.2"],
   images: {
     formats: ["image/webp"],
     qualities: [60, 75, 80, 90, 95, 100],

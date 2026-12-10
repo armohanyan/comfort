@@ -32,10 +32,10 @@ export default async function ConfiguratorPage({
     <section className="bg-background py-20 md:py-28">
       <div className="container-wide px-4 md:px-8">
         <Reveal className="mb-16 max-w-3xl">
-          <h1 className="display text-4xl text-foreground md:text-5xl lg:text-6xl">
+          <h1 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
             {t("title")}
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
             {t("subtitle")}
           </p>
         </Reveal>

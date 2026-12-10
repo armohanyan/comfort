@@ -140,7 +140,7 @@ function DesktopDropdown({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "inline-flex cursor-pointer items-center gap-1 text-[20px] tracking-wide transition-colors",
+          "inline-flex cursor-pointer items-center gap-1 text-[15px] tracking-wide transition-colors",
           linkTone(solid, active),
         )}
         aria-expanded={open}
@@ -477,7 +477,7 @@ export function HeaderNav({
               key={key}
               href={href}
               className={cn(
-                "text-[20px] tracking-wide transition-colors",
+                "text-[15px] tracking-wide transition-colors",
                 linkTone(solid, active),
               )}
             >

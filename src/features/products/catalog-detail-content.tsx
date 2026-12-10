@@ -114,7 +114,7 @@ function ProductPageTitle({ title }: { title: string }) {
     <h1
       ref={ref}
       title={title}
-      className="display break-words leading-[1.15] text-[calc(1.875rem+2px)] text-foreground max-lg:line-clamp-2 md:text-[calc(2.25rem+2px)] lg:h-[calc((2.75rem+2px)*1.15+2px)] lg:overflow-hidden lg:text-[calc(2.75rem+2px)]"
+      className="display break-words leading-[1.15] text-3xl text-foreground max-lg:line-clamp-2 md:text-4xl lg:h-[calc(2.75rem*1.15+2px)] lg:overflow-hidden lg:text-[2.75rem]"
     >
       {title}
     </h1>
@@ -628,7 +628,7 @@ function CatalogDetailInner({
             <div className="space-y-3">
               <ProductPageTitle title={displayTitle} />
               {hasPrice ? (
-                <p className="display text-3xl text-accent dark:text-foreground">
+                <p className="display text-2xl text-accent dark:text-foreground">
                   {formatPrice(Number(activePrice), locale)}
                 </p>
               ) : null}

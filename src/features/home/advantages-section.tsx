@@ -25,7 +25,7 @@ export function AdvantagesSection() {
     <section className="bg-comfort-ink py-16 md:py-20">
       <div className="container-wide px-4 md:px-8">
         <Reveal className="mb-12 text-center md:mb-14">
-          <h2 className="display text-2xl text-comfort-sand md:text-3xl lg:text-4xl">
+          <h2 className="display text-xl text-comfort-sand md:text-2xl lg:text-3xl">
             {t("title")}
           </h2>
         </Reveal>

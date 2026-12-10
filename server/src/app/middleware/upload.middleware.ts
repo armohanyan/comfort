@@ -13,5 +13,6 @@ const storage = multer.diskStorage({
 
 export const upload = multer({
   storage,
-  limits: { fileSize: 25 * 1024 * 1024 },
+  // Catalog PDFs can exceed 25MB (e.g. French 2026 ~26MB).
+  limits: { fileSize: 40 * 1024 * 1024 },
 });

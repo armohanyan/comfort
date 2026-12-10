@@ -39,10 +39,10 @@ export function ContactIntro() {
 
   return (
     <>
-      <h1 className="display text-4xl text-foreground md:text-5xl lg:text-6xl">
+      <h1 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
         {title}
       </h1>
-      <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-5 text-base leading-relaxed text-muted-foreground">
         {subtitle}
       </p>
     </>

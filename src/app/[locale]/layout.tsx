@@ -8,6 +8,8 @@ import { SiteHeader } from "@/components/organisms/site-header";
 import { SiteFooter } from "@/components/organisms/site-footer";
 import { LoadingScreen } from "@/components/organisms/loading-screen";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/json-ld";
+import { comfortFontVariables } from "@/lib/fonts";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -29,7 +31,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={cn(comfortFontVariables)}
+    >
       <body className="antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <OrganizationJsonLd />

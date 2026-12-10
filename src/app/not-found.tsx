@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { comfortFontVariables } from "@/lib/fonts";
+import { cn } from "@/lib/utils";
 
 /** Root 404 must provide its own html/body because root layout passes children through. */
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" className={cn(comfortFontVariables)}>
       <body
         style={{
           margin: 0,
@@ -11,7 +13,7 @@ export default function GlobalNotFound() {
           display: "grid",
           placeItems: "center",
           fontFamily:
-            '"Bainsley", "Mardoto Regular", "Montserratarm Light", system-ui, sans-serif',
+            "var(--font-manrope), var(--font-google-sans), system-ui, sans-serif",
           background: "#E7DFD9",
           color: "#2C333E",
           padding: 24,

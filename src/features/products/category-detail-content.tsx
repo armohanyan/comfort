@@ -37,7 +37,7 @@ export function CategoryDetailContent({
           {title}
         </h1>
         {description ? (
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
             {description}
           </p>
         ) : null}
