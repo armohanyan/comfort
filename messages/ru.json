@@ -256,22 +256,10 @@
   "downloads": {
     "title": "Центр загрузок",
     "subtitle": "Продуктовые каталоги для архитекторов, дизайнеров и партнёров.",
-    "search": "Поиск файлов",
-    "categories": "Категории",
-    "pdf": "PDF",
-    "cad": "CAD",
-    "bim": "BIM",
-    "max": "3DS Max",
-    "sketchup": "SketchUp",
-    "dwg": "DWG",
-    "textures": "Текстуры",
     "catalogs": "Каталоги",
-    "guides": "Инструкции",
-    "templates": "Шаблоны",
-    "collections": "Аксессуары",
-    "other": "Другое",
-    "all": "Все",
-    "empty": "В этой категории пока нет файлов."
+    "download": "Скачать",
+    "viewAll": "Все каталоги",
+    "empty": "Каталоги скоро появятся здесь."
   },
   "blog": {
     "title": "Журнал",
@@ -309,7 +297,8 @@
     "telegram": "Telegram",
     "viber": "Viber",
     "address": "Адрес",
-    "hours": "Часы работы"
+    "hours": "Часы работы",
+    "contactDetails": "Контактные данные"
   },
   "partners": {
     "title": "Партнёрам",
@@ -560,7 +549,15 @@
     "year": "Год",
     "certificateFile": "Файл сертификата",
     "filename": "Имя файла",
-    "downloadable": "Доступен для скачивания"
+    "downloadable": "Доступен для скачивания",
+    "phoneGroups": "Телефоны",
+    "phoneGroupsHint": "Сгруппируйте номера по отделам (например, Приёмная, Отдел продаж, Фирменный магазин). На сайте каждая группа показывается со своим названием.",
+    "phoneGroup": "Группа",
+    "phoneGroupLabel": "Отдел",
+    "removePhoneGroup": "Удалить",
+    "addPhoneGroup": "Добавить группу",
+    "phonesCommaHint": "Несколько номеров разделяйте запятыми.",
+    "otherPhones": "Другие телефоны (без отдела)"
   },
   "common": {
     "loading": "Загрузка",

@@ -13,10 +13,17 @@ type ShowroomValue = {
   mapEmbedUrl?: string;
 };
 
+type PhoneGroupValue = {
+  id: string;
+  label: Localized;
+  phones: string[];
+};
+
 const DEFAULT_CONTACT = {
   title: { ...emptyLocalized },
   subtitle: { ...emptyLocalized },
   phones: [] as string[],
+  phoneGroups: [] as PhoneGroupValue[],
   emails: [] as string[],
   address: { ...emptyLocalized },
   hours: { ...emptyLocalized },
@@ -86,6 +93,24 @@ function normalizeShowrooms(value: unknown): ShowroomValue[] {
   });
 }
 
+/** Labeled phone groups (e.g. Reception, Sales). Drops groups without any number. */
+function normalizePhoneGroups(value: unknown): PhoneGroupValue[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item, index) => {
+      const raw = item && typeof item === 'object' ? (item as Record<string, unknown>) : {};
+      const phones = Array.isArray(raw.phones)
+        ? raw.phones.filter((p): p is string => typeof p === 'string').map((p) => p.trim()).filter(Boolean)
+        : [];
+      return {
+        id: typeof raw.id === 'string' && raw.id ? raw.id : `phones-${index}`,
+        label: asLocalized(raw.label),
+        phones,
+      };
+    })
+    .filter((group) => group.phones.length > 0);
+}
+
 function normalizeContact(value: Record<string, unknown> | null | undefined): ContactValue {
   const raw = parseSettingValue(value);
   const phones = Array.isArray(raw.phones)
@@ -117,6 +142,7 @@ function normalizeContact(value: Record<string, unknown> | null | undefined): Co
     title: asLocalized(raw.title),
     subtitle: asLocalized(raw.subtitle),
     phones,
+    phoneGroups: normalizePhoneGroups(raw.phoneGroups),
     emails,
     address,
     hours,

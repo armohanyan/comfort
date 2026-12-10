@@ -11,6 +11,7 @@ import { BrandMap } from "@/components/molecules/brand-map";
 import { catalogApi } from "@/lib/api";
 import { locationQuery } from "@/lib/maps";
 import { getLocalized } from "@/data/catalog";
+import { contactPhoneEntries, telHref } from "@/lib/contact";
 import type { ContactSettings } from "@/types";
 
 export function ContactBanner() {
@@ -25,7 +26,7 @@ export function ContactBanner() {
 
   const address = settings ? getLocalized(settings.address, locale) : "";
   const hours = settings ? getLocalized(settings.hours, locale) : "";
-  const phones = (settings?.phones ?? []).filter(Boolean);
+  const phoneEntries = contactPhoneEntries(settings, locale);
   const emails = (settings?.emails ?? []).filter(Boolean);
   const socials = (settings?.socials ?? []).filter((item) => item.href);
   const mapQuery = locationQuery(settings?.mapEmbedUrl, address);
@@ -66,18 +67,25 @@ export function ContactBanner() {
                     <p className="text-sm leading-relaxed text-comfort-sand/90">{hours}</p>
                   </div>
                 )}
-                {phones.map((phone) => (
-                  <a
-                    key={phone}
-                    href={`tel:${phone.replace(/\s/g, "")}`}
-                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 transition hover:border-comfort-sand/30 hover:bg-white/[0.07]"
+                {phoneEntries.map((entry) => (
+                  <div
+                    key={entry.id}
+                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5"
                   >
                     <p className="mb-1.5 flex items-center gap-2 text-[11px] font-medium tracking-[0.15em] uppercase text-comfort-sand/50">
                       <Phone className="h-3.5 w-3.5" />
-                      {t("phone")}
+                      {entry.label || t("phone")}
                     </p>
-                    <p className="text-sm text-comfort-sand/90">{phone}</p>
-                  </a>
+                    {entry.phones.map((phone) => (
+                      <a
+                        key={phone}
+                        href={telHref(phone)}
+                        className="block text-sm text-comfort-sand/90 transition hover:text-comfort-sand"
+                      >
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
                 ))}
                 {emails.map((email) => (
                   <a

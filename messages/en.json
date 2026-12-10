@@ -256,22 +256,10 @@
   "downloads": {
     "title": "Download Center",
     "subtitle": "Product catalogs for architects, designers and partners.",
-    "search": "Search files",
-    "categories": "Categories",
-    "pdf": "PDF",
-    "cad": "CAD",
-    "bim": "BIM",
-    "max": "3DS Max",
-    "sketchup": "SketchUp",
-    "dwg": "DWG",
-    "textures": "Textures",
     "catalogs": "Catalogs",
-    "guides": "Installation guides",
-    "templates": "Templates",
-    "collections": "Accessories",
-    "other": "Other",
-    "all": "All",
-    "empty": "No files in this category yet."
+    "download": "Download",
+    "viewAll": "All catalogs",
+    "empty": "Catalogs will be available here soon."
   },
   "blog": {
     "title": "Journal",
@@ -309,7 +297,8 @@
     "telegram": "Telegram",
     "viber": "Viber",
     "address": "Address",
-    "hours": "Working hours"
+    "hours": "Working hours",
+    "contactDetails": "Contact details"
   },
   "partners": {
     "title": "For partners",
@@ -560,7 +549,15 @@
     "year": "Year",
     "certificateFile": "Certificate file",
     "filename": "File name",
-    "downloadable": "Downloadable"
+    "downloadable": "Downloadable",
+    "phoneGroups": "Phone numbers",
+    "phoneGroupsHint": "Group numbers by department (e.g. Reception, Sales department, Company store). Each group is shown with its title on the site.",
+    "phoneGroup": "Group",
+    "phoneGroupLabel": "Department",
+    "removePhoneGroup": "Remove",
+    "addPhoneGroup": "Add group",
+    "phonesCommaHint": "Separate several numbers with commas.",
+    "otherPhones": "Other phones (no department)"
   },
   "common": {
     "loading": "Loading",

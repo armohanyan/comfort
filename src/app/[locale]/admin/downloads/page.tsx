@@ -15,7 +15,6 @@ import type { DownloadFile } from "@/types";
 
 export default function AdminDownloadsPage() {
   const t = useTranslations("admin");
-  const td = useTranslations("downloads");
   const locale = useLocale();
   const router = useRouter();
   const [items, setItems] = useState<DownloadFile[]>([]);
@@ -55,7 +54,6 @@ export default function AdminDownloadsPage() {
           columns={[
             { key: "filename", header: t("filename") },
             { key: "title", header: t("name"), render: (row) => getLocalized(row.title, locale) },
-            { key: "category", header: td("categories"), render: (row) => td(row.category) },
             {
               key: "downloadable",
               header: t("downloadable"),

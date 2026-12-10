@@ -9,6 +9,7 @@ import { BrandLogo } from "@/components/atoms/brand-logo";
 import { SocialIcon } from "@/components/atoms/social-icon";
 import { catalogApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
+import { contactPhoneEntries, telHref } from "@/lib/contact";
 import type { ContactSettings } from "@/types";
 
 export function SiteFooter() {
@@ -30,13 +31,36 @@ export function SiteFooter() {
           </div>
           {settings && (
             <div className="mt-6 space-y-2 text-sm text-comfort-sand/80">
-              {(settings.phones ?? []).filter(Boolean).map((phone) => (
-                <p key={phone}>{phone}</p>
+              {contactPhoneEntries(settings, locale).map((entry) => (
+                <div key={entry.id}>
+                  {entry.label && (
+                    <p className="text-[11px] uppercase tracking-[0.15em] text-comfort-sand/50">
+                      {entry.label}
+                    </p>
+                  )}
+                  {entry.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={telHref(phone)}
+                      className="block transition hover:text-comfort-sand"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
               ))}
               {(settings.emails ?? []).filter(Boolean).map((email) => (
-                <p key={email}>{email}</p>
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="block transition hover:text-comfort-sand"
+                >
+                  {email}
+                </a>
               ))}
-              <p>{getLocalized(settings.address, locale)}</p>
+              {getLocalized(settings.address, locale).trim() && (
+                <p>{getLocalized(settings.address, locale)}</p>
+              )}
             </div>
           )}
           <div className="mt-6 flex flex-wrap gap-3">

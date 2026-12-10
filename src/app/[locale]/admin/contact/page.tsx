@@ -16,7 +16,19 @@ import {
 import { Input } from "@/components/atoms/input";
 import { Button } from "@/components/atoms/button";
 import { adminApi, catalogApi } from "@/lib/api";
-import type { ContactMessage, ContactSettings, ContactShowroom, ContactSocial } from "@/types";
+import type {
+  ContactMessage,
+  ContactPhoneGroup,
+  ContactSettings,
+  ContactShowroom,
+  ContactSocial,
+} from "@/types";
+
+const emptyPhoneGroup = (index = 0): ContactPhoneGroup => ({
+  id: `phones-${Date.now()}-${index}`,
+  label: emptyLocalized(),
+  phones: [""],
+});
 
 const emptyShowroom = (index = 0): ContactShowroom => ({
   id: `room-${Date.now()}-${index}`,
@@ -37,6 +49,7 @@ const emptySettings = (): ContactSettings => ({
   title: emptyLocalized(),
   subtitle: emptyLocalized(),
   phones: [""],
+  phoneGroups: [emptyPhoneGroup(0)],
   emails: [""],
   address: emptyLocalized(),
   hours: emptyLocalized(),
@@ -50,6 +63,13 @@ function normalizeLoaded(settings: ContactSettings): ContactSettings {
     title: settings.title ?? emptyLocalized(),
     subtitle: settings.subtitle ?? emptyLocalized(),
     phones: settings.phones?.length ? settings.phones : [""],
+    phoneGroups: settings.phoneGroups?.length
+      ? settings.phoneGroups.map((group) => ({
+          ...group,
+          label: group.label ?? emptyLocalized(),
+          phones: group.phones?.length ? group.phones : [""],
+        }))
+      : [emptyPhoneGroup(0)],
     emails: settings.emails?.length ? settings.emails : [""],
     address: settings.address ?? emptyLocalized(),
     hours: settings.hours ?? emptyLocalized(),
@@ -86,6 +106,18 @@ export default function AdminContactPage() {
     setSaved(false);
   };
 
+  const phoneGroups = settings.phoneGroups ?? [];
+
+  const updatePhoneGroup = (index: number, patch: Partial<ContactPhoneGroup>) => {
+    setSettings((prev) => ({
+      ...prev,
+      phoneGroups: (prev.phoneGroups ?? []).map((group, i) =>
+        i === index ? { ...group, ...patch } : group,
+      ),
+    }));
+    setSaved(false);
+  };
+
   const updateSocial = (index: number, patch: Partial<ContactSocial>) => {
     setSettings((prev) => ({
       ...prev,
@@ -100,6 +132,12 @@ export default function AdminContactPage() {
     const payload: ContactSettings = {
       ...settings,
       phones: settings.phones.map((item) => item.trim()).filter(Boolean),
+      phoneGroups: (settings.phoneGroups ?? [])
+        .map((group) => ({
+          ...group,
+          phones: group.phones.map((item) => item.trim()).filter(Boolean),
+        }))
+        .filter((group) => group.phones.length > 0),
       emails: settings.emails.map((item) => item.trim()).filter(Boolean),
       socials: settings.socials
         .map((item) => ({
@@ -174,7 +212,7 @@ export default function AdminContactPage() {
             </div>
 
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <Field label={t("phones")}>
+              <Field label={t("otherPhones")}>
                 <Input
                   value={settings.phones.join(", ")}
                   onChange={(e) => {
@@ -235,6 +273,76 @@ export default function AdminContactPage() {
               />
               <p className="mt-2 text-xs text-muted-foreground">{t("mapEmbedHint")}</p>
             </Field>
+          </Section>
+
+          <Section title={t("phoneGroups")}>
+            <p className="text-xs text-muted-foreground">{t("phoneGroupsHint")}</p>
+            <div className="mt-4 space-y-4">
+              {phoneGroups.map((group, index) => (
+                <div
+                  key={group.id}
+                  className="space-y-3 rounded-2xl border border-border bg-muted/30 p-4"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-medium text-foreground">
+                      {t("phoneGroup")} {index + 1}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={phoneGroups.length <= 1}
+                      onClick={() => {
+                        setSettings((prev) => ({
+                          ...prev,
+                          phoneGroups: (prev.phoneGroups ?? []).filter((_, i) => i !== index),
+                        }));
+                        setSaved(false);
+                      }}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      <span className="ml-1">{t("removePhoneGroup")}</span>
+                    </Button>
+                  </div>
+                  <LocalizedInputs
+                    label={t("phoneGroupLabel")}
+                    value={group.label ?? emptyLocalized()}
+                    onChange={(label) => updatePhoneGroup(index, { label })}
+                  />
+                  <Field label={t("phones")}>
+                    <Input
+                      value={group.phones.join(", ")}
+                      onChange={(e) =>
+                        updatePhoneGroup(index, {
+                          phones: e.target.value.split(",").map((item) => item.trimStart()),
+                        })
+                      }
+                      placeholder="+374 96 48 66 04, +374 93 48 66 04"
+                      className={adminFieldClass}
+                    />
+                    <p className="mt-2 text-xs text-muted-foreground">{t("phonesCommaHint")}</p>
+                  </Field>
+                </div>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSettings((prev) => ({
+                    ...prev,
+                    phoneGroups: [
+                      ...(prev.phoneGroups ?? []),
+                      emptyPhoneGroup(prev.phoneGroups?.length ?? 0),
+                    ],
+                  }));
+                  setSaved(false);
+                }}
+              >
+                <Plus className="h-4 w-4" />
+                {t("addPhoneGroup")}
+              </Button>
+            </div>
           </Section>
 
           <Section title={t("socials")}>

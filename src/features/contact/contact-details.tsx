@@ -8,6 +8,8 @@ import { BrandMap } from "@/components/molecules/brand-map";
 import { catalogApi } from "@/lib/api";
 import { locationQuery } from "@/lib/maps";
 import { getLocalized } from "@/data/catalog";
+import { contactPhoneEntries, telHref } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 import type { ContactSettings, LocalizedString } from "@/types";
 
 function pickLocalized(
@@ -56,87 +58,159 @@ export function ContactDetails() {
 
   if (!settings) return null;
 
+  const address = getLocalized(settings.address, locale).trim();
+  const hours = getLocalized(settings.hours, locale).trim();
+  const phoneEntries = contactPhoneEntries(settings, locale);
+  const emails = (settings.emails ?? []).map((email) => email.trim()).filter(Boolean);
+  const socials = (settings.socials ?? []).filter((item) => item.href);
+  const showrooms = (settings.showrooms ?? []).filter(
+    (room) => room.name.trim() || room.address.trim() || room.phone?.trim(),
+  );
+  const hasDetails = Boolean(address || hours || phoneEntries.length || emails.length);
+
   return (
     <div className="space-y-12">
-      <div>
-        <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
-          {t("showrooms")}
-        </h2>
-        <ul className="space-y-6">
-          {(settings.showrooms ?? []).map((room) => {
-            const roomQuery = locationQuery(room.mapEmbedUrl, room.address);
-            return (
-              <li key={room.id} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-                <h3 className="font-medium text-foreground">{room.name}</h3>
-                <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                  {room.address}
-                </p>
-                <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="h-4 w-4 shrink-0" />
-                  {room.hours}
-                </p>
-                {room.phone && (
-                  <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                    <Phone className="h-4 w-4 shrink-0" />
-                    {room.phone}
+      {hasDetails && (
+        <div>
+          <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
+            {t("contactDetails")}
+          </h2>
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+            {(address || hours) && (
+              <div className="space-y-2">
+                {address && (
+                  <p className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                    {address}
                   </p>
                 )}
-                {roomQuery && (
-                  <div className="mt-4 overflow-hidden rounded-2xl border border-border">
-                    <BrandMap
-                      title={`${room.name} map`}
-                      address={room.address}
-                      embedUrl={room.mapEmbedUrl}
-                      className="h-44 w-full"
-                      interactive={false}
-                      zoom={17}
-                    />
-                  </div>
+                {hours && (
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Clock className="h-4 w-4 shrink-0" />
+                    {hours}
+                  </p>
                 )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+              </div>
+            )}
 
-      <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-        <p className="flex items-start gap-2 text-sm text-muted-foreground">
-          <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-          {getLocalized(settings.address, locale)}
-        </p>
-        <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-          <Clock className="h-4 w-4 shrink-0" />
-          {getLocalized(settings.hours, locale)}
-        </p>
-        {(settings.phones ?? []).filter(Boolean).map((phone) => (
-          <p key={phone} className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-            <Phone className="h-4 w-4 shrink-0" />
-            {phone}
-          </p>
-        ))}
-        {(settings.emails ?? []).filter(Boolean).map((email) => (
-          <p key={email} className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-            <Mail className="h-4 w-4 shrink-0" />
-            {email}
-          </p>
-        ))}
-      </div>
+            {phoneEntries.length > 0 && (
+              <dl
+                className={cn(
+                  "grid gap-x-8 gap-y-5 sm:grid-cols-2",
+                  (address || hours) && "mt-6 border-t border-border pt-6",
+                )}
+              >
+                {phoneEntries.map((entry) => (
+                  <div key={entry.id}>
+                    <dt className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-muted-foreground/80">
+                      {entry.label || t("phone")}
+                    </dt>
+                    {entry.phones.map((phone) => (
+                      <dd key={phone}>
+                        <a
+                          href={telHref(phone)}
+                          className="inline-flex items-center gap-2 text-sm text-foreground transition hover:text-accent"
+                        >
+                          <Phone className="h-4 w-4 shrink-0 text-muted-foreground" />
+                          {phone}
+                        </a>
+                      </dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
+            )}
 
-      <div className="flex flex-wrap gap-3">
-        {(settings.socials ?? []).filter((item) => item.href).map((item) => (
-          <a
-            key={item.id}
-            href={item.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-foreground transition hover:border-accent hover:text-accent"
-          >
-            <SocialIcon id={item.id} label={item.label} href={item.href} />
-            {item.label}
-          </a>
-        ))}
-      </div>
+            {emails.length > 0 && (
+              <div
+                className={cn(
+                  "space-y-2",
+                  (address || hours || phoneEntries.length > 0) && "mt-6 border-t border-border pt-6",
+                )}
+              >
+                {emails.map((email) => (
+                  <a
+                    key={email}
+                    href={`mailto:${email}`}
+                    className="flex items-center gap-2 text-sm text-foreground transition hover:text-accent"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    {email}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {showrooms.length > 0 && (
+        <div>
+          <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
+            {t("showrooms")}
+          </h2>
+          <ul className="space-y-6">
+            {showrooms.map((room) => {
+              const roomQuery = locationQuery(room.mapEmbedUrl, room.address);
+              return (
+                <li key={room.id} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+                  {room.name && <h3 className="font-medium text-foreground">{room.name}</h3>}
+                  {room.address && (
+                    <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                      {room.address}
+                    </p>
+                  )}
+                  {room.hours && (
+                    <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                      <Clock className="h-4 w-4 shrink-0" />
+                      {room.hours}
+                    </p>
+                  )}
+                  {room.phone && (
+                    <a
+                      href={telHref(room.phone)}
+                      className="mt-2 flex items-center gap-2 text-sm text-muted-foreground transition hover:text-accent"
+                    >
+                      <Phone className="h-4 w-4 shrink-0" />
+                      {room.phone}
+                    </a>
+                  )}
+                  {roomQuery && (
+                    <div className="mt-4 overflow-hidden rounded-2xl border border-border">
+                      <BrandMap
+                        title={`${room.name} map`}
+                        address={room.address}
+                        embedUrl={room.mapEmbedUrl}
+                        className="h-44 w-full"
+                        interactive={false}
+                        zoom={17}
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      {socials.length > 0 && (
+        <div className="flex flex-wrap gap-3">
+          {socials.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-foreground transition hover:border-accent hover:text-accent"
+            >
+              <SocialIcon id={item.id} label={item.label} href={item.href} />
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

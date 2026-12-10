@@ -16,17 +16,13 @@ import {
   asLocalized,
   useRequiredFieldMessage,
 } from "@/features/admin/form-ui";
-import { AdminSelect } from "@/features/admin/admin-select";
 import { FileUploadField } from "@/features/admin/file-upload";
 import { adminApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import type { DownloadCategory, DownloadFile, LocalizedString } from "@/types";
+import type { DownloadFile, LocalizedString } from "@/types";
 
-const CATEGORIES: DownloadCategory[] = [
-  "catalogs",
-  "guides",
-  "other",
-];
+/** The download center only holds catalogs; the API column stays for compatibility. */
+const CATEGORY = "catalogs";
 
 type FieldErrors = {
   titleEn?: string;
@@ -36,12 +32,10 @@ type FieldErrors = {
 
 export function DownloadForm({ file }: { file?: DownloadFile }) {
   const t = useTranslations("admin");
-  const td = useTranslations("downloads");
   const router = useRouter();
   const isEdit = Boolean(file);
   const [title, setTitle] = useState<LocalizedString>(() => asLocalized(file?.title));
   const [filename, setFilename] = useState(file?.filename ?? "");
-  const [category, setCategory] = useState<DownloadCategory>(file?.category ?? "catalogs");
   const [url, setUrl] = useState(file?.url ?? "");
   const [size, setSize] = useState(file?.size ?? "");
   const [downloadable, setDownloadable] = useState(file?.downloadable ?? true);
@@ -74,7 +68,7 @@ export function DownloadForm({ file }: { file?: DownloadFile }) {
     const payload = {
       title: nextTitle,
       filename: nextFilename,
-      category,
+      category: CATEGORY,
       url: nextUrl,
       fileSize: size || null,
       size,
@@ -117,14 +111,6 @@ export function DownloadForm({ file }: { file?: DownloadFile }) {
                   }}
                   className={cn(adminFieldClass, fieldErrors.filename && "border-red-500")}
                   aria-invalid={Boolean(fieldErrors.filename)}
-                />
-              </Field>
-              <Field label={td("categories")}>
-                <AdminSelect
-                  value={category}
-                  onValueChange={(value) => setCategory(value as DownloadCategory)}
-                  placeholder={td("categories")}
-                  options={CATEGORIES.map((item) => ({ value: item, label: td(item) }))}
                 />
               </Field>
             </div>

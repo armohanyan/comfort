@@ -407,11 +407,18 @@ function CatalogDetailInner({
   const hasMaterial = Boolean(item.material?.trim());
   const hasFinish = Boolean(item.finish?.trim());
   const specRows = [
-    ...specs.map((spec) => ({
-      key: `spec-${spec.key}`,
-      label: getLocalized(spec.label, locale),
-      value: `${spec.value}${spec.unit ? ` ${spec.unit}` : ""}`,
-    })),
+    ...specs.map((spec) => {
+      // Imported specs carry translations; ignore them once the value was edited in admin.
+      const translated =
+        spec.valueLocalized && spec.valueLocalized.en === spec.value
+          ? getLocalized(spec.valueLocalized, locale).trim()
+          : "";
+      return {
+        key: `spec-${spec.key}`,
+        label: getLocalized(spec.label, locale),
+        value: `${translated || spec.value}${spec.unit ? ` ${spec.unit}` : ""}`,
+      };
+    }),
     ...(hasMaterial ? [{ key: "material", label: t("material"), value: item.material }] : []),
     ...(hasFinish ? [{ key: "finish", label: t("finish"), value: item.finish }] : []),
   ];

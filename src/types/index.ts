@@ -54,7 +54,7 @@ export interface DownloadFile {
   id: string;
   filename: string;
   title: LocalizedString;
-  category: DownloadCategory;
+  category?: string | null;
   url: string;
   size?: string;
   downloadable: boolean;
@@ -76,12 +76,21 @@ export interface ContactSocial {
   href: string;
 }
 
+/** Phones grouped under a heading, e.g. "Reception", "Sales department". */
+export interface ContactPhoneGroup {
+  id: string;
+  label: LocalizedString;
+  phones: string[];
+}
+
 export interface ContactSettings {
   /** Optional overrides; empty locales fall back to i18n `contact.title`. */
   title?: LocalizedString;
   /** Optional overrides; empty locales fall back to i18n `contact.subtitle`. */
   subtitle?: LocalizedString;
   phones: string[];
+  /** Labeled phone groups (departments). Shown before the plain `phones` list. */
+  phoneGroups?: ContactPhoneGroup[];
   emails: string[];
   address: LocalizedString;
   hours: LocalizedString;
@@ -141,6 +150,8 @@ export interface ProductSpec {
   label: LocalizedString;
   value: string;
   unit?: string;
+  /** Translated value (catalog import). Used only while `en` still equals `value`. */
+  valueLocalized?: LocalizedString;
 }
 
 export interface ProductDownload {

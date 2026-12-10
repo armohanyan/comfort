@@ -1,44 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CatalogDownloadCard } from "@/components/molecules/catalog-download-card";
 import { Reveal } from "@/components/molecules/reveal";
-import { Badge } from "@/components/atoms/badge";
-import { getLocalized } from "@/data/catalog";
 import { catalogApi } from "@/lib/api";
+import { toPublicCatalogs, type ApiDownload } from "@/lib/downloads";
 import { buildPageMetadata } from "@/lib/seo";
-import { resolveUploadSrc } from "@/lib/utils";
-import type { DownloadFile, LocalizedString } from "@/types";
-import { Download, FileText } from "lucide-react";
-
-/** Keep the public download center focused on real catalog PDFs. */
-const PUBLIC_CATEGORIES = ["catalogs"] as const;
-
-type PublicDownload = {
-  id: string;
-  title: LocalizedString;
-  filename: string;
-  url: string;
-  size?: string;
-  category: string;
-};
-
-function normalizeDownload(file: DownloadFile & { fileSize?: string | null }): PublicDownload | null {
-  if (!file.downloadable) return null;
-  const category = (file.category || "catalogs").toLowerCase();
-  if (!PUBLIC_CATEGORIES.includes(category as (typeof PUBLIC_CATEGORIES)[number])) {
-    return null;
-  }
-  const size =
-    file.size ||
-    (typeof file.fileSize === "string" && file.fileSize.trim() ? file.fileSize : undefined);
-  return {
-    id: file.id,
-    title: file.title,
-    filename: file.filename,
-    url: resolveUploadSrc(file.url),
-    size,
-    category,
-  };
-}
 
 export async function generateMetadata({
   params,
@@ -64,9 +30,7 @@ export default async function DownloadsPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "downloads" });
 
-  const files = ((await catalogApi.downloads(true)) ?? [])
-    .map((file) => normalizeDownload(file as DownloadFile & { fileSize?: string | null }))
-    .filter((file): file is PublicDownload => Boolean(file));
+  const files = toPublicCatalogs((await catalogApi.downloads(true)) as ApiDownload[] | null);
 
   return (
     <section className="bg-background py-20 md:py-28">
@@ -80,41 +44,19 @@ export default async function DownloadsPage({
           </p>
         </Reveal>
 
-        <Reveal className="mb-8">
-          <Badge className="cursor-default px-4 py-2 text-sm">{t("catalogs")}</Badge>
-        </Reveal>
-
         {files.length > 0 ? (
-          <ul className="space-y-4">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5 *:min-w-0">
             {files.map((file, i) => (
-              <Reveal key={file.id} delay={i * 0.04}>
-                <li>
-                  <a
-                    href={file.url}
-                    download={file.filename}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="catalog-panel catalog-shadow group flex items-center gap-5 rounded-3xl border px-6 py-5 transition hover:border-foreground/30"
-                  >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-                      <FileText className="h-5 w-5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-foreground">
-                        {getLocalized(file.title, locale)}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        PDF
-                        {file.size ? ` · ${file.size}` : ""}
-                      </span>
-                    </span>
-                    <span className="inline-flex items-center gap-2 text-sm text-accent">
-                      <Download className="h-4 w-4" />
-                      <Badge>{t("catalogs")}</Badge>
-                    </span>
-                  </a>
-                </li>
-              </Reveal>
+              <li key={file.id} className="h-full">
+                <Reveal delay={i * 0.06} className="h-full">
+                  <CatalogDownloadCard
+                    file={file}
+                    locale={locale}
+                    downloadLabel={t("download")}
+                    headingLevel="h2"
+                  />
+                </Reveal>
+              </li>
             ))}
           </ul>
         ) : (
