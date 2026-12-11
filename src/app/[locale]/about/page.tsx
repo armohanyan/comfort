@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Reveal } from "@/components/molecules/reveal";
 import { PartnersMarquee } from "@/features/about/partners-marquee";
+import { ContactMap } from "@/features/contact/contact-details";
 import { catalogApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
 import { buildPageMetadata } from "@/lib/seo";
@@ -132,6 +133,13 @@ export default async function AboutPage({
           </div>
         </section>
       ) : null}
+
+      {/* Same map as the contact page (address and pin come from admin contact settings). */}
+      <section className="bg-background pb-20 md:pb-28">
+        <div className="container-wide px-4 md:px-8">
+          <ContactMap />
+        </div>
+      </section>
     </>
   );
 }

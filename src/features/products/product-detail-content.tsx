@@ -6,7 +6,10 @@ import { Reveal } from "@/components/molecules/reveal";
 import { ProductCardGrid } from "@/components/molecules/product-card";
 import { CollectionCardGrid } from "@/components/molecules/collection-card";
 import { getLocalized } from "@/data/catalog";
-import { useCategories, useCollections, useProducts } from "@/hooks/use-catalog";
+import { useQuery } from "@tanstack/react-query";
+import { useCategories, useCollections } from "@/hooks/use-catalog";
+import { catalogApi } from "@/lib/api";
+import { normalizeProducts } from "@/lib/normalize";
 import { CatalogDetailContent } from "@/features/products/catalog-detail-content";
 import { CategoryBreadcrumb } from "@/features/products/category-breadcrumb";
 import type { Product } from "@/types";
@@ -17,7 +20,6 @@ export function ProductDetailContent({ product }: { product: Product }) {
   const locale = useLocale();
   const { data: categories = [] } = useCategories();
   const { data: collections = [] } = useCollections();
-  const { data: allProducts = [] } = useProducts();
 
   const productCollectionIds = product.collectionIds?.length
     ? product.collectionIds
@@ -31,18 +33,20 @@ export function ProductDetailContent({ product }: { product: Product }) {
   const category = categories.find((c) => c.id === product.categoryId);
   const productName = getLocalized(product.name, locale);
 
+  // Related products come from the same category only (a small paginated request),
+  // instead of downloading the whole catalog on every product page.
+  const { data: categoryProducts } = useQuery({
+    queryKey: ["related-products", category?.slug],
+    queryFn: () => catalogApi.productsPage({ category: category!.slug, limit: 8, page: 1 }),
+    enabled: Boolean(category?.slug),
+    staleTime: 120_000,
+  });
   const related = useMemo(
     () =>
-      allProducts
-        .filter(
-          (p) =>
-            p.id !== product.id &&
-            (p.categoryId === product.categoryId ||
-              p.collectionIds?.some((id) => productCollectionIds.includes(id)) ||
-              (p.collectionId && productCollectionIds.includes(p.collectionId))),
-        )
+      normalizeProducts(categoryProducts?.items ?? [])
+        .filter((p) => p.id !== product.id)
         .slice(0, 4),
-    [allProducts, product, productCollectionIds],
+    [categoryProducts, product.id],
   );
 
   const collectionsTitle = tAdmin.has("collections")

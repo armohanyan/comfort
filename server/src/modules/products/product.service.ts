@@ -15,15 +15,22 @@ import { fillLocalized } from '../../shared/utils/localized';
 import { sequelize } from '../../shared/database/sequelize';
 import type { ProductOptionInput, ProductVariantInput } from './product.dto';
 
+/**
+ * Options and variants load in their own queries (`separate`): joining them together with
+ * option values and variant links multiplies rows (e.g. 37 variants × 18 values for one
+ * pipe), which made /products take ~2 s. Sorting is done in attachProduct.
+ */
 const matrixInclude = [
   {
     model: ProductOption,
     as: 'options',
+    separate: true,
     include: [{ model: ProductOptionValue, as: 'values' }],
   },
   {
     model: ProductVariant,
     as: 'variants',
+    separate: true,
     include: [
       {
         model: ProductOptionValue,
@@ -77,7 +84,8 @@ function attachProduct(product: Product) {
       const { optionValues: _drop, ...rest } = variant;
       return {
         ...rest,
-        optionValueIds: optionValues.map((value) => value.id),
+        // Sorted so the output is stable whatever order the link rows come back in.
+        optionValueIds: optionValues.map((value) => value.id).sort(),
         isDefault: asBool(variant.isDefault),
       };
     });
@@ -303,16 +311,10 @@ function parsePositiveInt(value: string | string[] | undefined, fallback: number
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+// `id` breaks ties: imported products share one createdAt, and pages must stay stable.
 const listOrder = [
   ['createdAt', 'DESC'],
-  [{ model: ProductOption, as: 'options' }, 'sortOrder', 'ASC'],
-  [
-    { model: ProductOption, as: 'options' },
-    { model: ProductOptionValue, as: 'values' },
-    'sortOrder',
-    'ASC',
-  ],
-  [{ model: ProductVariant, as: 'variants' }, 'sortOrder', 'ASC'],
+  ['id', 'ASC'],
 ] as const;
 
 export class ProductService {
@@ -416,33 +418,8 @@ export class ProductService {
 
   async getBySlugOrId(slugOrId: string) {
     const product =
-      (await Product.findOne({
-        where: { slug: slugOrId },
-        include: matrixInclude,
-        order: [
-          [{ model: ProductOption, as: 'options' }, 'sortOrder', 'ASC'],
-          [
-            { model: ProductOption, as: 'options' },
-            { model: ProductOptionValue, as: 'values' },
-            'sortOrder',
-            'ASC',
-          ],
-          [{ model: ProductVariant, as: 'variants' }, 'sortOrder', 'ASC'],
-        ],
-      })) ??
-      (await Product.findByPk(slugOrId, {
-        include: matrixInclude,
-        order: [
-          [{ model: ProductOption, as: 'options' }, 'sortOrder', 'ASC'],
-          [
-            { model: ProductOption, as: 'options' },
-            { model: ProductOptionValue, as: 'values' },
-            'sortOrder',
-            'ASC',
-          ],
-          [{ model: ProductVariant, as: 'variants' }, 'sortOrder', 'ASC'],
-        ],
-      }));
+      (await Product.findOne({ where: { slug: slugOrId }, include: matrixInclude })) ??
+      (await Product.findByPk(slugOrId, { include: matrixInclude }));
     if (!product) throw AppError.notFound('Product not found');
     return attachProduct(product);
   }

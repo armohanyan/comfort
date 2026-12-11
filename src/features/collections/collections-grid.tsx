@@ -4,48 +4,39 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/molecules/reveal";
 import { CollectionCardGrid } from "@/components/molecules/collection-card";
-import {
-  useCategories,
-  useCollections,
-  useProducts,
-} from "@/hooks/use-catalog";
+import { useCategories, useCollections } from "@/hooks/use-catalog";
 import { productsInCategory } from "@/lib/category-tree";
 import { CategoryTreeNav } from "@/features/products/category-tree-nav";
-import type { Collection, Product, ProductCategory } from "@/types";
+import type { Collection, ProductCategory } from "@/types";
+
+/** Which accessories a product in a category links to (no other product data needed). */
+export type ProductCollectionLink = { categoryId: string; collectionIds: string[] };
 
 export function CollectionsGrid({
   initialCollections,
   initialCategories,
-  initialProducts,
+  productLinks = [],
 }: {
   initialCollections?: Collection[];
   initialCategories?: ProductCategory[];
-  /** Lightweight product list used only for category→collection filtering */
-  initialProducts?: Product[];
+  productLinks?: ProductCollectionLink[];
 }) {
   const t = useTranslations("collections");
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const { data: collections = [] } = useCollections(initialCollections);
-  const { data: products = [] } = useProducts(initialProducts);
   const { data: categories = [] } = useCategories(initialCategories);
 
   const filtered = useMemo(() => {
     if (!activeCategoryId) return collections;
 
     const matchingCollectionIds = new Set<string>();
-    for (const product of products) {
-      if (!productsInCategory(activeCategoryId, categories, product.categoryId)) {
-        continue;
-      }
-      if (product.collectionIds?.length) {
-        for (const id of product.collectionIds) matchingCollectionIds.add(id);
-      } else if (product.collectionId) {
-        matchingCollectionIds.add(product.collectionId);
-      }
+    for (const link of productLinks) {
+      if (!productsInCategory(activeCategoryId, categories, link.categoryId)) continue;
+      for (const id of link.collectionIds) matchingCollectionIds.add(id);
     }
 
     return collections.filter((col) => matchingCollectionIds.has(col.id));
-  }, [activeCategoryId, categories, collections, products]);
+  }, [activeCategoryId, categories, collections, productLinks]);
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[280px_minmax(0,1fr)]">

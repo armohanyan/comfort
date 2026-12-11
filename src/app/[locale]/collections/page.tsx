@@ -33,6 +33,18 @@ export default async function CollectionsPage({
     loadCategories(),
     loadProducts(),
   ]);
+  // Only the category → accessory links are needed on this page; sending whole products
+  // (variants, specs, descriptions) made the HTML ~650 KB.
+  const productLinks = products
+    .map((product) => ({
+      categoryId: product.categoryId,
+      collectionIds: product.collectionIds?.length
+        ? product.collectionIds
+        : product.collectionId
+          ? [product.collectionId]
+          : [],
+    }))
+    .filter((link) => link.collectionIds.length > 0);
 
   return (
     <section className="catalog-surface min-h-screen py-20 md:py-28">
@@ -45,7 +57,7 @@ export default async function CollectionsPage({
         <CollectionsGrid
           initialCollections={collections}
           initialCategories={categories}
-          initialProducts={products}
+          productLinks={productLinks}
         />
       </div>
     </section>

@@ -6,7 +6,9 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { ChipSwiper } from "@/components/molecules/chip-swiper";
 import { getLocalized } from "@/data/catalog";
-import { useCategories, useProducts } from "@/hooks/use-catalog";
+import { useQuery } from "@tanstack/react-query";
+import { useCategories } from "@/hooks/use-catalog";
+import { catalogApi } from "@/lib/api";
 import { categoryBreadcrumbChain } from "@/lib/category-tree";
 
 export function CollectionBreadcrumb({
@@ -18,16 +20,19 @@ export function CollectionBreadcrumb({
   const tCollections = useTranslations("collections");
   const tCategories = useTranslations("categories");
   const searchParams = useSearchParams();
-  const { data: products = [] } = useProducts();
   const { data: categories = [] } = useCategories();
 
   const fromProductSlug =
     searchParams.get("from") === "product"
       ? searchParams.get("product")
       : null;
-  const fromProduct = fromProductSlug
-    ? products.find((product) => product.slug === fromProductSlug)
-    : null;
+  // Only the product we came from is needed, not the whole catalog.
+  const { data: fromProduct } = useQuery({
+    queryKey: ["product", fromProductSlug],
+    queryFn: () => catalogApi.product(fromProductSlug!),
+    enabled: Boolean(fromProductSlug),
+    staleTime: 120_000,
+  });
   const productCategory = fromProduct
     ? categories.find((category) => category.id === fromProduct.categoryId)
     : null;
