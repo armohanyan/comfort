@@ -12,13 +12,10 @@ import {
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Download, Expand, FileText } from "lucide-react";
+import { Download, Expand, FileText } from "lucide-react";
 import { ProductViewer3D } from "@/features/viewer/product-viewer-3d";
 import { Badge } from "@/components/atoms/badge";
-import { Button } from "@/components/atoms/button";
-import { Link } from "@/i18n/routing";
 import { SwatchRow } from "@/components/molecules/chip-swiper";
-import { ExpandableText } from "@/components/molecules/expandable-text";
 import { ImageLightbox } from "@/components/molecules/image-lightbox";
 import { ProductCutoutImage } from "@/components/molecules/product-cutout-image";
 import { Reveal } from "@/components/molecules/reveal";
@@ -766,14 +763,26 @@ function CatalogDetailInner({
             </Reveal>
           ) : null}
 
-          <Reveal delay={0.15} className="py-6">
-            <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
-              <Link href="/contact">
-                {t("requestQuote")}
-                <ArrowUpRight />
-              </Link>
-            </Button>
-          </Reveal>
+          {hasSpecs ? (
+            <Reveal delay={0.14} className="py-6">
+              <h2 className="display mb-4 text-xl text-foreground md:text-2xl">
+                {t("specs")}
+              </h2>
+              <dl className="catalog-panel divide-y divide-border rounded-[5px] border">
+                {specRows.map((row) => (
+                  <div
+                    key={row.key}
+                    className="flex items-start justify-between gap-3 px-4 py-3.5 sm:items-center sm:gap-4 sm:px-6 sm:py-4"
+                  >
+                    <dt className="min-w-0 text-sm text-muted-foreground">{row.label}</dt>
+                    <dd className="shrink-0 text-right text-sm font-medium text-foreground">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          ) : null}
 
           {downloads.length > 0 && (
             <Reveal delay={0.2} className="py-6">
@@ -832,54 +841,16 @@ function CatalogDetailInner({
         </section>
       ) : null}
 
-      {description || hasSpecs ? (
-        <section
-          className={cn(
-            "mt-16 grid items-start gap-10 border-t border-border pt-12 md:mt-20 md:pt-16",
-            description &&
-              hasSpecs &&
-              "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16",
-          )}
-        >
-          {description ? (
-            <Reveal>
-              <div className="max-w-2xl">
-                <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
-                  {t("description")}
-                </h2>
-                <ExpandableText
-                  className="font-montserratarm text-[13px] leading-relaxed text-muted-foreground md:text-base"
-                  moreLabel={t("showMore")}
-                  lessLabel={t("showLess")}
-                >
-                  {description}
-                </ExpandableText>
-              </div>
-            </Reveal>
-          ) : null}
-
-          {hasSpecs ? (
-            <Reveal delay={0.1}>
-              <div className={cn(!description && "max-w-3xl")}>
-                <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
-                  {t("specs")}
-                </h2>
-                <dl className="catalog-panel divide-y divide-border rounded-[5px] border">
-                  {specRows.map((row) => (
-                    <div
-                      key={row.key}
-                      className="flex items-start justify-between gap-3 px-4 py-3.5 sm:items-center sm:gap-4 sm:px-6 sm:py-4"
-                    >
-                      <dt className="min-w-0 text-sm text-muted-foreground">{row.label}</dt>
-                      <dd className="shrink-0 text-right text-sm font-medium text-foreground">
-                        {row.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </Reveal>
-          ) : null}
+      {description ? (
+        <section className="mt-10 md:mt-12">
+          <Reveal>
+            <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
+              {t("description")}
+            </h2>
+            <p className="max-w-4xl whitespace-pre-line font-montserratarm text-[13px] leading-relaxed text-muted-foreground md:text-base">
+              {description}
+            </p>
+          </Reveal>
         </section>
       ) : null}
 

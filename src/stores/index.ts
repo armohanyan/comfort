@@ -6,19 +6,15 @@ import type { ConfiguratorState, VisualizerState, CalculatorInput, CalculatorRes
 interface UiState {
   mobileNavOpen: boolean;
   searchOpen: boolean;
-  loadingScreen: boolean;
   setMobileNavOpen: (open: boolean) => void;
   setSearchOpen: (open: boolean) => void;
-  setLoadingScreen: (open: boolean) => void;
 }
 
 export const useUiStore = create<UiState>((set) => ({
   mobileNavOpen: false,
   searchOpen: false,
-  loadingScreen: true,
   setMobileNavOpen: (mobileNavOpen) => set({ mobileNavOpen }),
   setSearchOpen: (searchOpen) => set({ searchOpen }),
-  setLoadingScreen: (loadingScreen) => set({ loadingScreen }),
 }));
 
 interface ConfiguratorStore extends ConfiguratorState {
