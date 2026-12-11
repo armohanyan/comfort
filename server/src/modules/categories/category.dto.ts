@@ -7,6 +7,7 @@ export const createCategoryDto = z.object({
   description: localizedSchema.optional(),
   image: z.string().nullable().optional(),
   parentId: z.string().nullable().optional(),
+  titleName: localizedSchema.nullable().optional(),
 });
 
 export const updateCategoryDto = createCategoryDto.partial();

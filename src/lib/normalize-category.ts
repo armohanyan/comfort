@@ -18,6 +18,12 @@ export function normalizeCategory(raw: unknown): ProductCategory {
       (item.parentId as string | null | undefined) ??
       (item.parent_id as string | null | undefined) ??
       null,
+    titleName: (() => {
+      const raw = item.titleName ?? item.title_name;
+      if (!raw) return null;
+      const value = asLocalized(raw);
+      return value.en || value.ru || value.am ? value : null;
+    })(),
     productCount: Number.isFinite(productCount) ? productCount : 0,
   };
 }

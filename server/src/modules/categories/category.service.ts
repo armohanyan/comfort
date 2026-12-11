@@ -47,6 +47,15 @@ function isDescendantOf(
   return false;
 }
 
+/** Localized text that may be left empty: trimmed per language, `null` when all are blank. */
+function optionalLocalized(value: unknown): Record<string, string> | null {
+  if (!value || typeof value !== 'object') return null;
+  const raw = value as Record<string, unknown>;
+  const text = (key: string) => (typeof raw[key] === 'string' ? (raw[key] as string).trim() : '');
+  const result = { en: text('en'), ru: text('ru'), am: text('am') };
+  return result.en || result.ru || result.am ? result : null;
+}
+
 export class CategoryService {
   private async attachProductCounts(categories: Category[]) {
     const rows = categories.map((category) => category.toJSON() as CategoryRow);
@@ -102,6 +111,7 @@ export class CategoryService {
       const description = fillLocalized(data.description as Record<string, string>);
       data.description = description.en || description.ru || description.am ? description : null;
     }
+    if ('titleName' in data) data.titleName = optionalLocalized(data.titleName);
     return Category.create({ id, ...data, slug } as Category['_creationAttributes']);
   }
 
@@ -132,6 +142,7 @@ export class CategoryService {
       const description = fillLocalized(data.description as Record<string, string>);
       data.description = description.en || description.ru || description.am ? description : null;
     }
+    if ('titleName' in data) data.titleName = optionalLocalized(data.titleName);
     await item.update(data);
     return item;
   }

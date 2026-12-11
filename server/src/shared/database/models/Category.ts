@@ -8,6 +8,8 @@ export interface CategoryAttributes {
   description: Record<string, string> | null;
   image: string | null;
   parentId: string | null;
+  /** Singular name used in product titles ("Skirting board"). */
+  titleName: Record<string, string> | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -19,6 +21,7 @@ export class Category extends Model<CategoryAttributes> implements CategoryAttri
   declare description: Record<string, string> | null;
   declare image: string | null;
   declare parentId: string | null;
+  declare titleName: Record<string, string> | null;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 
@@ -33,6 +36,7 @@ Category.init(
     description: { type: DataTypes.JSON, allowNull: true },
     image: { type: DataTypes.STRING(500), allowNull: true },
     parentId: { type: DataTypes.CHAR(36), allowNull: true },
+    titleName: { type: DataTypes.JSON, allowNull: true },
   },
   { sequelize, tableName: 'categories', modelName: 'Category' },
 );

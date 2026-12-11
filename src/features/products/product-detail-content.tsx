@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useCategories, useCollections } from "@/hooks/use-catalog";
 import { catalogApi } from "@/lib/api";
 import { normalizeProducts } from "@/lib/normalize";
+import { categoryTitleName } from "@/lib/product-title";
 import { CatalogDetailContent } from "@/features/products/catalog-detail-content";
 import { CategoryBreadcrumb } from "@/features/products/category-breadcrumb";
 import type { Product } from "@/types";
@@ -32,6 +33,10 @@ export function ProductDetailContent({ product }: { product: Product }) {
   );
   const category = categories.find((c) => c.id === product.categoryId);
   const productName = getLocalized(product.name, locale);
+  // Category (or nearest parent) title name from admin; empty keeps the plain product title.
+  const titleCategoryName = categoryTitleName(product.categoryId, categories, (value) =>
+    getLocalized(value, locale),
+  );
 
   // Related products come from the same category only (a small paginated request),
   // instead of downloading the whole catalog on every product page.
@@ -66,6 +71,7 @@ export function ProductDetailContent({ product }: { product: Product }) {
       />
       <CatalogDetailContent
         item={product}
+        titleCategoryName={titleCategoryName}
         footer={
           <>
             {linkedCollections.length > 0 && (

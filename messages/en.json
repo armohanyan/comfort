@@ -557,7 +557,9 @@
     "removePhoneGroup": "Remove",
     "addPhoneGroup": "Add group",
     "phonesCommaHint": "Separate several numbers with commas.",
-    "otherPhones": "Other phones (no department)"
+    "otherPhones": "Other phones (no department)",
+    "categoryTitleName": "Name in product titles",
+    "categoryTitleNameHint": "Singular name used to build product titles automatically, e.g. \"Skirting board\" → Skirting board 80mm 2,2m \"Ideal Standart\", 341 Alder. Leave empty to use a parent category’s name; if none is set, titles stay as the product name."
   },
   "common": {
     "loading": "Loading",

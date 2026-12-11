@@ -24,6 +24,7 @@ import { ProductCutoutImage } from "@/components/molecules/product-cutout-image"
 import { Reveal } from "@/components/molecules/reveal";
 import { ProductOptionSelectors } from "@/features/products/product-option-selectors";
 import { isValidModelUrl } from "@/lib/product-model";
+import { buildProductTitle, type TitlePart } from "@/lib/product-title";
 import {
   defaultVariantSelection,
   findVariantBySelection,
@@ -160,17 +161,25 @@ export type CatalogDetailItem = {
 export function CatalogDetailContent({
   item,
   footer,
+  titleCategoryName,
 }: {
   item: CatalogDetailItem;
   footer?: ReactNode;
+  /** Category title name (localized); when set the title is built automatically. */
+  titleCategoryName?: string;
 }) {
   return (
     <Suspense
       fallback={
-        <CatalogDetailInner item={item} footer={footer} preferredVariantId={null} />
+        <CatalogDetailInner
+          item={item}
+          footer={footer}
+          preferredVariantId={null}
+          titleCategoryName={titleCategoryName}
+        />
       }
     >
-      <CatalogDetailWithSearch item={item} footer={footer} />
+      <CatalogDetailWithSearch item={item} footer={footer} titleCategoryName={titleCategoryName} />
     </Suspense>
   );
 }
@@ -178,9 +187,11 @@ export function CatalogDetailContent({
 function CatalogDetailWithSearch({
   item,
   footer,
+  titleCategoryName,
 }: {
   item: CatalogDetailItem;
   footer?: ReactNode;
+  titleCategoryName?: string;
 }) {
   const searchParams = useSearchParams();
   return (
@@ -188,6 +199,7 @@ function CatalogDetailWithSearch({
       item={item}
       footer={footer}
       preferredVariantId={searchParams.get("v")}
+      titleCategoryName={titleCategoryName}
     />
   );
 }
@@ -196,10 +208,12 @@ function CatalogDetailInner({
   item,
   footer,
   preferredVariantId,
+  titleCategoryName,
 }: {
   item: CatalogDetailItem;
   footer?: ReactNode;
   preferredVariantId: string | null;
+  titleCategoryName?: string;
 }) {
   const t = useTranslations("product");
   const locale = useLocale();
@@ -320,13 +334,28 @@ function CatalogDetailInner({
     return parts.join(" · ");
   }, [hasMatrix, options, selectedByOptionId, locale]);
 
-  const displayTitle = hasMatrix
-    ? matrixTitleSuffix
-      ? `${baseTitle} - ${matrixTitleSuffix}`
-      : baseTitle
-    : selectedVariantName && selectedVariantName.length <= 48
-      ? `${baseTitle} - ${selectedVariantName}`
-      : baseTitle;
+  // Selected values with their option, for the automatic title (category name set in admin).
+  const titleParts: TitlePart[] = hasMatrix
+    ? options.flatMap((option) => {
+        const value = option.values.find((entry) => entry.id === selectedByOptionId[option.id]);
+        const label = value ? getLocalized(value.label, locale).trim() || value.value.trim() : "";
+        return label
+          ? [{ key: option.key, optionLabel: getLocalized(option.label, locale), value: label, uiType: option.uiType }]
+          : [];
+      })
+    : selectedVariantName && galleryVariants.length > 1
+      ? [{ key: "color", value: selectedVariantName }]
+      : [];
+
+  const displayTitle = titleCategoryName
+    ? buildProductTitle({ categoryName: titleCategoryName, productName: baseTitle, parts: titleParts, locale })
+    : hasMatrix
+      ? matrixTitleSuffix
+        ? `${baseTitle} - ${matrixTitleSuffix}`
+        : baseTitle
+      : selectedVariantName && selectedVariantName.length <= 48
+        ? `${baseTitle} - ${selectedVariantName}`
+        : baseTitle;
 
   const activePrice =
     hasMatrix && activeMatrixVariant?.price != null

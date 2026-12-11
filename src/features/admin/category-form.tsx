@@ -42,6 +42,9 @@ export function CategoryForm({
   const [description, setDescription] = useState<LocalizedString>(() =>
     asLocalized(category?.description),
   );
+  const [titleName, setTitleName] = useState<LocalizedString>(() =>
+    asLocalized(category?.titleName),
+  );
   const [slug, setSlug] = useState(category?.slug ?? "");
   const [image, setImage] = useState(() => {
     const raw = category?.image?.trim() ?? "";
@@ -96,6 +99,7 @@ export function CategoryForm({
     const payload = {
       name: nextName,
       description: asLocalized(description),
+      titleName: asLocalized(titleName),
       slug: nextSlug,
       image: image.trim() || null,
       parentId: parentId || null,
@@ -168,6 +172,16 @@ export function CategoryForm({
               <Field label={t("images")}>
                 <FileUploadField value={image} onChange={setImage} accept="image/*" label={t("upload")} />
               </Field>
+            </div>
+          </Section>
+          <Section title={t("categoryTitleName")}>
+            <p className="text-xs text-muted-foreground">{t("categoryTitleNameHint")}</p>
+            <div className="mt-3">
+              <LocalizedInputs
+                label={t("categoryTitleName")}
+                value={titleName}
+                onChange={(value) => setTitleName(asLocalized(value))}
+              />
             </div>
           </Section>
           <Section title={t("description")}>

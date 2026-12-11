@@ -20,6 +20,8 @@ export interface ProductCategory {
   description: LocalizedString;
   image: string;
   parentId?: string | null;
+  /** Singular name for product titles ("Skirting board"); empty = no automatic title. */
+  titleName?: LocalizedString | null;
   productCount: number;
 }
 
