@@ -6,10 +6,8 @@ import { getLocalized } from "@/data/catalog";
 import {
   CATALOG_PAGE_SIZE,
   loadCollection,
-  loadCollections,
   loadProductsPage,
 } from "@/lib/catalog-source";
-import { routing } from "@/i18n/routing";
 import { buildPageMetadata, siteUrl } from "@/lib/seo";
 import {
   BreadcrumbJsonLd,
@@ -18,17 +16,13 @@ import {
 } from "@/components/seo/json-ld";
 import { firstMedia } from "@/lib/utils";
 
+// Reads ?page per request, so this route can't be prerendered at build time.
+export const dynamic = "force-dynamic";
+
 function parsePage(raw: string | string[] | undefined) {
   const value = Array.isArray(raw) ? raw[0] : raw;
   const page = Number.parseInt(value ?? "1", 10);
   return Number.isFinite(page) && page > 0 ? page : 1;
-}
-
-export async function generateStaticParams() {
-  const collections = await loadCollections();
-  return routing.locales.flatMap((locale) =>
-    collections.map((collection) => ({ locale, slug: collection.slug })),
-  );
 }
 
 export async function generateMetadata({

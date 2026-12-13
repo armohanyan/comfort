@@ -8,12 +8,10 @@ import {
   CATALOG_PAGE_SIZE,
   loadProduct,
   loadCategory,
-  loadProducts,
   loadCategories,
   loadProductsPage,
 } from "@/lib/catalog-source";
 import { categoryBreadcrumbChain, childCategories } from "@/lib/category-tree";
-import { routing } from "@/i18n/routing";
 import { buildPageMetadata, siteUrl } from "@/lib/seo";
 import {
   ProductJsonLd,
@@ -22,24 +20,13 @@ import {
 } from "@/components/seo/json-ld";
 import { firstMedia } from "@/lib/utils";
 
+// Reads ?page per request, so this route can't be prerendered at build time.
+export const dynamic = "force-dynamic";
+
 function parsePage(raw: string | string[] | undefined) {
   const value = Array.isArray(raw) ? raw[0] : raw;
   const page = Number.parseInt(value ?? "1", 10);
   return Number.isFinite(page) && page > 0 ? page : 1;
-}
-
-export async function generateStaticParams() {
-  const [products, categories] = await Promise.all([loadProducts(), loadCategories()]);
-  const slugs = [
-    ...products.map((product) => product.slug),
-    ...categories.map((category) => category.slug),
-  ];
-  return routing.locales.flatMap((locale) =>
-    slugs.map((slug) => ({
-      locale,
-      slug,
-    })),
-  );
 }
 
 export async function generateMetadata({
