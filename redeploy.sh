@@ -39,7 +39,9 @@ install_deps .
 install_deps server
 
 echo "==> Building frontend..."
-npm run build
+# next.config.ts bakes the /uploads rewrite target at build time; without these
+# it falls back to port 4000, where nothing listens on this VPS.
+API_PORT="${API_PORT}" API_URL="http://127.0.0.1:${API_PORT}/api" npm run build
 
 echo "==> Building API..."
 npm run build --prefix server
