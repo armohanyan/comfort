@@ -19,9 +19,9 @@ export function CategoriesSection({
   if ((!initialCategories?.length && isLoading) || parents.length === 0) return null;
 
   return (
-    <section className="catalog-surface py-20 md:py-28">
+    <section className="catalog-surface py-10 sm:py-20 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <Reveal className="mb-12">
+        <Reveal className="mb-6 sm:mb-12">
           <h2 className="display text-2xl text-foreground md:text-3xl lg:text-4xl">
             {t("title")}
           </h2>

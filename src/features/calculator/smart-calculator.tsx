@@ -59,15 +59,11 @@ export function SmartCalculator({ className }: { className?: string }) {
   }, [input, locale, result, t, tc]);
 
   return (
-    <section className={cn("container-wide py-10 lg:py-16", className)}>
-      <header className="mb-10 max-w-2xl">
-        <h1 className="display text-2xl md:text-3xl">{t("title")}</h1>
-        <p className="mt-3 text-muted-foreground">{t("subtitle")}</p>
-      </header>
+    <section className={className}>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,480px)_1fr] xl:gap-12">
         <form
-          className="glass space-y-5 rounded-3xl p-6 shadow-soft"
+          className="glass space-y-5 rounded-3xl p-4 shadow-soft sm:p-6"
           onSubmit={(e) => {
             e.preventDefault();
             handleCalculate();
@@ -221,7 +217,7 @@ export function SmartCalculator({ className }: { className?: string }) {
           </Button>
         </form>
 
-        <aside className="glass flex flex-col rounded-3xl p-6 shadow-soft">
+        <aside className="glass flex flex-col rounded-3xl p-4 shadow-soft sm:p-6">
           <h2 className="display mb-6 text-2xl">{t("results")}</h2>
 
           {result ? (

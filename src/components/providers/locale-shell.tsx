@@ -46,7 +46,7 @@ export function LocaleShell({
   return (
     <>
       {header}
-      <main id="main-content" className="min-h-screen overflow-x-clip">
+      <main id="main-content" className="overflow-x-clip md:min-h-screen">
         {children}
       </main>
       {footer}

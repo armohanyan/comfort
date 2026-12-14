@@ -14,12 +14,6 @@ import { ThemeToggle } from "@/components/molecules/theme-toggle";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores";
 
-const mobileExtra = [
-  { key: "production" as const, href: "/production" },
-  { key: "blog" as const, href: "/blog" },
-  { key: "partners" as const, href: "/partners" },
-];
-
 export function SiteHeader() {
   const t = useTranslations("nav");
   const pathname = usePathname();
@@ -143,16 +137,6 @@ export function SiteHeader() {
                 variant="mobile"
                 onNavigate={closeMobile}
               />
-              {mobileExtra.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className="text-base text-muted-foreground"
-                  onClick={closeMobile}
-                >
-                  {t(item.key)}
-                </Link>
-              ))}
               <a
                 href="https://www.comfort.am"
                 target="_blank"

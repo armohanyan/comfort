@@ -44,7 +44,7 @@ export function ContactIntro() {
       <h1 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
         {title}
       </h1>
-      <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-base leading-relaxed text-muted-foreground md:mt-5">
         {subtitle}
       </p>
     </>
@@ -75,7 +75,7 @@ export function ContactDetails() {
           <h2 className="display mb-6 text-xl text-foreground md:text-2xl">
             {t("contactDetails")}
           </h2>
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+          <div className="rounded-3xl border border-border bg-card p-4 shadow-soft sm:p-6">
             {(address || hours) && (
               <div className="space-y-2">
                 {address && (

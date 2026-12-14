@@ -47,9 +47,9 @@ export default async function CollectionsPage({
     .filter((link) => link.collectionIds.length > 0);
 
   return (
-    <section className="catalog-surface min-h-screen py-20 md:py-28">
+    <section className="catalog-surface min-h-screen pt-28 pb-14 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <Reveal className="mb-16 max-w-3xl">
+        <Reveal className="mb-6 max-w-3xl md:mb-16">
           <h1 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
             {t("title")}
           </h1>

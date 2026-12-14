@@ -82,7 +82,7 @@ export function ContactForm({ className }: { className?: string }) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       className={cn(
-        "space-y-6 rounded-3xl border border-border bg-card p-6 shadow-soft md:p-10",
+        "space-y-5 rounded-3xl border border-border bg-card p-4 shadow-soft sm:p-6 md:space-y-6 md:p-10",
         className,
       )}
       noValidate

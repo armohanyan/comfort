@@ -29,13 +29,13 @@ export default async function CalculatorPage({
   const t = await getTranslations({ locale, namespace: "calculator" });
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section className="bg-background pt-28 pb-12 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <Reveal className="mb-16 max-w-3xl">
+        <Reveal className="mb-6 max-w-3xl md:mb-16">
           <h1 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
             {t("title")}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground md:mt-5">
             {t("subtitle")}
           </p>
         </Reveal>

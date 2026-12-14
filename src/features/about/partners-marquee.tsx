@@ -25,7 +25,7 @@ function PartnerLogo({
     <img
       src={partner.logo}
       alt={title}
-      className="max-h-14 w-auto max-w-[140px] object-contain sm:max-h-16 sm:max-w-[160px]"
+      className="max-h-12 w-auto max-w-[96px] rounded-md object-contain sm:max-h-16 sm:max-w-[160px]"
       loading="lazy"
       decoding="async"
     />
@@ -37,7 +37,7 @@ function PartnerLogo({
         href={partner.websiteUrl}
         target="_blank"
         rel="noreferrer"
-        className="flex h-20 w-40 shrink-0 items-center justify-center px-4 opacity-80 transition hover:opacity-100"
+        className="flex h-16 w-28 shrink-0 items-center justify-center px-2 opacity-80 transition hover:opacity-100 sm:h-20 sm:w-40 sm:px-4"
         title={title}
       >
         {logo}
@@ -47,7 +47,7 @@ function PartnerLogo({
 
   return (
     <div
-      className="flex h-20 w-40 shrink-0 items-center justify-center px-4 opacity-80"
+      className="flex h-16 w-28 shrink-0 items-center justify-center px-2 opacity-80 sm:h-20 sm:w-40 sm:px-4"
       title={title}
     >
       {logo}
@@ -92,15 +92,13 @@ export function PartnersMarquee({
   const track = [...half, ...half];
 
   return (
-    <div className={cn("relative overflow-hidden", className)}>
-      <div
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-muted/30 to-transparent md:w-20"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-muted/30 to-transparent md:w-20"
-        aria-hidden
-      />
+    // Fade the edges with a mask (not overlay boxes), so it blends with any background.
+    <div
+      className={cn(
+        "relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]",
+        className,
+      )}
+    >
       <div
         className="partners-marquee flex w-max items-center"
         style={{ ["--marquee-duration" as string]: `${durationSec}s` }}

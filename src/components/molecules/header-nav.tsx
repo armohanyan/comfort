@@ -360,7 +360,7 @@ function MobileCategoryNode({
           href={`/products/${category.slug}`}
           onClick={onNavigate}
           className={cn(
-            "display min-w-0 flex-1 py-1 uppercase leading-snug tracking-[0.05em]",
+            "display min-w-0 flex-1 py-1 leading-snug",
             depth === 0
               ? "text-base text-foreground/90"
               : "text-sm text-muted-foreground",
@@ -408,7 +408,7 @@ function MobileProductsLinks({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <Link
         href="/products"
-        className="display block py-1 text-base uppercase tracking-[0.05em] text-muted-foreground"
+        className="display block py-1 text-base text-muted-foreground"
         onClick={onNavigate}
       >
         {t("viewAll")}

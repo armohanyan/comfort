@@ -33,9 +33,9 @@ export default async function DownloadsPage({
   const files = toPublicCatalogs((await catalogApi.downloads(true)) as ApiDownload[] | null);
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section className="bg-background pt-28 pb-12 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <Reveal className="mb-12 max-w-3xl md:mb-16">
+        <Reveal className="mb-8 max-w-3xl md:mb-16">
           <h1 className="display text-3xl text-foreground md:text-4xl lg:text-5xl">
             {t("title")}
           </h1>

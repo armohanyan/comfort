@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/routing";
@@ -204,17 +204,46 @@ export function CategoryTreeNav({
   // `null` = untouched: collapsed on mobile, expanded from `lg` (sidebar layout) via CSS,
   // so SSR and the first client render match.
   const [expanded, setExpanded] = useState<boolean | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const activeId = activeCategoryId ?? "";
   const catalogLabel = t.has("catalog") ? t("catalog") : "Catalog";
+
+  // Mobile: a tap outside the open panel closes it (desktop keeps the sidebar open).
+  useEffect(() => {
+    if (expanded !== true) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (window.matchMedia("(min-width: 1024px)").matches) return;
+      if (navRef.current?.contains(event.target as Node)) return;
+      setExpanded(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [expanded]);
 
   if (roots.length === 0) return null;
 
   const isDefault = expanded === null;
-  const toggle = () =>
-    setExpanded((value) => !(value ?? window.matchMedia("(min-width: 1024px)").matches));
+  const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
+  const toggle = () => setExpanded((value) => !(value ?? isDesktop()));
+
+  // Mobile: picking a final (leaf) category closes the panel so results are visible.
+  // Parents stay open so their subcategories can still be chosen.
+  const handleSelect = onSelect
+    ? (categoryId: string | null) => {
+        onSelect(categoryId);
+        if (
+          categoryId &&
+          !isDesktop() &&
+          childCategories(categories, categoryId).length === 0
+        ) {
+          setExpanded(false);
+        }
+      }
+    : undefined;
 
   return (
     <nav
+      ref={navRef}
       aria-label={catalogLabel}
       className="catalog-panel display overflow-hidden rounded-[5px] border border-border"
     >
@@ -250,7 +279,7 @@ export function CategoryTreeNav({
                 expandAll || (defaultExpandFirst && index === 0)
               }
               expandAll={expandAll}
-              onSelect={onSelect}
+              onSelect={handleSelect}
             />
           ))}
         </div>

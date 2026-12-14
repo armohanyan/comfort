@@ -32,13 +32,13 @@ export default async function ContactPage({
   setRequestLocale(locale);
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section className="bg-background pt-28 pb-12 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <Reveal className="mb-16 max-w-3xl">
+        <Reveal className="mb-6 max-w-3xl md:mb-16">
           <ContactIntro />
         </Reveal>
 
-        <div className="grid gap-16 lg:grid-cols-5 lg:gap-20">
+        <div className="grid gap-10 md:gap-16 lg:grid-cols-5 lg:gap-20">
           <div className="lg:col-span-3">
             <ContactForm />
           </div>

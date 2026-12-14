@@ -102,10 +102,14 @@ export function HeroSection() {
           <div className="max-w-3xl">
             <Reveal delay={0.1}>
               <h1 className="display text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
-                <span className="flex flex-col gap-1.5 text-[1.75rem] leading-none tracking-tight sm:hidden">
-                  {titleParts.map((part) => (
-                    <span key={part}>{part}.</span>
-                  ))}
+                {/* Mobile: two lines — "A. B." then "C." */}
+                <span className="flex flex-col gap-1.5 text-[clamp(1.125rem,calc((100vw-4rem)/13.5),1.75rem)] leading-tight tracking-tight sm:hidden">
+                  <span className="whitespace-nowrap">
+                    {titleParts.slice(0, 2).map((part) => `${part}.`).join(" ")}
+                  </span>
+                  {titleParts.length > 2 ? (
+                    <span>{titleParts.slice(2).map((part) => `${part}.`).join(" ")}</span>
+                  ) : null}
                 </span>
                 {stackTitle ? (
                   <span className="hidden flex-col gap-1 text-4xl leading-[1.1] tracking-tight sm:flex md:gap-1.5 md:text-6xl lg:text-7xl">

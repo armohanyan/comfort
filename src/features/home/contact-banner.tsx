@@ -33,7 +33,7 @@ export function ContactBanner() {
   const showrooms = settings?.showrooms ?? [];
 
   return (
-    <section className="bg-comfort-ink py-12 md:py-16">
+    <section className="bg-comfort-ink py-10 sm:py-12 md:py-16">
       <div className="container-wide px-4 md:px-8">
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch lg:gap-10">

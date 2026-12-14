@@ -46,9 +46,9 @@ export function CollectionsSection({
   };
 
   return (
-    <section className="overflow-x-clip bg-secondary/50 py-20 md:py-28">
+    <section className="overflow-x-clip bg-secondary/50 py-10 sm:py-20 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <Reveal className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal className="mb-6 flex flex-col gap-3 sm:mb-12 sm:gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="display text-2xl text-foreground md:text-3xl lg:text-4xl">
             {t("title")}
           </h2>
@@ -104,7 +104,7 @@ export function CollectionsSection({
               ))}
             </Swiper>
 
-            <div className="collections-swiper-pagination mt-8" />
+            <div className="collections-swiper-pagination mt-5 sm:mt-8" />
 
             <button
               ref={prevBtnRef}

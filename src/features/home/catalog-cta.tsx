@@ -24,7 +24,7 @@ export function CatalogCta() {
   if (items.length === 0) return null;
 
   return (
-    <section className="bg-secondary/50 py-14 md:py-20">
+    <section className="bg-secondary/50 py-10 sm:py-14 md:py-20">
       <div className="container-wide px-4 md:px-8">
         <Reveal className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">

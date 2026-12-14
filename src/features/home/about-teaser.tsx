@@ -12,9 +12,9 @@ export function AboutTeaser() {
   const t = useTranslations("about");
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section className="bg-background py-10 sm:py-20 md:py-28">
       <div className="container-wide px-4 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-6 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="mb-4 text-xs font-medium tracking-[0.2em] uppercase text-accent">
               Comfort

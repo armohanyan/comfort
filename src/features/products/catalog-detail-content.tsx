@@ -774,8 +774,9 @@ function CatalogDetailInner({
                     key={row.key}
                     className="flex items-start justify-between gap-3 px-4 py-3.5 sm:items-center sm:gap-4 sm:px-6 sm:py-4"
                   >
-                    <dt className="min-w-0 text-sm text-muted-foreground">{row.label}</dt>
-                    <dd className="shrink-0 text-right text-sm font-medium text-foreground">
+                    <dt className="max-w-[45%] shrink-0 text-sm text-muted-foreground">{row.label}</dt>
+                    {/* Long values (e.g. a list of widths) wrap instead of overlapping the label. */}
+                    <dd className="min-w-0 flex-1 text-right text-sm font-medium text-foreground [overflow-wrap:anywhere]">
                       {row.value}
                     </dd>
                   </div>

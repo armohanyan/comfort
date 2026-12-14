@@ -7,6 +7,7 @@ import { ContactMap } from "@/features/contact/contact-details";
 import { catalogApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
 import { buildPageMetadata } from "@/lib/seo";
+import { resolveUploadSrc } from "@/lib/utils";
 import { FileText } from "lucide-react";
 
 const ABOUT_IMAGE = "/images/about/about_comf.jpg";
@@ -76,9 +77,9 @@ export default async function AboutPage({
       </section>
 
       {partnerList.length > 0 ? (
-        <section className="border-t border-border bg-muted/30 py-16 md:py-20">
+        <section className="border-t border-border bg-muted/30 py-10 md:py-20">
           <div className="container-wide px-4 md:px-8">
-            <Reveal className="mb-12 text-center">
+            <Reveal className="mb-6 text-center md:mb-12">
               <h2 className="display text-2xl text-foreground md:text-3xl">
                 {t("ourPartners")}
               </h2>
@@ -89,53 +90,69 @@ export default async function AboutPage({
       ) : null}
 
       {certificateList.length > 0 ? (
-        <section className="py-20 md:py-28">
+        <section className="py-10 md:py-28">
           <div className="container-wide px-4 md:px-8">
-            <Reveal className="mb-12">
+            <Reveal className="mb-6 md:mb-12">
               <h2 className="display text-2xl text-foreground md:text-3xl">
                 {t("certificates")}
               </h2>
             </Reveal>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {certificateList.map((cert, i) => (
-                <Reveal key={cert.id} delay={i * 0.06}>
-                  <a
-                    href={cert.fileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block max-w-[260px] bg-transparent text-center"
-                  >
-                    {cert.image ? (
-                      <span className="relative block aspect-square w-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {certificateList.map((cert, i) => {
+                const href = cert.fileUrl?.trim() ? resolveUploadSrc(cert.fileUrl.trim()) : "";
+                const image = cert.image?.trim() ? resolveUploadSrc(cert.image.trim()) : "";
+                const content = (
+                  <>
+                    <span className="flex w-full items-center justify-center overflow-hidden">
+                      {image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={cert.image}
-                          alt=""
-                          className="h-full w-full object-contain object-left"
+                          src={image}
+                          alt={getLocalized(cert.title, locale)}
+                          className="h-auto max-h-72 w-full object-contain"
+                          loading="lazy"
                         />
-                      </span>
-                    ) : (
-                      <FileText className="mx-auto mt-8 h-6 w-6 text-accent" />
-                    )}
-                    <p className="display px-6 py-6 text-sm text-foreground md:text-base">
+                      ) : (
+                        <FileText className="my-8 h-8 w-8 text-accent" />
+                      )}
+                    </span>
+                    <p className="display mt-3 text-sm text-foreground md:text-base">
                       {getLocalized(cert.title, locale)}
                     </p>
                     {cert.issuer && (
-                      <p className="mt-2 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {cert.issuer}
                         {cert.year ? ` · ${cert.year}` : ""}
                       </p>
                     )}
-                  </a>
-                </Reveal>
-              ))}
+                  </>
+                );
+                const cardClass =
+                  "flex h-full flex-col text-center";
+                return (
+                  <Reveal key={cert.id} delay={i * 0.06} className="h-full">
+                    {href ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`${cardClass} transition hover:opacity-80`}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <div className={cardClass}>{content}</div>
+                    )}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>
       ) : null}
 
       {/* Same map as the contact page (address and pin come from admin contact settings). */}
-      <section className="bg-background pb-20 md:pb-28">
+      <section className="bg-background pb-12 md:pb-28">
         <div className="container-wide px-4 md:px-8">
           <ContactMap />
         </div>

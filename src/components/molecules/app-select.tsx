@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import * as Select from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -23,11 +24,28 @@ export function AppSelect({
   triggerClassName?: string;
   ariaLabel?: string;
 }) {
+  // A tap on the trigger while the list is open: Radix closes the list on the press (it is
+  // "outside" the list), then the release lands on the trigger and Radix reopens it on
+  // click for touch. Only let a click through if the press also started on the trigger.
+  const pressedRef = useRef(false);
+
   return (
-    <Select.Root value={value || undefined} onValueChange={onValueChange}>
+    <Select.Root
+      value={value || undefined}
+      onValueChange={onValueChange}
+    >
       <Select.Trigger
         id={id}
         aria-label={ariaLabel}
+        onPointerDown={() => {
+          pressedRef.current = true;
+        }}
+        onClick={(event) => {
+          const pressed = pressedRef.current;
+          pressedRef.current = false;
+          // detail === 0: keyboard-generated click, which has no press.
+          if (!pressed && event.detail !== 0) event.preventDefault();
+        }}
         className={cn(
           "flex h-9 w-full items-center justify-between gap-2 rounded-[5px] border border-border",
           "bg-card/90 px-3 text-sm text-foreground outline-none transition",
