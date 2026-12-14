@@ -51,7 +51,7 @@ export function CatalogDownloadCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-2 px-3.5 py-3.5 sm:px-4 sm:py-4">
-        <Heading className="text-[12px] font-medium uppercase leading-[1.25] tracking-tight text-foreground sm:text-[13px] md:text-[14px]">
+        <Heading className="text-[12px] font-medium leading-[1.25] tracking-tight text-foreground sm:text-[13px] md:text-[14px]">
           <a
             href={resolveUploadSrc(file.url)}
             target="_blank"
