@@ -15,6 +15,7 @@ const LANGUAGES: [code: string, pattern: RegExp][] = [
   ["fr", /french|français|francais|\(fr\)|[-_ ]fr\b/i],
   ["ru", /russian|русск|\(ru\)|[-_ ]ru\b/i],
   ["hy", /armenian|հայերեն|\(am\)|\(hy\)|[-_ ](am|hy)\b/i],
+  ["de", /german|deutsch|\(de\)|[-_ ]de\b/i],
 ];
 
 function detectLanguage(file: DownloadFile) {
@@ -31,6 +32,9 @@ export function catalogDownloadHref(id: string) {
 const COVERS: Record<string, string> = {
   en: "/images/catalogs/cover-en.webp",
   fr: "/images/catalogs/cover-fr.webp",
+  ru: "/images/catalogs/cover-ru.webp",
+  de: "/images/catalogs/cover-de.webp",
+  hy: "/images/catalogs/cover-hy.webp",
 };
 
 export function catalogCover(language?: string) {
@@ -39,7 +43,7 @@ export function catalogCover(language?: string) {
 
 /** Title without a trailing "(English)"-style note, since the card shows the language itself. */
 export function catalogTitle(title: string) {
-  return title.replace(/\s*\((english|french|russian|armenian|en|fr|ru|am|hy)\)\s*$/i, "").trim();
+  return title.replace(/\s*\((english|french|russian|armenian|german|en|fr|ru|am|hy|de)\)\s*$/i, "").trim();
 }
 
 /** Language name in the reader's locale, e.g. "English", "Français", "անգլերեն". */
@@ -48,6 +52,7 @@ const LANGUAGE_NAMES: Record<string, Record<string, string>> = {
   fr: { en: "French", am: "Ֆրանսերեն", ru: "Французский" },
   ru: { en: "Russian", am: "Ռուսերեն", ru: "Русский" },
   hy: { en: "Armenian", am: "Հայերեն", ru: "Армянский" },
+  de: { en: "German", am: "Գերմաներեն", ru: "Немецкий" },
 };
 
 export function languageName(code: string, locale: string) {
