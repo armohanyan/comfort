@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Reveal } from "@/components/molecules/reveal";
 import { ProductCardGrid } from "@/components/molecules/product-card";
@@ -13,7 +14,9 @@ import { normalizeProducts } from "@/lib/normalize";
 import { categoryTitleName } from "@/lib/product-title";
 import { CatalogDetailContent } from "@/features/products/catalog-detail-content";
 import { CategoryBreadcrumb } from "@/features/products/category-breadcrumb";
-import type { Product } from "@/types";
+import { defaultVariantSelection } from "@/lib/product-variants";
+import { jsonArray } from "@/lib/utils";
+import type { Collection, Product, ProductColor } from "@/types";
 
 export function ProductDetailContent({ product }: { product: Product }) {
   const t = useTranslations("product");
@@ -57,10 +60,10 @@ export function ProductDetailContent({ product }: { product: Product }) {
   const collectionsTitle = tAdmin.has("collections")
     ? tAdmin("collections")
     : locale === "am"
-      ? "Աքսեսուարներ"
+      ? "Հավաքածու"
       : locale === "ru"
-        ? "Аксессуары"
-        : "Accessories";
+        ? "Коллекция"
+        : "Collection";
 
   return (
     <div>
@@ -81,10 +84,19 @@ export function ProductDetailContent({ product }: { product: Product }) {
                     {collectionsTitle}
                   </h2>
                 </Reveal>
-                <CollectionCardGrid
-                  collections={linkedCollections}
-                  fromProductSlug={product.slug}
-                />
+                <Suspense
+                  fallback={
+                    <CollectionCardGrid
+                      collections={linkedCollections}
+                      fromProductSlug={product.slug}
+                    />
+                  }
+                >
+                  <ViewedColourCollections
+                    product={product}
+                    collections={linkedCollections}
+                  />
+                </Suspense>
               </section>
             )}
 
@@ -102,5 +114,42 @@ export function ProductDetailContent({ product }: { product: Product }) {
         }
       />
     </div>
+  );
+}
+
+/**
+ * A colour's set carries that colour (collection.colors[].id = the colour option's value),
+ * so show the set of the colour being viewed (?v= or the default variant); every set otherwise.
+ */
+function ViewedColourCollections({
+  product,
+  collections,
+}: {
+  product: Product;
+  collections: Collection[];
+}) {
+  const searchParams = useSearchParams();
+  const variantId = searchParams.get("v");
+  const viewedValues = useMemo(() => {
+    const options = product.options ?? [];
+    const { variant } = defaultVariantSelection(options, product.variants ?? [], variantId);
+    if (!variant) return [];
+    return options
+      .flatMap((option) => option.values)
+      .filter((value) => variant.optionValueIds.includes(value.id))
+      .map((value) => value.value);
+  }, [product.options, product.variants, variantId]);
+
+  const matching = collections.filter((collection) =>
+    jsonArray<ProductColor>(collection.colors).some((color) =>
+      viewedValues.includes(color.id),
+    ),
+  );
+
+  return (
+    <CollectionCardGrid
+      collections={matching.length > 0 ? matching : collections}
+      fromProductSlug={product.slug}
+    />
   );
 }

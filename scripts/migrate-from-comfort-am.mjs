@@ -429,9 +429,9 @@ async function main() {
           if (accImages.length) {
             collectionId = uuid();
             const colName = loc(
-              `${productName.am} - աքսեսուարներ`,
-              `${productName.en} - accessories`,
-              `${productName.ru} - аксессуары`,
+              `${productName.am} - հավաքածու`,
+              `${productName.en} - collection`,
+              `${productName.ru} - коллекция`,
             );
             const colSlug = uniqueSlug(`acc-${productSlug}`, usedCollectionSlugs);
             const emptyLoc = loc("", "", "");

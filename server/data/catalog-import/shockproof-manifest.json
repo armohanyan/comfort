@@ -1,0 +1,1970 @@
+{
+  "source": "Հարվածակայուն շրիշակներ",
+  "generatedAt": "2026-12-16T07:20:46.078Z",
+  "image": {
+    "full": {
+      "width": 2000,
+      "quality": 88
+    },
+    "thumb": {
+      "width": 600,
+      "quality": 82
+    },
+    "format": "webp"
+  },
+  "series": [
+    {
+      "folder": "Avangard",
+      "slug": "avangard",
+      "fasteners": [],
+      "colours": [
+        {
+          "key": "001",
+          "name": "БЕЛ 001",
+          "boards": [
+            {
+              "size": 80,
+              "source": "БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/avangard/board-001-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/avangard/board-001-80-thumb.webp"
+            },
+            {
+              "size": 100,
+              "source": "БЕЛ 001 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/avangard/board-001-100.webp",
+              "thumb": "/uploads/catalog-import/shockproof/avangard/board-001-100-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/avangard/set-001-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/avangard/set-001-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/avangard/set-001-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/avangard/set-001-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/avangard/set-001-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/avangard/set-001-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/avangard/set-001-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/avangard/set-001-4-thumb.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "Classic",
+      "slug": "classic",
+      "fasteners": [
+        {
+          "source": "Крепеж.png",
+          "image": "/uploads/catalog-import/shockproof/classic/fastener-krepezh.webp",
+          "thumb": "/uploads/catalog-import/shockproof/classic/fastener-krepezh-thumb.webp"
+        }
+      ],
+      "colours": [
+        {
+          "key": "424",
+          "name": "АКЦ 424",
+          "boards": [
+            {
+              "size": 80,
+              "source": "АКЦ 424.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-424-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-424-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/АКЦ 424.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-424-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-424-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/АКЦ 424.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-424-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-424-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/АКЦ 424.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-424-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-424-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/АКЦ 424.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-424-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-424-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "001",
+          "name": "БЕЛ 001",
+          "boards": [
+            {
+              "size": 80,
+              "source": "БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-001-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-001-80-thumb.webp"
+            },
+            {
+              "size": 100,
+              "source": "БЕЛ 001 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-001-100.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-001-100-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-001-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-001-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-001-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-001-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-001-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-001-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-001-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-001-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "226",
+          "name": "ВНГ 226",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ВНГ 226.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-226-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-226-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ВНГ 226.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-226-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-226-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ВНГ 226.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-226-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-226-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ВНГ 226.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-226-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-226-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ВНГ 226.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-226-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-226-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "081",
+          "name": "ДУБ АСБ 081",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ АСБ 081.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-081-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-081-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ АСБ 081.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-081-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-081-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ АСБ 081.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-081-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-081-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ АСБ 081.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-081-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-081-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ АСБ 081.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-081-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-081-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "057",
+          "name": "ДУБ ВРД 057",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ВРД 057.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-057-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-057-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ВРД 057.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-057-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-057-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ВРД 057.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-057-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-057-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ВРД 057.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-057-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-057-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ВРД 057.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-057-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-057-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "063",
+          "name": "ДУБ ВТЖ 063",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ВТЖ 063.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-063-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-063-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ВТЖ 063.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-063-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-063-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ВТЖ 063.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-063-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-063-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ВТЖ 063.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-063-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-063-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ВТЖ 063.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-063-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-063-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "100",
+          "name": "ДУБ ИМП 100",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ИМП 100.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-100-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-100-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ИМП 100.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-100-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-100-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ИМП 100.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-100-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-100-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ИМП 100.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-100-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-100-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ИМП 100.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-100-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-100-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "219",
+          "name": "ДУБ КПЧ 219",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ КПЧ 219.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-219-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-219-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ КПЧ 219.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-219-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-219-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ КПЧ 219.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-219-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-219-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ КПЧ 219.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-219-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-219-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ КПЧ 219.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-219-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-219-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "270",
+          "name": "ДУБ ЛАТ 270",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ЛАТ 270.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-270-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-270-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ЛАТ 270.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-270-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-270-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ЛАТ 270.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-270-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-270-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ЛАТ 270.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-270-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-270-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ЛАТ 270.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-270-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-270-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "204",
+          "name": "ДУБ МОК 204",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ МОК 204.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-204-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-204-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ МОК 204.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-204-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-204-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ МОК 204.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-204-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-204-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ МОК 204.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-204-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-204-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ МОК 204.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-204-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-204-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "084",
+          "name": "ДУБ ПАТ 084",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ПАТ 084.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-084-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-084-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ПАТ 084.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-084-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-084-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ПАТ 084.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-084-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-084-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ПАТ 084.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-084-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-084-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ПАТ 084.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-084-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-084-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "401",
+          "name": "ДУБ ПЕП 401",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ПЕП 401.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-401-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-401-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ПЕП 401.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-401-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-401-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ПЕП 401.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-401-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-401-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ПЕП 401.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-401-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-401-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ПЕП 401.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-401-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-401-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "220",
+          "name": "ДУБ РСТ 220",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ РСТ 220.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-220-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-220-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ РСТ 220.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-220-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-220-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ РСТ 220.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-220-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-220-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ РСТ 220.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-220-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-220-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ РСТ 220.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-220-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-220-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "406",
+          "name": "ДУБ СЕР 406",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ СЕР 406.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-406-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-406-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ СЕР 406.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-406-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-406-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ СЕР 406.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-406-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-406-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ СЕР 406.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-406-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-406-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ СЕР 406.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-406-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-406-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "217",
+          "name": "ДУБ ТЕМ 217",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ДУБ ТЕМ 217.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-217-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-217-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ДУБ ТЕМ 217.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-217-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-217-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ДУБ ТЕМ 217.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-217-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-217-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ДУБ ТЕМ 217.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-217-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-217-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ДУБ ТЕМ 217.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-217-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-217-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "438",
+          "name": "ЛФТ СВТ СЕР 438",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ЛФТ СВТ СЕР 438.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-438-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-438-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ЛФТ СВТ СЕР 438.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-438-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-438-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ЛФТ СВТ СЕР 438.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-438-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-438-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ЛФТ СВТ СЕР 438.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-438-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-438-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ЛФТ СВТ СЕР 438.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-438-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-438-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "437",
+          "name": "ЛФТ СЕР 437",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ЛФТ СЕР 437.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-437-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-437-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ЛФТ СЕР 437.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-437-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-437-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ЛФТ СЕР 437.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-437-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-437-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ЛФТ СЕР 437.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-437-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-437-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ЛФТ СЕР 437.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-437-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-437-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "224",
+          "name": "ОРХ 224",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ОРХ 224.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-224-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-224-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ОРХ 224.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-224-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-224-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ОРХ 224.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-224-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-224-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ОРХ 224.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-224-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-224-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ОРХ 224.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-224-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-224-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "435",
+          "name": "СКВ СЕР 435",
+          "boards": [
+            {
+              "size": 80,
+              "source": "СКВ СЕР 435.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-435-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-435-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/СКВ СЕР 435.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-435-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-435-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/СКВ СЕР 435.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-435-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-435-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/СКВ СЕР 435.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-435-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-435-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/СКВ СЕР 435.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-435-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-435-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "421",
+          "name": "ЯСН СЕР 421",
+          "boards": [
+            {
+              "size": 80,
+              "source": "ЯСН СЕР 421.png",
+              "image": "/uploads/catalog-import/shockproof/classic/board-421-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/board-421-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/ЯСН СЕР 421.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-421-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-421-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/ЯСН СЕР 421.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-421-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-421-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/ЯСН СЕР 421.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-421-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-421-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/ЯСН СЕР 421.png",
+              "image": "/uploads/catalog-import/shockproof/classic/set-421-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/classic/set-421-4-thumb.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "Modern",
+      "slug": "modern",
+      "fasteners": [],
+      "colours": [
+        {
+          "key": "001",
+          "name": "001 WHITE",
+          "boards": [
+            {
+              "size": 80,
+              "source": "001 WHITE.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-001-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-001-80-thumb.webp"
+            },
+            {
+              "size": 100,
+              "source": "001 WHITE 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-001-100.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-001-100-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/001 WHITE.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-001-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-001-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/001 WHITE 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-001-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-001-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/001 WHITE 80mm.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-001-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-001-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/001 WHITE 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-001-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-001-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "232",
+          "name": "232 CAPPUCCINO",
+          "boards": [
+            {
+              "size": 80,
+              "source": "232 CAPPUCCINO 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-232-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-232-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/232 CAPPUCCINO.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-232-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-232-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/232 CAPPUCCINO 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-232-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-232-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/232 CAPPUCCINO 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-232-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-232-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/232 CAPPUCCINO 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-232-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-232-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "418",
+          "name": "418 GRAY",
+          "boards": [
+            {
+              "size": 80,
+              "source": "418 GRAY 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-418-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-418-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/418 GRAY.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-418-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-418-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/418 GRAY 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-418-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-418-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/418 GRAY 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-418-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-418-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/418 GRAY 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-418-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-418-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "428",
+          "name": "428 ANTHRACITE",
+          "boards": [
+            {
+              "size": 80,
+              "source": "428 ANTHRACITE 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-428-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-428-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/428 ANTHRACITE.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-428-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-428-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/428 ANTHRACITE 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-428-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-428-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/428 ANTHRACITE 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-428-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-428-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/428 ANTHRACITE 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-428-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-428-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "600",
+          "name": "600 BLACK",
+          "boards": [
+            {
+              "size": 80,
+              "source": "600 BLACK 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-600-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-600-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/600 BLACK.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-600-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-600-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/600 BLACK 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-600-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-600-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/600 BLACK 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-600-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-600-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/600 BLACK 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-600-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-600-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "705",
+          "name": "705 OASIS",
+          "boards": [
+            {
+              "size": 80,
+              "source": "705 OASIS 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/board-705-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/board-705-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/705 OASIS.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-705-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-705-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/705 OASIS 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-705-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-705-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/705 OASIS 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-705-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-705-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/705 OASIS 80.png",
+              "image": "/uploads/catalog-import/shockproof/modern/set-705-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/modern/set-705-4-thumb.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "Retro",
+      "slug": "retro",
+      "fasteners": [],
+      "colours": [
+        {
+          "key": "001",
+          "name": "БЕЛ 001",
+          "boards": [
+            {
+              "size": 80,
+              "source": "БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/retro/board-001-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/board-001-80-thumb.webp"
+            },
+            {
+              "size": 100,
+              "source": "БЕЛ 001 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/retro/board-001-100.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/board-001-100-thumb.webp"
+            },
+            {
+              "size": 120,
+              "source": "БЕЛ 001 120mm.png",
+              "image": "/uploads/catalog-import/shockproof/retro/board-001-120.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/board-001-120-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/retro/set-001-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/set-001-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/retro/set-001-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/set-001-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/retro/set-001-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/set-001-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/retro/set-001-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/retro/set-001-4-thumb.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "System",
+      "slug": "system",
+      "fasteners": [],
+      "colours": [
+        {
+          "key": "445",
+          "name": "Антик 445",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Антик 445.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-445-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-445-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Антик 445.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-445-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-445-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Антик 445.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-445-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-445-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Антик 445.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-445-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-445-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Антик 445.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-445-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-445-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "086",
+          "name": "Антик белый 086",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Антик белый 086.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-086-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-086-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Антик белый 086.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-086-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-086-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Антик белый 086.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-086-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-086-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Антик белый 086.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-086-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-086-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Антик белый 086.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-086-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-086-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "294",
+          "name": "Антик дуб 294",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Антик дуб 294.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-294-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-294-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Антик дуб 294.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-294-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-294-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Антик дуб 294.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-294-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-294-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Антик дуб 294.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-294-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-294-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Антик дуб 294.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-294-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-294-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "446",
+          "name": "Антик серый 446",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Антик серый 446.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-446-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-446-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Антик серый 446.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-446-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-446-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Антик серый 446.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-446-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-446-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Антик серый 446.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-446-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-446-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Антик серый 446.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-446-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-446-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "292",
+          "name": "Аризона 292",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Аризона 292.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-292-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-292-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Аризона 292.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-292-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-292-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Аризона 292.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-292-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-292-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Аризона 292.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-292-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-292-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Аризона 292.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-292-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-292-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "314",
+          "name": "АРИЗОНА КОРИЧНЕВАЯ 314",
+          "boards": [
+            {
+              "size": 80,
+              "source": "АРИЗОНА КОРИЧНЕВАЯ 314.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-314-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-314-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/АРИЗОНА КОРИЧНЕВАЯ 314.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-314-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-314-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/АРИЗОНА КОРИЧНЕВАЯ 314.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-314-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-314-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/АРИЗОНА КОРИЧНЕВАЯ 314.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-314-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-314-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/АРИЗОНА КОРИЧНЕВАЯ 314.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-314-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-314-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "001",
+          "name": "БЕЛ 001",
+          "boards": [
+            {
+              "size": 80,
+              "source": "БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-001-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-001-80-thumb.webp"
+            },
+            {
+              "size": 100,
+              "source": "БЕЛ 001 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-001-100.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-001-100-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-001-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-001-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-001-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-001-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-001-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-001-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-001-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-001-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "111",
+          "name": "Венеер 111",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Венеер 111.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-111-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-111-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Венеер 111.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-111-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-111-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Венеер 111.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-111-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-111-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Венеер 111.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-111-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-111-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Венеер 111.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-111-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-111-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "447",
+          "name": "Венеер серый 447",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Венеер серый 447.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-447-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-447-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Венеер серый 447.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-447-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-447-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Венеер серый 447.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-447-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-447-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Венеер серый 447.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-447-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-447-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Венеер серый 447.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-447-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-447-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "085",
+          "name": "Олдвуд 085",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Олдвуд 085.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-085-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-085-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Олдвуд 085.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-085-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-085-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Олдвуд 085.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-085-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-085-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Олдвуд 085.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-085-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-085-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Олдвуд 085.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-085-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-085-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "293",
+          "name": "Олдвуд натурал 293",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Олдвуд натурал 293.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-293-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-293-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Олдвуд натурал 293.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-293-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-293-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Олдвуд натурал 293.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-293-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-293-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Олдвуд натурал 293.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-293-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-293-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Олдвуд натурал 293.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-293-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-293-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "444",
+          "name": "Олдвуд серый 444",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Олдвуд серый 444.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-444-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-444-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Олдвуд серый 444.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-444-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-444-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Олдвуд серый 444.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-444-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-444-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Олдвуд серый 444.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-444-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-444-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Олдвуд серый 444.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-444-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-444-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "291",
+          "name": "Орегон 291",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Орегон 291.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-291-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-291-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Орегон 291.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-291-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-291-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Орегон 291.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-291-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-291-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Орегон 291.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-291-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-291-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Орегон 291.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-291-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-291-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "112",
+          "name": "РОВЕРЕ 112",
+          "boards": [
+            {
+              "size": 80,
+              "source": "РОВЕРЕ 112.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-112-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-112-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/РОВЕРЕ 112.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-112-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-112-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/РОВЕРЕ 112.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-112-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-112-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/РОВЕРЕ 112.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-112-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-112-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/РОВЕРЕ 112.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-112-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-112-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "313",
+          "name": "РОВЕРЕ ВИШНЁВЫЙ 313",
+          "boards": [
+            {
+              "size": 80,
+              "source": "РОВЕРЕ ВИШНЁВЫЙ 313.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-313-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-313-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/РОВЕРЕ ВИШНЁВЫЙ 313.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-313-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-313-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/РОВЕРЕ ВИШНЁВЫЙ 313.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-313-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-313-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/РОВЕРЕ ВИШНЁВЫЙ 313.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-313-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-313-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/РОВЕРЕ ВИШНЁВЫЙ 313.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-313-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-313-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "442",
+          "name": "Сейба Серая 442",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Сейба Серая 442.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-442-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-442-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Сейба Серая 442.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-442-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-442-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Сейба Серая 442.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-442-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-442-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Сейба Серая 442.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-442-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-442-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Сейба Серая 442.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-442-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-442-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "443",
+          "name": "Смок 443",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Смок 443.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-443-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-443-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Смок 443.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-443-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-443-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Смок 443.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-443-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-443-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Смок 443.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-443-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-443-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Смок 443.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-443-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-443-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "448",
+          "name": "Стоникс Бетон 448",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Стоникс Бетон 448.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-448-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-448-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Стоникс Бетон 448.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-448-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-448-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Стоникс Бетон 448.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-448-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-448-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Стоникс Бетон 448.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-448-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-448-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Стоникс Бетон 448.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-448-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-448-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "449",
+          "name": "Стоникс серый 449",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Стоникс серый 449.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-449-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-449-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Стоникс серый 449.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-449-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-449-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Стоникс серый 449.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-449-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-449-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Стоникс серый 449.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-449-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-449-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Стоникс серый 449.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-449-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-449-4-thumb.webp"
+            }
+          ]
+        },
+        {
+          "key": "290",
+          "name": "Тимбер 290",
+          "boards": [
+            {
+              "size": 80,
+              "source": "Тимбер 290.png",
+              "image": "/uploads/catalog-import/shockproof/system/board-290-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/board-290-80-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/Тимбер 290.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-290-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-290-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/Тимбер 290.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-290-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-290-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/Тимбер 290.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-290-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-290-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/Тимбер 290.png",
+              "image": "/uploads/catalog-import/shockproof/system/set-290-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/system/set-290-4-thumb.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "Uni",
+      "slug": "uni",
+      "fasteners": [],
+      "colours": [
+        {
+          "key": "001",
+          "name": "БЕЛ 001",
+          "boards": [
+            {
+              "size": 80,
+              "source": "БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/uni/board-001-80.webp",
+              "thumb": "/uploads/catalog-import/shockproof/uni/board-001-80-thumb.webp"
+            },
+            {
+              "size": 100,
+              "source": "БЕЛ 001 100mm.png",
+              "image": "/uploads/catalog-import/shockproof/uni/board-001-100.webp",
+              "thumb": "/uploads/catalog-import/shockproof/uni/board-001-100-thumb.webp"
+            }
+          ],
+          "setPieces": [
+            {
+              "piece": 1,
+              "source": "1/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/uni/set-001-1.webp",
+              "thumb": "/uploads/catalog-import/shockproof/uni/set-001-1-thumb.webp"
+            },
+            {
+              "piece": 2,
+              "source": "2/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/uni/set-001-2.webp",
+              "thumb": "/uploads/catalog-import/shockproof/uni/set-001-2-thumb.webp"
+            },
+            {
+              "piece": 3,
+              "source": "3/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/uni/set-001-3.webp",
+              "thumb": "/uploads/catalog-import/shockproof/uni/set-001-3-thumb.webp"
+            },
+            {
+              "piece": 4,
+              "source": "4/БЕЛ 001.png",
+              "image": "/uploads/catalog-import/shockproof/uni/set-001-4.webp",
+              "thumb": "/uploads/catalog-import/shockproof/uni/set-001-4-thumb.webp"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

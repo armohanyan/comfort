@@ -37,6 +37,7 @@ export function CollectionDetailContent({
       </Suspense>
       <CatalogDetailContent
         item={collection}
+        galleryLabel={t("setPieces")}
         footer={
           initialProducts.total > 0 || initialProducts.items.length > 0 ? (
             <section className="mt-24 border-t border-border pt-24">

@@ -159,11 +159,14 @@ export function CatalogDetailContent({
   item,
   footer,
   titleCategoryName,
+  galleryLabel,
 }: {
   item: CatalogDetailItem;
   footer?: ReactNode;
   /** Category title name (localized); when set the title is built automatically. */
   titleCategoryName?: string;
+  /** Label over the photo row of an item without options (default: colours). */
+  galleryLabel?: string;
 }) {
   return (
     <Suspense
@@ -173,10 +176,16 @@ export function CatalogDetailContent({
           footer={footer}
           preferredVariantId={null}
           titleCategoryName={titleCategoryName}
+          galleryLabel={galleryLabel}
         />
       }
     >
-      <CatalogDetailWithSearch item={item} footer={footer} titleCategoryName={titleCategoryName} />
+      <CatalogDetailWithSearch
+        item={item}
+        footer={footer}
+        titleCategoryName={titleCategoryName}
+        galleryLabel={galleryLabel}
+      />
     </Suspense>
   );
 }
@@ -185,10 +194,12 @@ function CatalogDetailWithSearch({
   item,
   footer,
   titleCategoryName,
+  galleryLabel,
 }: {
   item: CatalogDetailItem;
   footer?: ReactNode;
   titleCategoryName?: string;
+  galleryLabel?: string;
 }) {
   const searchParams = useSearchParams();
   return (
@@ -197,6 +208,7 @@ function CatalogDetailWithSearch({
       footer={footer}
       preferredVariantId={searchParams.get("v")}
       titleCategoryName={titleCategoryName}
+      galleryLabel={galleryLabel}
     />
   );
 }
@@ -206,11 +218,13 @@ function CatalogDetailInner({
   footer,
   preferredVariantId,
   titleCategoryName,
+  galleryLabel,
 }: {
   item: CatalogDetailItem;
   footer?: ReactNode;
   preferredVariantId: string | null;
   titleCategoryName?: string;
+  galleryLabel?: string;
 }) {
   const t = useTranslations("product");
   const locale = useLocale();
@@ -694,8 +708,8 @@ function CatalogDetailInner({
             <Reveal delay={0.05} className="py-6">
               <p className="mb-3 text-sm font-medium text-foreground">
                 {selectedVariantName
-                  ? `${t("galleryColors")}: ${selectedVariantName}`
-                  : t("galleryColors")}
+                  ? `${galleryLabel ?? t("galleryColors")}: ${selectedVariantName}`
+                  : (galleryLabel ?? t("galleryColors"))}
               </p>
               <SwatchRow
                 initialSlide={Math.max(
