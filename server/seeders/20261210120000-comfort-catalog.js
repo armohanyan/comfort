@@ -190,40 +190,8 @@ module.exports = {
       if (variants.length) await queryInterface.bulkInsert('product_variants', variants, opts);
       if (variantOptions.length) await queryInterface.bulkInsert('product_variant_options', variantOptions, opts);
 
-      await queryInterface.bulkInsert(
-        'collections',
-        data.collections.map((c) => ({
-          id: stableId('collection', c.no),
-          slug: c.slug,
-          sku: c.sku,
-          name: loc(c.name),
-          description: loc(c.description),
-          image: c.images[0] ?? null,
-          style: null,
-          images: json(c.images),
-          gallery_variants: json([]),
-          height: 0,
-          width: 0,
-          depth: 0,
-          length: 0,
-          colors: json([]),
-          textures: json([]),
-          specs: json([
-            ...specRows(c),
-            // Several codes: list them (a single code is already a "Code" spec).
-            ...(c.codes.length > 1
-              ? [{ key: 'codes', label: { en: 'Codes', ru: 'Коды', am: 'Կոդեր' }, value: c.codes.join(' / ') }]
-              : []),
-          ]),
-          downloads: json([]),
-          price: 0,
-          featured: 0,
-          availability: 'in_stock',
-          created_at: now,
-          updated_at: now,
-        })),
-        opts,
-      );
+      // Interior accessories are not collections: collections are the per-colour skirting-board
+      // sets, added by scripts/catalog-import/import-shockproof.cjs after seeding.
     });
   },
 

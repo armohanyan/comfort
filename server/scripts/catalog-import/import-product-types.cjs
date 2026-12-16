@@ -12,7 +12,7 @@
  * - Categories are NOT changed: products attach to existing categories by slug.
  * - Each product becomes a root product; with several codes, every code becomes a type
  *   (child product) with its own SKU (= code) and its own specs.
- * - Accessories become collections.
+ * - Accessories are not imported: rows an earlier run made for them as collections are removed.
  * - Ids are deterministic, so re-running replaces only rows this script created.
  * - Existing rows with the same slug/SKU that this script did not create abort the run.
  */
@@ -233,7 +233,7 @@ async function main() {
         {
           database: dbName,
           mode: APPLY ? 'APPLY' : 'dry run',
-          willWrite: { rootProducts: roots.length, productTypes: types.length, collections: collections.length },
+          willWrite: { rootProducts: roots.length, productTypes: types.length, collections: 0 },
           replacingRowsFromEarlierRun: replacing,
           categoriesChanged: 0,
           existingRowsLeftUntouched: untouched,
@@ -268,15 +268,6 @@ async function main() {
 
       await db.query(`insert into products ${productColumns} values ?`, [roots.map((r) => productRow(r, null))]);
       if (types.length) await db.query(`insert into products ${productColumns} values ?`, [types.map((t) => productRow(t, t.parentId))]);
-      await db.query(
-        'insert into collections (id, slug, sku, name, description, image, style, images, gallery_variants, model_url, video_url, height, width, depth, length, material, finish, colors, textures, specs, downloads, price, featured, availability, created_at, updated_at) values ?',
-        [
-          collections.map((c) => [
-            c.id, c.slug, c.sku, json(c.name), json(c.description), c.image, null, json(c.images), json([]), null, null,
-            0, 0, 0, 0, null, null, json([]), json([]), json(c.specs), json([]), 0, 0, 'in_stock', now, now,
-          ]),
-        ],
-      );
       await db.commit();
     } catch (error) {
       await db.rollback();

@@ -161,7 +161,7 @@ async function main() {
             options: rows.options.length,
             optionValues: rows.optionValues.length,
             variants: rows.variants.length,
-            collections: rows.collections.length,
+            collections: 0,
           },
           categoriesChanged: 0,
           otherRowsLeftUntouched: {
@@ -218,15 +218,8 @@ async function main() {
           rows.variantOptions.map((vo) => [vo.variantId, vo.valueId, now]),
         ]);
       }
-      await db.query(
-        'insert into collections (id, slug, sku, name, description, image, style, images, gallery_variants, model_url, video_url, height, width, depth, length, material, finish, colors, textures, specs, downloads, price, featured, availability, created_at, updated_at) values ?',
-        [
-          rows.collections.map((c) => [
-            c.id, c.slug, c.sku, json(loc(c.name)), json(loc(c.description)), c.images[0] ?? null, null, json(c.images), json([]),
-            null, null, 0, 0, 0, 0, null, null, json([]), json([]), json(c.specs), json([]), 0, 0, 'in_stock', now, now,
-          ]),
-        ],
-      );
+      // Interior accessories are not collections any more (collections are the per-colour sets of
+      // import-shockproof.cjs): their old rows are removed above and nothing is inserted.
       await db.commit();
     } catch (error) {
       await db.rollback();
