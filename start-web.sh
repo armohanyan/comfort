@@ -14,6 +14,10 @@ export API_PORT="${API_PORT}"
 export API_URL="http://127.0.0.1:${API_PORT}/api"
 export NEXT_PUBLIC_API_URL="/api"
 
+# redeploy.sh alternates build folders and records the live one here (default .next).
+NEXT_DIST_DIR="$(cat .next-active 2>/dev/null || echo .next)"
+export NEXT_DIST_DIR
+
 # PM2 on the VPS runs under an older nvm Node; Next.js 16 needs Node 22.
 NODE_BIN="$(ls -d /root/.nvm/versions/node/v22.*/bin/node 2>/dev/null | sort -V | tail -1 || true)"
 if [[ -z "${NODE_BIN}" ]]; then

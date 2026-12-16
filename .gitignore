@@ -15,6 +15,14 @@
 
 # next.js
 /.next/
+# redeploy.sh build folders
+/.next-blue/
+/.next-green/
+/.next-active
+/server/dist/
+/server/dist-build/
+/server/dist-prev/
+/server/dist-failed/
 /out/
 
 # production

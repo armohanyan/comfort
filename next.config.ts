@@ -8,6 +8,8 @@ const apiOrigin = (
 ).replace(/\/api\/?$/, "");
 
 const nextConfig: NextConfig = {
+  // redeploy.sh builds into a separate folder and swaps it in only when the build succeeds.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Allow opening the LAN IP in the browser during `next dev` (otherwise /_next/* → 403).
   allowedDevOrigins: ["192.168.15.2"],
   images: {
