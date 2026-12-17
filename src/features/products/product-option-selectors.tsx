@@ -13,7 +13,7 @@ type ValuesContainerProps = { initialIndex: number; children: ReactNode };
 
 function SwatchValues({ initialIndex, children }: ValuesContainerProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="min-w-0">
       <SwatchRow initialSlide={initialIndex}>{children}</SwatchRow>
     </div>
   );

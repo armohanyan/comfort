@@ -68,7 +68,7 @@ export function SwatchRow({
 }) {
   return (
     <>
-      <div className="lg:hidden">
+      <div className="w-full min-w-0 lg:hidden">
         <ChipSwiper
           spaceBetween={8}
           initialSlide={initialSlide}

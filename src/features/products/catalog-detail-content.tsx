@@ -124,7 +124,6 @@ function slideFromSrc(id: string, imageUrl: string, thumbUrl?: string | null) {
   return {
     id,
     src,
-    thumb: mediaSrc(thumbUrl || imageUrl || ""),
     // Optimize same-origin /uploads via Next image pipeline; skip only
     // external absolute URLs and the brand fallback asset.
     unoptimized: src === FALLBACK_MEDIA || /^https?:\/\//i.test(src),
@@ -374,11 +373,6 @@ function CatalogDetailInner({
       : item.price;
   const hasPrice =
     activePrice != null && Number.isFinite(Number(activePrice)) && Number(activePrice) > 0;
-  const activeSku = (
-    (hasMatrix && activeMatrixVariant?.sku?.trim()) ||
-    item.sku?.trim() ||
-    ""
-  ).trim();
 
   const dimensionFromOptions = useMemo(() => {
     const result: Partial<
@@ -628,46 +622,6 @@ function CatalogDetailInner({
               </span>
             </button>
           </Reveal>
-
-          {hasMatrix && gallerySlides.length > 1 ? (
-            <Reveal delay={0.04} className="mt-4">
-              <div className="mx-auto flex max-w-[min(100%,calc(100dvh-9rem))] flex-wrap gap-2">
-                {gallerySlides.map((slide, index) => {
-                  const isSelected = slide.id === selectedVariantId;
-                  const thumbLabel = `${displayTitle} — ${index + 1}`;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      title={thumbLabel}
-                      onClick={() => selectSlide(slide.id)}
-                      className={cn(
-                        "relative h-14 w-14 shrink-0 overflow-hidden rounded-[3px] bg-muted ring-2 ring-offset-1 ring-offset-background transition sm:h-16 sm:w-16",
-                        isSelected
-                          ? "ring-accent"
-                          : "ring-transparent opacity-90 hover:ring-foreground/25 hover:opacity-100",
-                        slide.isBrandFallback && "bg-[#ecece8]",
-                      )}
-                      aria-pressed={isSelected}
-                      aria-label={thumbLabel}
-                    >
-                      <Image
-                        src={slide.thumb || slide.src}
-                        alt=""
-                        fill
-                        unoptimized={slide.unoptimized}
-                        className={cn(
-                          "object-cover object-center",
-                          slide.isBrandFallback && "object-contain p-[18%]",
-                        )}
-                        sizes="64px"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </Reveal>
-          ) : null}
         </div>
 
         <div className="min-w-0 divide-y divide-border/70 [&>*:last-child]:pb-0">
@@ -677,12 +631,6 @@ function CatalogDetailInner({
               {hasPrice ? (
                 <p className="display text-2xl text-accent dark:text-foreground">
                   {formatPrice(Number(activePrice), locale)}
-                </p>
-              ) : null}
-              {activeSku ? (
-                <p className="text-sm text-muted-foreground">
-                  {t("sku")}:{" "}
-                  <span className="font-medium text-foreground">{activeSku}</span>
                 </p>
               ) : null}
             </div>
