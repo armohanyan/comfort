@@ -145,6 +145,19 @@ async function main() {
         conflicts.push(`variant SKU ${v.sku} already used by product ${hit.product_id}`);
       }
     }
+    // Re-running deletes and re-creates every catalog product with its options/variants. Products
+    // that another import has since extended (import-shockproof.cjs: colour variants, photos and
+    // set links) would lose that work, so stop unless --force (then re-run that import after).
+    const [foreignLinks] = await db.query(
+      'select distinct p.slug from product_collections pc join products p on p.id = pc.product_id where pc.product_id in (?) and pc.collection_id not in (?)',
+      [[...ourProductIds], [...ourCollections, '__none__']],
+    );
+    if (foreignLinks.length && !flags.includes('--force')) {
+      conflicts.push(
+        `products changed by another import (e.g. import-shockproof.cjs): ${foreignLinks.map((r) => r.slug).join(', ')}; ` +
+          're-running would wipe their variants and set links. Use --force only if you re-run that import afterwards.',
+      );
+    }
 
     console.log(
       JSON.stringify(

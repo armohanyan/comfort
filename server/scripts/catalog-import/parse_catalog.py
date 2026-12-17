@@ -46,6 +46,12 @@ TOP_CATEGORY = {
     "Подоконники": "windowsill",
 }
 ACCESSORIES = "Аксессуары для оформления интерьера"
+# Top-level category the interior accessories are imported into (created if missing).
+ACCESSORY_CATEGORY = {
+    "slug": "interior-accessories",
+    "name": {"am": "Ինտերիերի աքսեսուարներ", "ru": "Аксессуары для оформления интерьера", "en": "Interior accessories"},
+    "description": {"am": "", "ru": "", "en": ""},
+}
 
 # Product № -> live subcategory slug. Assumptions are listed in ASSUMED_SUBCATEGORY.
 SUBCATEGORY = {
@@ -317,7 +323,7 @@ def main(xlsx_path: str):
     print("Extracting embedded spec images…")
     spec_images = extract_spec_images(ws, row_to_no)
 
-    products, collections = [], []
+    products, collections, accessories = [], [], []
     seen_rows: dict[int, dict] = {}
     for r in rows:
         no = int(r[0])
@@ -349,6 +355,21 @@ def main(xlsx_path: str):
         if is_accessory:
             item["kind"] = "collection"
             collections.append(item)
+            # Accessories are products now (collections are the skirting-board set pieces):
+            # same data, but with selectors where several codes differ.
+            a_specs, a_options, a_variants = build_specs(codes, with_options=True)
+            a_specs = general_specs_by_no.get(no, []) + a_specs
+            if len(codes) == 1:
+                only = next(iter(codes))
+                a_specs.insert(0, {"key": "code", "label": CODE_LABEL, "value": {"am": only, "ru": only, "en": only}})
+            accessories.append({
+                **item,
+                "kind": "accessory",
+                "categorySlug": ACCESSORY_CATEGORY["slug"],
+                "specs": a_specs,
+                "options": a_options,
+                "variants": a_variants,
+            })
         else:
             sub = SUBCATEGORY.get(no)
             item["kind"] = "product"
@@ -379,9 +400,10 @@ def main(xlsx_path: str):
 
     finish(products, "CMF")
     finish(collections, "CMF-A")
+    finish(accessories, "CMF-A")
 
     used_skus = set()
-    for item in products:
+    for item in products + accessories:
         for v in item["variants"]:
             sku = v["code"]
             n = 2
@@ -398,6 +420,8 @@ def main(xlsx_path: str):
             "excelRows": len(rows),
             "products": len(products),
             "accessoriesAsCollections": len(collections),
+            "accessoryProducts": len(accessories),
+            "accessoryVariants": sum(len(a["variants"]) for a in accessories if a["options"]),
             "categories": len(categories),
             "variants": sum(len(p["variants"]) for p in products),
             "productsWithOptions": sum(1 for p in products if p["options"]),
@@ -420,6 +444,9 @@ def main(xlsx_path: str):
         "categories": categories,
         "products": products,
         "collections": collections,
+        # Same 34 accessories as products (import-interior-accessories.cjs).
+        "accessoryCategory": ACCESSORY_CATEGORY,
+        "accessories": accessories,
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(overview, ensure_ascii=False, indent=2), encoding="utf-8")

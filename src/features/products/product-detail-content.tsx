@@ -16,7 +16,7 @@ import { CatalogDetailContent } from "@/features/products/catalog-detail-content
 import { CategoryBreadcrumb } from "@/features/products/category-breadcrumb";
 import { defaultVariantSelection } from "@/lib/product-variants";
 import { jsonArray } from "@/lib/utils";
-import type { Collection, Product, ProductColor } from "@/types";
+import type { Collection, Product, ProductColor, ProductGalleryVariant } from "@/types";
 
 export function ProductDetailContent({ product }: { product: Product }) {
   const t = useTranslations("product");
@@ -140,15 +140,25 @@ function ViewedColourCollections({
       .map((value) => value.value);
   }, [product.options, product.variants, variantId]);
 
-  const matching = collections.filter((collection) =>
-    jsonArray<ProductColor>(collection.colors).some((color) =>
-      viewedValues.includes(color.id),
-    ),
-  );
+  // Keep pieces that come in the viewed colour (or have no colour, e.g. fasteners), and show
+  // each one's photo in that colour (gallery_variants[].colorId = colour option value).
+  const shown = collections
+    .filter((collection) => {
+      const colors = jsonArray<ProductColor>(collection.colors);
+      return colors.length === 0 || colors.some((color) => viewedValues.includes(color.id));
+    })
+    .map((collection) => {
+      const photo = jsonArray<ProductGalleryVariant>(collection.galleryVariants).find(
+        (variant) => variant.colorId && viewedValues.includes(variant.colorId),
+      );
+      return photo?.imageUrl
+        ? { ...collection, image: photo.imageUrl, images: [photo.imageUrl] }
+        : collection;
+    });
 
   return (
     <CollectionCardGrid
-      collections={matching.length > 0 ? matching : collections}
+      collections={shown.length > 0 ? shown : collections}
       fromProductSlug={product.slug}
     />
   );

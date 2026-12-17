@@ -26,6 +26,7 @@ function normalizeGalleryVariant(
     name: asLocalized(variant.name),
     thumbUrl,
     imageUrl,
+    ...(typeof variant.colorId === "string" && variant.colorId ? { colorId: variant.colorId } : {}),
   };
 }
 

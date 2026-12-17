@@ -241,6 +241,8 @@ export interface ProductGalleryVariant {
   thumbUrl: string;
   /** Large image shown in the main gallery when the swatch is selected. */
   imageUrl: string;
+  /** Colour option value this photo shows (set pieces), used to match the viewed board colour. */
+  colorId?: string;
 }
 
 export interface ProductColor {

@@ -17,10 +17,13 @@
  *   category and get a photo gallery; name, description and specs stay as they are;
  * - their size/colour options and variants are rebuilt: one variant per colour and size,
  *   each with its own SKU and photo; colour swatches use the photo thumbnails;
- * - one collection per colour holds that colour's set pieces (plus the series' fasteners),
- *   is linked to the series product, and carries the colour so the product page can show
- *   the set of the colour being viewed.
- * Re-running replaces only rows it created (deterministic ids).
+ * - every set piece is its own collection, per series: connector, outer corner, inner corner,
+ *   end caps (source folders 1–4) and Classic's fastener. Each holds all colours as photo
+ *   variants (gallery_variants[].colorId = the colour option value), so the product page can
+ *   show the piece in the colour being viewed;
+ * - colour names come translated from shockproof-colours.json (ru keeps the printed name).
+ * Re-running replaces only rows it created (deterministic ids), including the one-collection-
+ * per-colour sets that earlier versions of this script created.
  */
 const crypto = require('crypto');
 const fs = require('fs');
@@ -30,6 +33,16 @@ const APPLY = process.argv.includes('--apply');
 const uploadsArg = process.argv.find((a) => a.startsWith('--uploads='));
 const UPLOADS = path.resolve(uploadsArg ? uploadsArg.slice('--uploads='.length) : path.join(__dirname, '..', '..', 'uploads'));
 const MANIFEST = path.join(__dirname, '..', '..', 'data', 'catalog-import', 'shockproof-manifest.json');
+const COLOURS = path.join(__dirname, '..', '..', 'data', 'catalog-import', 'shockproof-colours.json');
+
+/** Set pieces by source folder number (identified from the photos); Classic also has a fastener. */
+const PARTS = {
+  1: { key: 'connector', name: { am: 'Միացնող', ru: 'Соединитель', en: 'Connector' } },
+  2: { key: 'outer-corner', name: { am: 'Արտաքին անկյուն', ru: 'Наружный угол', en: 'Outer corner' } },
+  3: { key: 'inner-corner', name: { am: 'Ներքին անկյուն', ru: 'Внутренний угол', en: 'Inner corner' } },
+  4: { key: 'end-caps', name: { am: 'Ծայրափակիչներ (ձախ և աջ)', ru: 'Заглушки (левая и правая)', en: 'End caps (left and right)' } },
+};
+const FASTENER = { key: 'fastener', name: { am: 'Ամրակ', ru: 'Крепёж', en: 'Fastener' } };
 const TARGET_CATEGORY = 'skirting-boards-shockproof-skirting-boards';
 
 /** Folder slug -> the catalog product it belongs to (from "Comfort каталог и характеристики.xlsx"). */
@@ -80,14 +93,27 @@ function loadMysql() {
   throw new Error('mysql2 not found: run from the server folder or set MYSQL2_PATH');
 }
 
-/** White is the only colour name that is translated; decor names stay as printed on the product. */
+const COLOUR_NAMES = JSON.parse(fs.readFileSync(COLOURS, 'utf8')).colours;
+
+/** Translated colour name (shockproof-colours.json); falls back to the printed name. */
 function colourLabel(colour) {
+  const known = COLOUR_NAMES[colour.name];
+  if (known) return { am: known.am, ru: known.ru, en: known.en };
   if (colour.key === '001') return { am: `${WHITE.am} 001`, ru: `${WHITE.ru} 001`, en: `${WHITE.en} 001` };
   return { am: colour.name, ru: colour.name, en: colour.name };
 }
 
+/** "System" + "Outer corner" in each language. */
+function pieceName(series, part) {
+  return {
+    am: `${series.am} ${part.am.charAt(0).toLocaleLowerCase('hy')}${part.am.slice(1)}`,
+    ru: `${part.ru} ${series.ru}`,
+    en: `${series.en} ${part.en.charAt(0).toLowerCase()}${part.en.slice(1)}`,
+  };
+}
+
 function buildPlan(manifest, products) {
-  const plan = { products: [], options: [], values: [], variants: [], variantValues: [], collections: [], links: [], missing: [] };
+  const plan = { products: [], options: [], values: [], variants: [], variantValues: [], collections: [], links: [], missing: [], legacyCollectionIds: [] };
   for (const series of manifest.series) {
     const cfg = SERIES[series.slug];
     if (!cfg) throw new Error(`no product configured for image folder "${series.folder}"`);
@@ -139,34 +165,61 @@ function buildPlan(manifest, products) {
         plan.variantValues.push({ variantId: id, valueId: sizeValueId.get(board.size) }, { variantId: id, valueId: colourValueId });
       }
 
-      if (colour.setPieces.length === 0) return;
-      const collectionId = stableId('set', product.id, colour.key);
-      const pieces = [...[...colour.setPieces].sort((a, b) => a.piece - b.piece), ...series.fasteners];
-      // The detail page shows extra photos through gallery_variants; empty names keep the title as is.
-      const gallery = pieces.map((p, index) => ({
-        id: stableId('set-photo', product.id, colour.key, index),
-        name: { am: '', ru: '', en: '' },
-        thumbUrl: p.thumb,
-        imageUrl: p.image,
-      }));
+      // Earlier versions made one collection per colour; they are removed on re-run.
+      plan.legacyCollectionIds.push(stableId('set', product.id, colour.key));
+    });
+
+    // One collection per set piece, with every colour that has that piece as a photo variant.
+    const pieceNumbers = [...new Set(colours.flatMap((c) => c.setPieces.map((p) => p.piece)))].sort((a, b) => a - b);
+    pieceNumbers.forEach((pieceNumber, partIndex) => {
+      const part = PARTS[pieceNumber];
+      if (!part) throw new Error(`${series.folder}: unknown set piece folder "${pieceNumber}"`);
+      const withPiece = colours
+        .map((colour) => ({ colour, photo: colour.setPieces.find((p) => p.piece === pieceNumber) }))
+        .filter((entry) => entry.photo);
+      const cover = withPiece.find((entry) => entry.colour === white) ?? withPiece[0];
+      const name = pieceName(cfg.name, part.name);
+      const collectionId = stableId('piece', product.id, part.key);
       plan.collections.push({
         id: collectionId,
-        slug: `${slugify(cfg.name.en)}-${slugify(colour.name)}-collection`,
-        name: {
-          am: `${cfg.name.am} ${label.am} հավաքածու`,
-          ru: `Коллекция ${cfg.name.ru} ${label.ru}`,
-          en: `${cfg.name.en} ${label.en} collection`,
-        },
+        slug: `${slugify(cfg.name.en)}-${part.key}`,
+        name,
         description: {
-          am: `Համապատասխան դետալներ «${cfg.name.am}» շրիշակի համար՝ ${label.am} գույնով։`,
-          ru: `Комплектующие для плинтуса «${cfg.name.ru}» в цвете ${label.ru}.`,
-          en: `Matching pieces for the ${cfg.name.en} skirting board in ${label.en}.`,
+          am: `${part.name.am} «${cfg.name.am}» շրիշակի համար։ Հասանելի է շրիշակի բոլոր գույներով։`,
+          ru: `${part.name.ru} для плинтуса «${cfg.name.ru}». Есть во всех цветах плинтуса.`,
+          en: `${part.name.en} for the ${cfg.name.en} skirting board, in every colour of the board.`,
         },
-        images: pieces.map((p) => p.image),
-        gallery,
-        // The product page shows the set whose colour matches the viewed variant (option value `value`).
-        colors: [{ id: colour.name, name: label, hex: '' }],
-        sortKey: `${series.slug}|${String(colourIndex).padStart(3, '0')}`,
+        images: [cover.photo.image],
+        // The photo row is the colour choice; colorId ties a photo to the board's colour option value.
+        gallery: withPiece.map(({ colour, photo }) => ({
+          id: stableId('piece-colour', product.id, part.key, colour.key),
+          colorId: colour.name,
+          name: colourLabel(colour),
+          thumbUrl: photo.thumb,
+          imageUrl: photo.image,
+        })),
+        colors: withPiece.map(({ colour }) => ({ id: colour.name, name: colourLabel(colour), hex: '' })),
+        sortKey: `${series.slug}|${String(partIndex).padStart(2, '0')}`,
+      });
+      plan.links.push({ productId: product.id, collectionId });
+    });
+
+    // Fasteners are the same for every colour: one collection each, no colour choice.
+    series.fasteners.forEach((fastener, index) => {
+      const collectionId = stableId('piece', product.id, FASTENER.key, index);
+      plan.collections.push({
+        id: collectionId,
+        slug: `${slugify(cfg.name.en)}-${FASTENER.key}${index ? `-${index + 1}` : ''}`,
+        name: pieceName(cfg.name, FASTENER.name),
+        description: {
+          am: `${FASTENER.name.am} «${cfg.name.am}» շրիշակի համար։`,
+          ru: `${FASTENER.name.ru} для плинтуса «${cfg.name.ru}».`,
+          en: `${FASTENER.name.en} for the ${cfg.name.en} skirting board.`,
+        },
+        images: [fastener.image],
+        gallery: [],
+        colors: [],
+        sortKey: `${series.slug}|9${index}`,
       });
       plan.links.push({ productId: product.id, collectionId });
     });
@@ -208,7 +261,8 @@ async function main() {
     const plan = buildPlan(manifest, products);
     if (plan.missing.length) throw new Error(`products not found in ${dbName}: ${plan.missing.join(', ')}`);
     const productIds = plan.products.map((p) => p.id);
-    const collectionIds = plan.collections.map((c) => c.id);
+    // Ours = the piece collections now, plus the per-colour sets older versions created.
+    const collectionIds = [...plan.collections.map((c) => c.id), ...plan.legacyCollectionIds];
 
     const conflicts = [];
     const [variantClash] = await db.query('select sku, product_id from product_variants where sku in (?) and product_id not in (?)', [plan.variants.map((v) => v.sku), productIds]);
