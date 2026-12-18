@@ -18,9 +18,11 @@
  * - their size/colour options and variants are rebuilt: one variant per colour and size,
  *   each with its own SKU and photo; colour swatches use the photo thumbnails;
  * - every set piece is its own collection, per series: connector, outer corner, inner corner,
- *   end caps (source folders 1–4) and Classic's fastener. Each holds all colours as photo
- *   variants (gallery_variants[].colorId = the colour option value), so the product page can
- *   show the piece in the colour being viewed;
+ *   end caps (source folders 1–4). Each holds all colours as photo variants
+ *   (gallery_variants[].colorId = the colour option value), so the product page can show the
+ *   piece in the colour being viewed;
+ * - the fastener (from Classic's folder) is one shared collection linked to every series,
+ *   listed last;
  * - colour names come translated from shockproof-colours.json (ru keeps the printed name).
  * Re-running replaces only rows it created (deterministic ids), including the one-collection-
  * per-colour sets that earlier versions of this script created.
@@ -204,26 +206,31 @@ function buildPlan(manifest, products) {
       plan.links.push({ productId: product.id, collectionId });
     });
 
-    // Fasteners are the same for every colour: one collection each, no colour choice.
-    series.fasteners.forEach((fastener, index) => {
-      const collectionId = stableId('piece', product.id, FASTENER.key, index);
-      plan.collections.push({
-        id: collectionId,
-        slug: `${slugify(cfg.name.en)}-${FASTENER.key}${index ? `-${index + 1}` : ''}`,
-        name: pieceName(cfg.name, FASTENER.name),
-        description: {
-          am: `${FASTENER.name.am} «${cfg.name.am}» շրիշակի համար։`,
-          ru: `${FASTENER.name.ru} для плинтуса «${cfg.name.ru}».`,
-          en: `${FASTENER.name.en} for the ${cfg.name.en} skirting board.`,
-        },
-        images: [fastener.image],
-        gallery: [],
-        colors: [],
-        sortKey: `${series.slug}|9${index}`,
-      });
-      plan.links.push({ productId: product.id, collectionId });
-    });
+    // Earlier versions made the fastener a collection of its own series only.
+    series.fasteners.forEach((_, index) => plan.legacyCollectionIds.push(stableId('piece', product.id, FASTENER.key, index)));
   }
+
+  // Fasteners fit every series and every colour: one shared collection each, linked to all
+  // series, listed after the set pieces.
+  const fasteners = manifest.series.flatMap((series) => series.fasteners);
+  fasteners.forEach((fastener, index) => {
+    const collectionId = stableId('piece', 'all-series', FASTENER.key, index);
+    plan.collections.push({
+      id: collectionId,
+      slug: `skirting-board-${FASTENER.key}${index ? `-${index + 1}` : ''}`,
+      name: FASTENER.name,
+      description: {
+        am: `${FASTENER.name.am} շրիշակների համար։ Համապատասխանում է բոլոր սերիաներին և գույներին։`,
+        ru: `${FASTENER.name.ru} для плинтусов. Подходит ко всем сериям и цветам.`,
+        en: `${FASTENER.name.en} for skirting boards. Fits every series and colour.`,
+      },
+      images: [fastener.image],
+      gallery: [],
+      colors: [],
+      sortKey: `~|${String(index).padStart(2, '0')}`,
+    });
+    plan.products.forEach((product) => plan.links.push({ productId: product.id, collectionId }));
+  });
   return plan;
 }
 
@@ -338,13 +345,14 @@ async function main() {
       await db.query('insert into product_variant_options (variant_id, option_value_id, created_at) values ?', [
         plan.variantValues.map((vv) => [vv.variantId, vv.valueId, now]),
       ]);
-      // created_at steps by a millisecond: the collections list sorts by it, so series and colour order hold.
-      const ordered = [...plan.collections].sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+      // created_at steps by a second (the column keeps whole seconds): the collections list sorts
+      // by it, so series and piece order hold and the shared fastener ('~' sorts last) comes last.
+      const ordered = [...plan.collections].sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
       await db.query(
         'insert into collections (id, slug, sku, name, description, image, style, images, gallery_variants, model_url, video_url, height, width, depth, length, material, finish, colors, textures, specs, downloads, price, featured, availability, created_at, updated_at) values ?',
         [
           ordered.map((c, index) => {
-            const at = new Date(now.getTime() + index);
+            const at = new Date(now.getTime() + index * 1000);
             return [
               c.id, c.slug, null, json(c.name), json(c.description), c.images[0], null, json(c.images), json(c.gallery),
               null, null, 0, 0, 0, 0, null, null, json(c.colors), json([]), json([]), json([]), 0, 0, 'in_stock', at, at,

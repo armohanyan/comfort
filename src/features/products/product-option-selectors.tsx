@@ -68,11 +68,14 @@ export function ProductOptionSelectors({
   variants,
   selectedByOptionId,
   onSelect,
+  onPreview,
 }: {
   options: ProductOption[];
   variants: ProductVariant[];
   selectedByOptionId: Record<string, string>;
   onSelect: (optionId: string, valueId: string) => void;
+  /** Pointer is over a value: a chance to start loading its photo. */
+  onPreview?: (optionId: string, valueId: string) => void;
 }) {
   const locale = useLocale();
 
@@ -137,6 +140,11 @@ export function ProductOptionSelectors({
                       title={valueLabel}
                       disabled={!available}
                       onClick={() => onSelect(option.id, value.id)}
+                      onPointerEnter={
+                        available && !isSelected
+                          ? () => onPreview?.(option.id, value.id)
+                          : undefined
+                      }
                       className={cn(
                         "relative h-11 w-11 shrink-0 overflow-hidden rounded-[3px] border bg-[#f3f3f0] shadow-sm ring-2 ring-offset-1 ring-offset-background transition sm:h-12 sm:w-12",
                         isSelected
@@ -160,8 +168,8 @@ export function ProductOptionSelectors({
                           alt={valueLabel}
                           fill
                           unoptimized={
-                            swatch.includes("/uploads/") ||
-                            /^https?:\/\//i.test(swatch)
+                            /^https?:\/\//i.test(swatch) ||
+                            /\.svg(\?|$)/i.test(swatch)
                           }
                           className="object-cover object-center"
                           sizes="48px"
@@ -177,6 +185,11 @@ export function ProductOptionSelectors({
                     type="button"
                     disabled={!available}
                     onClick={() => onSelect(option.id, value.id)}
+                    onPointerEnter={
+                      available && !isSelected
+                        ? () => onPreview?.(option.id, value.id)
+                        : undefined
+                    }
                     className={cn(
                       "min-w-[4.75rem] rounded-md border bg-background px-3.5 py-2.5 text-sm transition",
                       isSelected

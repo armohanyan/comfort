@@ -7,11 +7,13 @@ import { cn } from "@/lib/utils";
 type Align = "left" | "center";
 
 type CutoutPlan =
-  | { type: "alpha" }
+  | { type: "alpha"; maskUrl: string }
   | { type: "knockout"; maskUrl: string }
   | { type: "skip" };
 
 const planCache = new Map<string, Promise<CutoutPlan>>();
+/** Finished plans by the component's `src`, so a remount shows the shadow at once. */
+const resolvedPlans = new Map<string, CutoutPlan>();
 
 function cssUrl(value: string) {
   return `url("${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}")`;
@@ -166,7 +168,7 @@ async function computeCutoutPlan(src: string): Promise<CutoutPlan> {
     return { type: "skip" };
   }
 
-  if (hasUsefulAlpha(pixels.data)) return { type: "alpha" };
+  if (hasUsefulAlpha(pixels.data)) return { type: "alpha", maskUrl: src };
   if (!knockOutBackdrop(pixels.data, width, height)) return { type: "skip" };
 
   context.putImageData(pixels, 0, 0);
@@ -215,17 +217,31 @@ export function ProductCutoutImage({
   loading?: "eager" | "lazy";
   onLoad?: () => void;
 }) {
-  const [plan, setPlan] = useState<CutoutPlan | null>(null);
+  const [plan, setPlan] = useState<CutoutPlan | null>(() =>
+    shadow ? (resolvedPlans.get(src) ?? null) : null,
+  );
+  // The URL the browser actually loaded (the resized copy from the image
+  // optimizer). Analysing it reuses the cached download instead of fetching
+  // the full-size original.
+  const [loaded, setLoaded] = useState<{ src: string; url: string } | null>(null);
+  const analysisUrl = loaded?.src === src ? loaded.url : null;
 
   useEffect(() => {
     if (!shadow) {
       setPlan(null);
       return;
     }
-    let cancelled = false;
+    const known = resolvedPlans.get(src);
+    if (known) {
+      setPlan(known);
+      return;
+    }
     setPlan(null);
+    if (!analysisUrl) return;
+    let cancelled = false;
     const start = () => {
-      resolveCutoutPlan(src).then((next) => {
+      resolveCutoutPlan(analysisUrl).then((next) => {
+        resolvedPlans.set(src, next);
         if (!cancelled) setPlan(next);
       });
     };
@@ -241,10 +257,10 @@ export function ProductCutoutImage({
         window.clearTimeout(idleId);
       }
     };
-  }, [shadow, src]);
+  }, [shadow, src, analysisUrl]);
 
   const maskUrl =
-    plan?.type === "knockout" ? plan.maskUrl : plan?.type === "alpha" ? src : null;
+    plan?.type === "knockout" || plan?.type === "alpha" ? plan.maskUrl : null;
 
   return (
     <div
@@ -280,7 +296,11 @@ export function ProductCutoutImage({
         priority={priority}
         loading={loading}
         sizes={sizes}
-        onLoad={onLoad}
+        onLoad={(event) => {
+          const image = event.currentTarget;
+          setLoaded({ src, url: image.currentSrc || image.src || src });
+          onLoad?.();
+        }}
         className={cn(
           "z-[1]",
           plan?.type === "knockout" && "product-cutout-punch",

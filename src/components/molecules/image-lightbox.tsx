@@ -5,8 +5,17 @@ import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Minus, Plus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { preloadImage } from "@/lib/preload-image";
 
 const MIN_ZOOM = 1;
+const FULL_SIZES = "100vw";
+// 90 looks the same as 100 here at roughly half the download.
+const FULL_QUALITY = 90;
+
+/** Call on hover/focus of whatever opens the lightbox. */
+export function preloadLightboxImage(src: string, unoptimized?: boolean) {
+  preloadImage(src, { sizes: FULL_SIZES, quality: FULL_QUALITY, unoptimized });
+}
 const MAX_ZOOM = 4;
 const ZOOM_STEP = 0.25;
 
@@ -16,6 +25,8 @@ export function ImageLightbox({
   src,
   alt,
   unoptimized,
+  previewSizes,
+  previewQuality = 80,
   closeLabel = "Close",
   zoomInLabel = "Zoom in",
   zoomOutLabel = "Zoom out",
@@ -25,11 +36,19 @@ export function ImageLightbox({
   src: string;
   alt: string;
   unoptimized?: boolean;
+  /**
+   * `sizes`/`quality` of the same photo already shown on the page. It is
+   * displayed from cache at once while the full-size copy loads.
+   */
+  previewSizes?: string;
+  previewQuality?: number;
   closeLabel?: string;
   zoomInLabel?: string;
   zoomOutLabel?: string;
 }) {
   const [zoom, setZoom] = useState(MIN_ZOOM);
+  const [fullLoadedSrc, setFullLoadedSrc] = useState<string | null>(null);
+  const showPreview = Boolean(previewSizes) && fullLoadedSrc !== src;
 
   useEffect(() => {
     if (!open) setZoom(MIN_ZOOM);
@@ -44,7 +63,7 @@ export function ImageLightbox({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/90" />
         <Dialog.Content
           className="fixed inset-0 z-[81] flex outline-none"
           onOpenAutoFocus={(event) => event.preventDefault()}
@@ -99,15 +118,29 @@ export function ImageLightbox({
               className="relative h-[min(88vh,100%)] w-[min(96vw,1400px)] transition-transform duration-200 ease-out"
               style={{ transform: `scale(${zoom})` }}
             >
+              {showPreview ? (
+                <Image
+                  src={src}
+                  alt=""
+                  aria-hidden
+                  fill
+                  quality={previewQuality}
+                  unoptimized={unoptimized}
+                  className="object-contain object-center"
+                  sizes={previewSizes}
+                />
+              ) : null}
               <Image
+                key={src}
                 src={src}
                 alt={alt}
                 fill
-                quality={100}
+                quality={FULL_QUALITY}
                 unoptimized={unoptimized}
                 className="object-contain object-center"
-                sizes="100vw"
+                sizes={FULL_SIZES}
                 priority
+                onLoad={() => setFullLoadedSrc(src)}
               />
             </div>
           </div>

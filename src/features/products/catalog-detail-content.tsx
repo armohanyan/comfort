@@ -10,17 +10,21 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Download, Expand, FileText } from "lucide-react";
 import { ProductViewer3D } from "@/features/viewer/product-viewer-3d";
 import { Badge } from "@/components/atoms/badge";
 import { SwatchRow } from "@/components/molecules/chip-swiper";
-import { ImageLightbox } from "@/components/molecules/image-lightbox";
+import {
+  ImageLightbox,
+  preloadLightboxImage,
+} from "@/components/molecules/image-lightbox";
 import { ProductCutoutImage } from "@/components/molecules/product-cutout-image";
 import { Reveal } from "@/components/molecules/reveal";
 import { ProductOptionSelectors } from "@/features/products/product-option-selectors";
 import { isValidModelUrl } from "@/lib/product-model";
+import { preloadImage } from "@/lib/preload-image";
 import { buildProductTitle, type TitlePart } from "@/lib/product-title";
 import {
   defaultVariantSelection,
@@ -117,6 +121,20 @@ function ProductPageTitle({ title }: { title: string }) {
       {title}
     </h1>
   );
+}
+
+const SLIDE_SIZES = "(max-width: 1024px) 100vw, 55vw";
+const SLIDE_QUALITY = 80;
+
+type GallerySlide = ReturnType<typeof slideFromSrc>;
+
+function preloadSlide(slide: GallerySlide | undefined) {
+  if (!slide) return;
+  preloadImage(slide.src, {
+    sizes: SLIDE_SIZES,
+    quality: SLIDE_QUALITY,
+    unoptimized: slide.unoptimized,
+  });
 }
 
 function slideFromSrc(id: string, imageUrl: string, thumbUrl?: string | null) {
@@ -227,8 +245,6 @@ function CatalogDetailInner({
 }) {
   const t = useTranslations("product");
   const locale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
 
   const options = jsonArray<ProductOption>(item.options);
   const matrixVariants = jsonArray<ProductVariant>(item.variants);
@@ -309,7 +325,12 @@ function CatalogDetailInner({
   );
   const [displayedVariantId, setDisplayedVariantId] = useState<string | null>(
     () => firstSlideId,
-  );  const [lightboxOpen, setLightboxOpen] = useState(false);
+  );
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  // Previous photo kept on screen while a newly picked combo's photo loads.
+  const [heldSlide, setHeldSlide] = useState<
+    (GallerySlide & { until: string }) | null
+  >(null);
   const pendingIdRef = useRef<string | null>(null);
   const loadedSrcsRef = useRef<Set<string>>(new Set());
 
@@ -483,6 +504,7 @@ function CatalogDetailInner({
 
   const handleSlideLoad = (id: string, src: string) => {
     loadedSrcsRef.current.add(src);
+    setHeldSlide((held) => (held && held.until === id ? null : held));
     if (pendingIdRef.current === id) {
       setDisplayedVariantId(id);
       pendingIdRef.current = null;
@@ -496,7 +518,12 @@ function CatalogDetailInner({
     if (variantId) params.set("v", variantId);
     else params.delete("v");
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    // Shallow update: router.replace would refetch this dynamic page from the server.
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}`,
+    );
   };
 
   const slidesForVariant = (variant: ProductVariant | null) => {
@@ -513,22 +540,55 @@ function CatalogDetailInner({
       .filter(Boolean);
   };
 
-  const applyMatrixSelection = (nextSelected: Record<string, string>) => {
-    setSelectedByOptionId(nextSelected);
+  const matchVariant = (nextSelected: Record<string, string>) => {
     const selectedIds = options
       .map((option) => nextSelected[option.id])
       .filter(Boolean);
-    const matched =
+    return (
       findVariantBySelection(matrixVariants, selectedIds) ??
       matrixVariants.find((variant) =>
         selectedIds.every((id) => variant.optionValueIds.includes(id)),
       ) ??
-      (matrixVariants.length === 1 ? matrixVariants[0] : null);
+      (matrixVariants.length === 1 ? matrixVariants[0] : null)
+    );
+  };
+
+  const firstSlideOf = (variant: ProductVariant | null) => {
+    const url = slidesForVariant(variant)[0];
+    if (!variant || !url) return undefined;
+    return slideFromSrc(
+      `${variant.id}::0`,
+      url,
+      variant.thumbUrl || url,
+    );
+  };
+
+  /** Starts loading the photo of the combo a pointer is over. */
+  const preloadMatrixSelection = (optionId: string, valueId: string) => {
+    preloadSlide(
+      firstSlideOf(matchVariant({ ...selectedByOptionId, [optionId]: valueId })),
+    );
+  };
+
+  const applyMatrixSelection = (nextSelected: Record<string, string>) => {
+    setSelectedByOptionId(nextSelected);
+    const matched = matchVariant(nextSelected);
     setActiveMatrixVariant(matched);
     if (matched) {
       syncVariantUrl(matched.id);
-      const urls = slidesForVariant(matched);
-      const firstId = urls.length > 0 ? `${matched.id}::0` : null;
+      const nextSlide = firstSlideOf(matched);
+      const firstId = nextSlide?.id ?? null;
+      if (
+        nextSlide &&
+        displayedSlide &&
+        nextSlide.id !== displayedSlide.id &&
+        !loadedSrcsRef.current.has(nextSlide.src)
+      ) {
+        // Keep whatever is on screen now (a still-held photo, or the current one).
+        setHeldSlide({ ...(heldSlide ?? displayedSlide), until: nextSlide.id });
+      } else {
+        setHeldSlide(null);
+      }
       pendingIdRef.current = null;
       setSelectedVariantId(firstId);
       setDisplayedVariantId(firstId);
@@ -537,6 +597,7 @@ function CatalogDetailInner({
 
   useEffect(() => {
     setLightboxOpen(false);
+    setHeldSlide(null);
     const seeded = hasMatrix
       ? defaultVariantSelection(options, matrixVariants, preferredVariantId)
       : {
@@ -577,6 +638,10 @@ function CatalogDetailInner({
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
+              onPointerEnter={() =>
+                preloadLightboxImage(activeSrc, activeUnoptimized)
+              }
+              onFocus={() => preloadLightboxImage(activeSrc, activeUnoptimized)}
               className={cn(
                 "catalog-panel group relative mx-auto block aspect-square w-full cursor-zoom-in overflow-hidden rounded-[5px] border text-left outline-none transition focus-visible:ring-2 focus-visible:ring-foreground/40 lg:max-w-[min(100%,calc(100dvh-9rem))]",
                 gallerySlides.some((slide) => slide.isBrandFallback) &&
@@ -584,6 +649,28 @@ function CatalogDetailInner({
               )}
               aria-label={openImageLabel}
             >
+              {heldSlide &&
+              !gallerySlides.some((slide) => slide.id === heldSlide.id) ? (
+                <div
+                  key={`held::${heldSlide.id}`}
+                  className="absolute inset-0 z-0"
+                  aria-hidden
+                >
+                  <ProductCutoutImage
+                    src={heldSlide.src}
+                    alt=""
+                    align="center"
+                    shadow={!heldSlide.isBrandFallback}
+                    quality={SLIDE_QUALITY}
+                    unoptimized={heldSlide.unoptimized}
+                    className={cn(
+                      "object-contain object-center",
+                      heldSlide.isBrandFallback && "p-[22%]",
+                    )}
+                    sizes={SLIDE_SIZES}
+                  />
+                </div>
+              ) : null}
               {gallerySlides.map((slide, index) => {
                 const isSelected = slide.id === selectedVariantId;
                 const isVisible =
@@ -603,7 +690,7 @@ function CatalogDetailInner({
                       alt={displayTitle}
                       align="center"
                       shadow={!slide.isBrandFallback}
-                      quality={80}
+                      quality={SLIDE_QUALITY}
                       unoptimized={slide.unoptimized}
                       priority={index === 0}
                       loading={index === 0 ? undefined : "eager"}
@@ -611,7 +698,7 @@ function CatalogDetailInner({
                         "object-contain object-center",
                         slide.isBrandFallback && "p-[22%]",
                       )}
-                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      sizes={SLIDE_SIZES}
                       onLoad={() => handleSlideLoad(slide.id, slide.src)}
                     />
                   </div>
@@ -642,6 +729,7 @@ function CatalogDetailInner({
                 options={orderedOptions}
                 variants={matrixVariants}
                 selectedByOptionId={selectedByOptionId}
+                onPreview={preloadMatrixSelection}
                 onSelect={(optionId, valueId) =>
                   applyMatrixSelection({
                     ...selectedByOptionId,
@@ -678,6 +766,11 @@ function CatalogDetailInner({
                       type="button"
                       title={label}
                       onClick={() => selectSlide(variant.id)}
+                      onPointerEnter={() =>
+                        preloadSlide(
+                          gallerySlides.find((slide) => slide.id === variant.id),
+                        )
+                      }
                       className={cn(
                         "relative h-12 w-12 shrink-0 overflow-hidden rounded-[3px] bg-muted ring-2 ring-offset-1 ring-offset-background transition sm:h-14 sm:w-14",
                         isSelected
@@ -692,7 +785,7 @@ function CatalogDetailInner({
                         alt={label}
                         fill
                         unoptimized={
-                          thumb.includes("/uploads/") || thumb.startsWith("http")
+                          /^https?:\/\//i.test(thumb) || /\.svg(\?|$)/i.test(thumb)
                         }
                         className="scale-125 object-cover object-center"
                         sizes="56px"
@@ -825,6 +918,8 @@ function CatalogDetailInner({
         src={activeSrc}
         alt={displayTitle}
         unoptimized={activeUnoptimized}
+        previewSizes={SLIDE_SIZES}
+        previewQuality={SLIDE_QUALITY}
         closeLabel={closeLabel}
         zoomInLabel={zoomInLabel}
         zoomOutLabel={zoomOutLabel}
