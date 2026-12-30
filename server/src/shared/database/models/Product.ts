@@ -26,6 +26,8 @@ export interface ProductAttributes {
   price: number;
   featured: boolean;
   availability: 'in_stock' | 'limited' | 'preorder';
+  /** Manual display position (ascending), set by drag and drop in the admin. */
+  sortOrder: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -55,6 +57,7 @@ export class Product extends Model<ProductAttributes> implements ProductAttribut
   declare price: number;
   declare featured: boolean;
   declare availability: 'in_stock' | 'limited' | 'preorder';
+  declare sortOrder: number;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -88,6 +91,7 @@ Product.init(
       type: DataTypes.ENUM('in_stock', 'limited', 'preorder'),
       defaultValue: 'in_stock',
     },
+    sortOrder: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
   },
   { sequelize, tableName: 'products', modelName: 'Product' },
 );

@@ -2,6 +2,13 @@ import { Category, Product } from '../../shared/database/models';
 import { AppError } from '../../shared/errors/AppError';
 import { generateId } from '../../shared/utils/uuid';
 import { fillLocalized } from '../../shared/utils/localized';
+import { applyReorder, nextSortOrder } from '../../shared/utils/sortOrder';
+
+const categoryOrder = [
+  ['sortOrder', 'ASC'],
+  ['createdAt', 'ASC'],
+  ['id', 'ASC'],
+] as const;
 
 type CategoryRow = {
   id: string;
@@ -77,7 +84,7 @@ export class CategoryService {
   }
 
   async list() {
-    const categories = await Category.findAll({ order: [['createdAt', 'ASC']] });
+    const categories = await Category.findAll({ order: categoryOrder as never });
     return this.attachProductCounts(categories);
   }
 
@@ -112,7 +119,8 @@ export class CategoryService {
       data.description = description.en || description.ru || description.am ? description : null;
     }
     if ('titleName' in data) data.titleName = optionalLocalized(data.titleName);
-    return Category.create({ id, ...data, slug } as Category['_creationAttributes']);
+    const sortOrder = await nextSortOrder(Category);
+    return Category.create({ id, ...data, slug, sortOrder } as Category['_creationAttributes']);
   }
 
   async update(id: string, data: Record<string, unknown>) {
@@ -145,6 +153,11 @@ export class CategoryService {
     if ('titleName' in data) data.titleName = optionalLocalized(data.titleName);
     await item.update(data);
     return item;
+  }
+
+  /** Set the order of categories; send the siblings of one parent, first to last. */
+  async reorder(ids: string[]) {
+    await applyReorder(Category, ids, categoryOrder as never);
   }
 
   async delete(id: string) {

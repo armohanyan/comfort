@@ -11,6 +11,11 @@ import { useAdminDelete } from "@/features/admin/confirm-dialog";
 import { useRouter } from "@/i18n/routing";
 import { adminApi, catalogApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
+import {
+  OrderSaveStatus,
+  moveId,
+  useOrderSaver,
+} from "@/features/admin/sortable-rows";
 import type { Collection } from "@/types";
 
 export default function AdminCollectionsPage() {
@@ -28,6 +33,14 @@ export default function AdminCollectionsPage() {
     load();
   }, [load]);
 
+  const order = useOrderSaver(adminApi.reorderCollections, load);
+  const moveRow = (fromId: string, toId: string) => {
+    const ids = moveId(items.map((item) => item.id), fromId, toId);
+    const byId = new Map(items.map((item) => [item.id, item]));
+    setItems(ids.map((id) => byId.get(id)!));
+    void order.run(ids);
+  };
+
   return (
     <AuthGate>
       <AdminShell>
@@ -41,8 +54,16 @@ export default function AdminCollectionsPage() {
             {error}
           </div>
         )}
+        {items.length > 1 && (
+          <OrderSaveStatus
+            state={order.state}
+            hint={t("reorderHint")}
+            labels={{ saving: t("orderSaving"), saved: t("orderSaved"), failed: t("orderSaveFailed") }}
+          />
+        )}
         <DataTable
           data={items}
+          reorder={{ onMove: moveRow, handleLabel: t("dragToReorder") }}
           editLabel={t("edit")}
           deleteLabel={t("delete")}
           emptyLabel={t("noResults")}

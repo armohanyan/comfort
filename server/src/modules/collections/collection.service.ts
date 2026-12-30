@@ -4,6 +4,13 @@ import { AppError } from '../../shared/errors/AppError';
 import { generateId } from '../../shared/utils/uuid';
 import { fillLocalized } from '../../shared/utils/localized';
 import { sequelize } from '../../shared/database/sequelize';
+import { applyReorder, nextSortOrder } from '../../shared/utils/sortOrder';
+
+const collectionOrder = [
+  ['sortOrder', 'ASC'],
+  ['createdAt', 'ASC'],
+  ['id', 'ASC'],
+] as const;
 
 function normalizeCollectionPayload(data: Record<string, unknown>) {
   if (data.name) data.name = fillLocalized(data.name as Record<string, string>);
@@ -41,7 +48,7 @@ export class CollectionService {
           ],
         ],
       },
-      order: [['createdAt', 'ASC']],
+      order: collectionOrder as never,
     });
   }
 
@@ -57,6 +64,7 @@ export class CollectionService {
     const id = generateId();
     normalizeCollectionPayload(data);
     if (!data.sku) data.sku = `col-${data.slug}`;
+    data.sortOrder = await nextSortOrder(Collection);
     return Collection.create({ id, ...data } as Collection['_creationAttributes']);
   }
 
@@ -66,6 +74,11 @@ export class CollectionService {
     normalizeCollectionPayload(data);
     await item.update(data);
     return item;
+  }
+
+  /** Set the display order of collections (accessories), first to last. */
+  async reorder(ids: string[]) {
+    await applyReorder(Collection, ids, collectionOrder as never);
   }
 
   async delete(id: string) {

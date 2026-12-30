@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { getApiOrigin } from "@/lib/api-base-url";
 
 /** Allow larger multipart uploads (admin media) through the same-origin proxy. */
@@ -35,6 +36,12 @@ async function proxy(
       body,
       cache: "no-store",
     });
+
+    // An admin change went through: drop the storefront's cached catalog responses
+    // (`catalog` tag, see lib/api.ts) so the next page view shows it, e.g. a new order.
+    if (auth && request.method !== "GET" && request.method !== "HEAD" && response.ok) {
+      revalidateTag("catalog", { expire: 0 });
+    }
 
     if (response.status === 204) {
       return new NextResponse(null, { status: 204 });

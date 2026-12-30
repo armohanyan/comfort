@@ -14,6 +14,7 @@ import { generateId } from '../../shared/utils/uuid';
 import { fillLocalized } from '../../shared/utils/localized';
 import { sequelize } from '../../shared/database/sequelize';
 import type { ProductOptionInput, ProductVariantInput } from './product.dto';
+import { applyReorder, nextSortOrder } from '../../shared/utils/sortOrder';
 
 /**
  * Options and variants load in their own queries (`separate`): joining them together with
@@ -311,8 +312,10 @@ function parsePositiveInt(value: string | string[] | undefined, fallback: number
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-// `id` breaks ties: imported products share one createdAt, and pages must stay stable.
+// Manual position first (set by drag and drop in the admin). `id` breaks ties: imported
+// products share one createdAt, and pages must stay stable.
 const listOrder = [
+  ['sortOrder', 'ASC'],
   ['createdAt', 'DESC'],
   ['id', 'ASC'],
 ] as const;
@@ -447,6 +450,8 @@ export class ProductService {
       data.collectionId = collectionIds[0];
     }
 
+    data.sortOrder = await nextSortOrder(Product);
+
     const product = await sequelize.transaction(async (transaction) => {
       const created = await Product.create(
         { id, ...data } as Product['_creationAttributes'],
@@ -500,6 +505,11 @@ export class ProductService {
     });
 
     return this.getBySlugOrId(id);
+  }
+
+  /** Set the display order of products (e.g. those of one category), first to last. */
+  async reorder(ids: string[]) {
+    await applyReorder(Product, ids, listOrder as never);
   }
 
   async delete(id: string) {

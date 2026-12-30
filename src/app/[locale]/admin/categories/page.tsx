@@ -12,6 +12,11 @@ import { useRouter } from "@/i18n/routing";
 import { adminApi, catalogApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
 import type { ProductCategory } from "@/types";
+import {
+  OrderSaveStatus,
+  reorderSubset,
+  useOrderSaver,
+} from "@/features/admin/sortable-rows";
 
 export default function AdminCategoriesPage() {
   const t = useTranslations("admin");
@@ -39,6 +44,8 @@ export default function AdminCategoriesPage() {
     load();
   }, [load]);
 
+  const order = useOrderSaver(adminApi.reorderCategories, load);
+
   return (
     <AuthGate>
       <AdminShell>
@@ -52,8 +59,20 @@ export default function AdminCategoriesPage() {
             {error}
           </div>
         )}
+        {items.length > 1 && (
+          <OrderSaveStatus
+            state={order.state}
+            hint={t("reorderCategoriesHint")}
+            labels={{ saving: t("orderSaving"), saved: t("orderSaved"), failed: t("orderSaveFailed") }}
+          />
+        )}
         <CategoryTreeTable
           items={items}
+          dragLabel={t("dragToReorder")}
+          onReorder={(ids) => {
+            setItems((prev) => reorderSubset(prev, ids));
+            void order.run(ids);
+          }}
           localeName={(item) => getLocalized(item.name, locale)}
           imageHeader={t("images")}
           noImageLabel={t.has("noImage") ? t("noImage") : "No image"}

@@ -206,6 +206,13 @@ export const adminApi = {
     apiFetch<Collection>(`/collections/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
   deleteCollection: (id: string) =>
     apiFetch<void>(`/collections/${id}`, { method: "DELETE" }),
+  /** Save a display order (first to last); may be part of the list, e.g. one category's products. */
+  reorderCategories: (ids: string[]) =>
+    apiFetch<void>("/categories/reorder", { method: "POST", body: JSON.stringify({ ids }) }),
+  reorderProducts: (ids: string[]) =>
+    apiFetch<void>("/products/reorder", { method: "POST", body: JSON.stringify({ ids }) }),
+  reorderCollections: (ids: string[]) =>
+    apiFetch<void>("/collections/reorder", { method: "POST", body: JSON.stringify({ ids }) }),
   createProject: (payload: Partial<Project>) =>
     apiFetch<Project>("/projects", { method: "POST", body: JSON.stringify(payload) }),
   updateProject: (id: string, payload: Partial<Project>) =>

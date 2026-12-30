@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { createProductDto, updateProductDto } from './product.dto';
 import { productService } from './product.service';
 import { param } from '../../shared/utils/param';
+import { reorderDto } from '../../shared/utils/sortOrder';
 
 export class ProductController {
   async list(req: Request, res: Response) {
@@ -26,6 +27,12 @@ export class ProductController {
     const data = updateProductDto.parse(req.body);
     const item = await productService.update(param(req.params.id), data as unknown as Record<string, unknown>);
     res.json(item);
+  }
+
+  async reorder(req: Request, res: Response) {
+    const { ids } = reorderDto.parse(req.body);
+    await productService.reorder(ids);
+    res.json({ message: 'Reordered' });
   }
 
   async delete(req: Request, res: Response) {

@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { createCategoryDto, updateCategoryDto } from './category.dto';
 import { categoryService } from './category.service';
 import { param } from '../../shared/utils/param';
+import { reorderDto } from '../../shared/utils/sortOrder';
 
 export class CategoryController {
   async list(_req: Request, res: Response) {
@@ -20,6 +21,12 @@ export class CategoryController {
   async update(req: Request, res: Response) {
     const data = updateCategoryDto.parse(req.body);
     res.json(await categoryService.update(param(req.params.id), data as unknown as Record<string, unknown>));
+  }
+
+  async reorder(req: Request, res: Response) {
+    const { ids } = reorderDto.parse(req.body);
+    await categoryService.reorder(ids);
+    res.json({ message: 'Reordered' });
   }
 
   async delete(req: Request, res: Response) {

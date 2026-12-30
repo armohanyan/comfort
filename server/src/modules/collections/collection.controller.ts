@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { createCollectionDto, updateCollectionDto } from './collection.dto';
 import { collectionService } from './collection.service';
 import { param } from '../../shared/utils/param';
+import { reorderDto } from '../../shared/utils/sortOrder';
 
 export class CollectionController {
   async list(_req: Request, res: Response) {
@@ -20,6 +21,12 @@ export class CollectionController {
   async update(req: Request, res: Response) {
     const data = updateCollectionDto.parse(req.body);
     res.json(await collectionService.update(param(req.params.id), data as unknown as Record<string, unknown>));
+  }
+
+  async reorder(req: Request, res: Response) {
+    const { ids } = reorderDto.parse(req.body);
+    await collectionService.reorder(ids);
+    res.json({ message: 'Reordered' });
   }
 
   async delete(req: Request, res: Response) {

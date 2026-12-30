@@ -9,8 +9,10 @@ import {
   categoriesInTreeOrder,
   categoryAncestors,
   childCategories,
+  parentCategories,
 } from "@/lib/category-tree";
 import type { ProductCategory } from "@/types";
+import { DragHandle, moveId, useRowDrag } from "@/features/admin/sortable-rows";
 
 const STUB_CATEGORY_IMAGES = new Set([
   "/products/plinth.jpg",
@@ -52,6 +54,9 @@ type CategoryTreeTableProps = {
   onEdit: (category: ProductCategory) => void;
   onDelete: (category: ProductCategory) => void;
   onCreateSub: (category: ProductCategory) => void;
+  /** Drag-and-drop between siblings; gets the parent's children (or top level) in the new order. */
+  onReorder?: (siblingIds: string[]) => void;
+  dragLabel?: string;
 };
 
 function descendantCount(categoryId: string, items: ProductCategory[]): number {
@@ -91,6 +96,8 @@ export function CategoryTreeTable({
   onEdit,
   onDelete,
   onCreateSub,
+  onReorder,
+  dragLabel = "Drag to change the order",
 }: CategoryTreeTableProps) {
   const rows = categoriesInTreeOrder(items);
   const parentsWithChildren = useMemo(() => parentIdsWithChildren(items), [items]);
@@ -108,6 +115,16 @@ export function CategoryTreeTable({
   const visibleRows = rows.filter(({ category }) => {
     const ancestors = categoryAncestors(category.id, items);
     return !ancestors.some((ancestor) => collapsedSet.has(ancestor.id));
+  });
+
+  const drag = useRowDrag({
+    rows: visibleRows.map(({ category }) => category),
+    canDrop: (dragged, target) => (dragged.parentId ?? null) === (target.parentId ?? null),
+    onDrop: (fromId, toId) => {
+      const parentId = items.find((item) => item.id === fromId)?.parentId ?? null;
+      const siblings = parentId ? childCategories(items, parentId) : parentCategories(items);
+      onReorder?.(moveId(siblings.map((item) => item.id), fromId, toId));
+    },
   });
 
   const toggleCollapsed = (categoryId: string) => {
@@ -158,6 +175,7 @@ export function CategoryTreeTable({
           <table className="w-full min-w-[840px] text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-[#203E4B] text-white">
+                {onReorder && <th className="w-10 px-2 py-3.5" aria-label={dragLabel} />}
                 <th className="px-5 py-3.5 font-medium">{imageHeader}</th>
                 <th className="px-5 py-3.5 font-medium">{structureHeader}</th>
                 <th className="px-5 py-3.5 font-medium">{slugHeader}</th>
@@ -176,15 +194,23 @@ export function CategoryTreeTable({
                 const isCollapsed = collapsedSet.has(category.id);
                 const hiddenCount = isCollapsed ? descendantCount(category.id, items) : 0;
                 const imageSrc = categoryImageSrc(category.image);
+                const rowDrag = onReorder ? drag.rowProps(category) : undefined;
 
                 return (
                   <tr
                     key={category.id}
+                    {...rowDrag}
                     className={cn(
                       "border-b border-border last:border-0 transition-colors hover:bg-accent/5",
                       depth > 0 && "bg-muted/20",
+                      rowDrag?.className,
                     )}
                   >
+                    {onReorder && (
+                      <td className="w-10 px-2 py-4">
+                        <DragHandle label={dragLabel} {...drag.handleProps(category)} />
+                      </td>
+                    )}
                     <td className="px-5 py-4">
                       {imageSrc ? (
                         <div className="h-12 w-12 overflow-hidden rounded-[5px] border border-border bg-muted/40">

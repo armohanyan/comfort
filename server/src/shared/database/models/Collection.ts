@@ -26,6 +26,8 @@ export interface CollectionAttributes {
   price: number;
   featured: boolean;
   availability: 'in_stock' | 'limited' | 'preorder';
+  /** Manual display position (ascending), set by drag and drop in the admin. */
+  sortOrder: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -55,6 +57,7 @@ export class Collection extends Model<CollectionAttributes> implements Collectio
   declare price: number;
   declare featured: boolean;
   declare availability: 'in_stock' | 'limited' | 'preorder';
+  declare sortOrder: number;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 
@@ -90,6 +93,7 @@ Collection.init(
       type: DataTypes.ENUM('in_stock', 'limited', 'preorder'),
       defaultValue: 'in_stock',
     },
+    sortOrder: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
   },
   { sequelize, tableName: 'collections', modelName: 'Collection' },
 );

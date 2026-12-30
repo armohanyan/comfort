@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable react-hooks/set-state-in-effect */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AuthGate } from "@/features/admin/auth-gate";
 import { AdminShell } from "@/features/admin/admin-shell";
@@ -12,6 +12,16 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAdminDelete } from "@/features/admin/confirm-dialog";
 import { adminApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
+import { AdminSelect } from "@/features/admin/admin-select";
+import { categorySelectOptions, childCategories } from "@/lib/category-tree";
+import {
+  OrderSaveStatus,
+  moveId,
+  reorderSubset,
+  useOrderSaver,
+} from "@/features/admin/sortable-rows";
+
+const ALL = "__all__";
 import type { Product, ProductCategory } from "@/types";
 
 export default function AdminProductsPage() {
@@ -23,6 +33,7 @@ export default function AdminProductsPage() {
   const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState(ALL);
   const { deleteWithConfirm, dialog, error: deleteError } = useAdminDelete();
 
   const load = useCallback(async () => {
@@ -47,6 +58,30 @@ export default function AdminProductsPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Same set as the storefront's category page: the category and its direct subcategories.
+  const visible = useMemo(() => {
+    if (categoryFilter === ALL) return items;
+    const ids = new Set([
+      categoryFilter,
+      ...childCategories(categories, categoryFilter).map((category) => category.id),
+    ]);
+    return items.filter((item) => ids.has(item.categoryId));
+  }, [items, categories, categoryFilter]);
+
+  const reloadQuietly = useCallback(async () => {
+    try {
+      setItems(await adminApi.products());
+    } catch {
+      /* keep what is shown; the error line says the save failed */
+    }
+  }, []);
+  const order = useOrderSaver(adminApi.reorderProducts, reloadQuietly);
+  const moveRow = (fromId: string, toId: string) => {
+    const ids = moveId(visible.map((item) => item.id), fromId, toId);
+    setItems((prev) => reorderSubset(prev, ids));
+    void order.run(ids);
+  };
 
   const categoryName = (id: string) => {
     const category = categories.find((item) => item.id === id);
@@ -74,8 +109,29 @@ export default function AdminProductsPage() {
                 {deleteError}
               </div>
             )}
+            <div className="mb-4 max-w-md">
+              <AdminSelect
+                value={categoryFilter}
+                onValueChange={setCategoryFilter}
+                placeholder={t("allCategories")}
+                options={[
+                  { value: ALL, label: t("allCategories") },
+                  ...categorySelectOptions(categories, (category) =>
+                    getLocalized(category.name, locale),
+                  ),
+                ]}
+              />
+            </div>
+            {visible.length > 1 && (
+              <OrderSaveStatus
+                state={order.state}
+                hint={t("reorderProductsHint")}
+                labels={{ saving: t("orderSaving"), saved: t("orderSaved"), failed: t("orderSaveFailed") }}
+              />
+            )}
             <DataTable
-              data={items}
+              data={visible}
+              reorder={{ onMove: moveRow, handleLabel: t("dragToReorder") }}
               editLabel={t("edit")}
               deleteLabel={t("delete")}
               emptyLabel={t("noResults")}
