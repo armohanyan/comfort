@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable react-hooks/set-state-in-effect */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AuthGate } from "@/features/admin/auth-gate";
 import { AdminShell } from "@/features/admin/admin-shell";
@@ -11,6 +11,7 @@ import { useAdminDelete } from "@/features/admin/confirm-dialog";
 import { useRouter } from "@/i18n/routing";
 import { adminApi, catalogApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
+import { AdminThumb, collectionThumb } from "@/features/admin/admin-thumb";
 import {
   OrderSaveStatus,
   moveId,
@@ -32,6 +33,11 @@ export default function AdminCollectionsPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  const thumbs = useMemo(
+    () => new Map(items.map((item) => [item.id, collectionThumb(item)])),
+    [items],
+  );
 
   const order = useOrderSaver(adminApi.reorderCollections, load);
   const moveRow = (fromId: string, toId: string) => {
@@ -73,6 +79,18 @@ export default function AdminCollectionsPage() {
             if (ok) setItems((prev) => prev.filter((item) => item.id !== row.id));
           }}
           columns={[
+            {
+              key: "image",
+              header: t("images"),
+              className: "w-20",
+              render: (row) => (
+                <AdminThumb
+                  src={thumbs.get(row.id)}
+                  alt={getLocalized(row.name, locale)}
+                  noImageLabel={t("noImage")}
+                />
+              ),
+            },
             { key: "name", header: t("name"), render: (row) => getLocalized(row.name, locale) },
             { key: "slug", header: "Slug" },
             { key: "style", header: "Style" },

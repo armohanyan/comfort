@@ -13,6 +13,7 @@ import { useAdminDelete } from "@/features/admin/confirm-dialog";
 import { adminApi } from "@/lib/api";
 import { getLocalized } from "@/data/catalog";
 import { AdminSelect } from "@/features/admin/admin-select";
+import { AdminThumb, productThumb } from "@/features/admin/admin-thumb";
 import { categorySelectOptions, childCategories } from "@/lib/category-tree";
 import {
   OrderSaveStatus,
@@ -83,6 +84,11 @@ export default function AdminProductsPage() {
     void order.run(ids);
   };
 
+  const thumbs = useMemo(
+    () => new Map(items.map((item) => [item.id, productThumb(item)])),
+    [items],
+  );
+
   const categoryName = (id: string) => {
     const category = categories.find((item) => item.id === id);
     return category ? getLocalized(category.name, locale) : id;
@@ -144,6 +150,18 @@ export default function AdminProductsPage() {
                 }
               }}
               columns={[
+                {
+                  key: "image",
+                  header: t("images"),
+                  className: "w-20",
+                  render: (row) => (
+                    <AdminThumb
+                      src={thumbs.get(row.id)}
+                      alt={getLocalized(row.name, locale)}
+                      noImageLabel={t("noImage")}
+                    />
+                  ),
+                },
                 {
                   key: "name",
                   header: t("name"),
