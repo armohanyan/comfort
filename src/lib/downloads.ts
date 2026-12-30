@@ -68,9 +68,17 @@ export function languageName(code: string, locale: string) {
   }
 }
 
+/** Catalogs pinned to the front of the list, in this order. */
+const PINNED_LANGUAGES = ["hy", "en"];
+
+function languageRank(language?: string) {
+  const index = language ? PINNED_LANGUAGES.indexOf(language) : -1;
+  return index === -1 ? PINNED_LANGUAGES.length : index;
+}
+
 /**
  * The download center only lists catalog PDFs: every downloadable file,
- * English first, then the order they were uploaded in.
+ * Armenian first, then English, then the order they were uploaded in.
  */
 export function toPublicCatalogs(files: ApiDownload[] | null | undefined): PublicCatalog[] {
   return (files ?? [])
@@ -81,7 +89,7 @@ export function toPublicCatalogs(files: ApiDownload[] | null | undefined): Publi
       return { ...file, size, language: detectLanguage(file) };
     })
     .sort((a, b) => {
-      const lang = Number(b.language === "en") - Number(a.language === "en");
+      const lang = languageRank(a.language) - languageRank(b.language);
       if (lang !== 0) return lang;
       const at = Date.parse((a as ApiDownload).createdAt ?? "") || 0;
       const bt = Date.parse((b as ApiDownload).createdAt ?? "") || 0;
